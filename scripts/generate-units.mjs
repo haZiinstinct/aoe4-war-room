@@ -443,6 +443,19 @@ function classify(unit, classes, hasWeapon) {
   return "sonstige";
 }
 
+// Repariert vereinzelte ungefüllte Spiel-Platzhalter wie „%1 %“ in lokalisierten
+// Stichpunkten anhand der englischen Referenzzeile (z. B. Berserker „25%“).
+function repairPlaceholders(localizedLines, referenceLines) {
+  return localizedLines.map((line, idx) => {
+    if (!/%\d/.test(line)) return line;
+    const refNums = String(referenceLines[idx] ?? "").match(/\d+(?:[.,]\d+)?/g);
+    if (!refNums?.length) return line.replace(/%\d+\s*/g, "").trim();
+    return line.replace(/%(\d+)/g, (_, numIdx) => {
+      return refNums[Number(numIdx) - 1] ?? refNums[0] ?? "";
+    });
+  });
+}
+
 // Extrahiert die kompakten +/- Stichpunkte aus der Spielbeschreibung (DE/EN)
 // ohne Söldner-Kauf-Boilerplate.
 function extractTraits(description) {
@@ -554,7 +567,7 @@ const units = source.data
     const deEntry = deLocale.units?.[unit.id];
     const deDesc = deEntry?.description ?? "";
     const traitsEn = extractTraits(enDesc);
-    const traitsDe = extractTraits(deDesc);
+    const traitsDe = repairPlaceholders(extractTraits(deDesc), traitsEn);
 
     return {
       id: unit.id,

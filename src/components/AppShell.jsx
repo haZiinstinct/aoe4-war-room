@@ -1,4 +1,5 @@
 import {
+  Award,
   BookOpen,
   BrainCircuit,
   GraduationCap,
@@ -18,6 +19,15 @@ const NAV_ITEMS = [
   { id: "drills", icon: GraduationCap },
   { id: "iq", icon: BrainCircuit },
 ];
+
+function rankKeyForProgress(progress) {
+  if (progress >= 100) return "rank.conqueror";
+  if (progress >= 80) return "rank.marshal";
+  if (progress >= 60) return "rank.commander";
+  if (progress >= 40) return "rank.knight";
+  if (progress >= 20) return "rank.maa";
+  return "rank.scout";
+}
 
 function BrandMark() {
   return (
@@ -42,7 +52,7 @@ function LanguageToggle() {
       aria-label={`${t("lang.switch")} (${t(`lang.${next}`)})`}
       title={t("lang.switch")}
     >
-      <Languages size={16} aria-hidden="true" />
+      <Languages size={15} aria-hidden="true" />
       <span>{lang.toUpperCase()}</span>
     </button>
   );
@@ -57,9 +67,9 @@ export default function AppShell({
 }) {
   const { t } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
+  const rankLabel = t(rankKeyForProgress(progress));
 
-  // ⌘/Strg+K fokussiert das sichtbare Einheiten-Suchfeld (macht den kbd-Hinweis
-  // real). Greift nur, wenn gerade eines im DOM ist – sonst normaler Browser-Kurzbefehl.
+  // ⌘/Strg+K fokussiert das sichtbare Einheiten-Suchfeld.
   useEffect(() => {
     function onKey(event) {
       if (
@@ -119,7 +129,7 @@ export default function AppShell({
           <BrandMark />
           <span className="brand__copy">
             <span className="brand__name">WAR ROOM</span>
-            <span className="brand__sub">AOE IV COUNTER LAB</span>
+            <span className="brand__sub">AOE IV · PATCH 17.1</span>
           </span>
         </a>
 
@@ -127,20 +137,24 @@ export default function AppShell({
           className={`main-nav ${menuOpen ? "is-open" : ""}`}
           aria-label={t("nav.main")}
         >
-          {NAV_ITEMS.map(({ id, icon: Icon }) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className={activeView === id ? "is-active" : ""}
-              aria-current={activeView === id ? "page" : undefined}
-              onClick={(event) => navigate(event, id)}
-            >
-              <Icon size={16} aria-hidden="true" />
-              {t(`nav.${id}`)}
-            </a>
-          ))}
+          <div className="main-nav__pill">
+            {NAV_ITEMS.map(({ id, icon: Icon }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className={activeView === id ? "is-active" : ""}
+                aria-current={activeView === id ? "page" : undefined}
+                onClick={(event) => navigate(event, id)}
+              >
+                <Icon size={15} aria-hidden="true" />
+                <span>{t(`nav.${id}`)}</span>
+              </a>
+            ))}
+          </div>
           <div className="main-nav__progress" aria-hidden="true">
-            <span>{t("shell.progressShort")}</span>
+            <span>
+              <Award size={13} /> {rankLabel}
+            </span>
             <strong>{progress}%</strong>
             <i>
               <b style={{ width: `${progress}%` }} />
@@ -150,18 +164,23 @@ export default function AppShell({
         </nav>
 
         <div className="topbar__utility">
-          <div
-            className="progress-meter"
-            aria-label={t("shell.progressAria", { value: progress })}
+          <button
+            type="button"
+            className="rank-pill"
+            aria-label={`${rankLabel} · ${t("shell.progressAria", { value: progress })}`}
             aria-live="polite"
             title={t("shell.progressHint")}
+            onClick={() => onViewChange("drills")}
           >
-            <span>{t("shell.progress")}</span>
-            <strong>{progress}%</strong>
-            <i>
-              <b style={{ width: `${progress}%` }} />
-            </i>
-          </div>
+            <Award size={15} aria-hidden="true" />
+            <span className="rank-pill__copy">
+              <strong>{rankLabel}</strong>
+              <i>
+                <b style={{ width: `${progress}%` }} />
+              </i>
+            </span>
+            <em>{progress}%</em>
+          </button>
           <LanguageToggle />
           <button
             className="icon-button"
@@ -170,7 +189,7 @@ export default function AppShell({
             title={t("shell.methodology")}
             onClick={onOpenMethodology}
           >
-            <BookOpen size={19} aria-hidden="true" />
+            <BookOpen size={17} aria-hidden="true" />
           </button>
           <button
             className="menu-button"
@@ -179,7 +198,11 @@ export default function AppShell({
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
           >
-            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            {menuOpen ? (
+              <X size={19} aria-hidden="true" />
+            ) : (
+              <Menu size={19} aria-hidden="true" />
+            )}
           </button>
         </div>
       </header>

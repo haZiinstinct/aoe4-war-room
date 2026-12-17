@@ -35,6 +35,7 @@ export const STRINGS = {
     // Einheiten-Picker / Filter
     "picker.civ": "Zivilisation",
     "picker.allCivs": "Alle Zivilisationen",
+    "picker.allShort": "Alle",
     "picker.expansion": "Erweiterung",
     "picker.searchUnit": "Einheit suchen",
     "picker.searchPlaceholder": "Einheit suchen …",
@@ -125,7 +126,7 @@ export const STRINGS = {
       "Jede Paarung direkt im gewählten Zeitalter – Klick öffnet das Einzel-Matchup",
     "comp.focusTitle": "Fokusfeuer-Plan",
     "comp.focusArrow": ({ mine, enemy, ratio }) =>
-      `${mine} fokussiert ${enemy} (${ratio})`,
+      `${mine} fokussiert ${enemy} (${ratio.replace(/ /g, "\u00A0")})`,
     "comp.weakLinkTitle": "Größte Schwachstelle",
     "comp.weakLinkBody": ({ mine, enemy, ratio }) =>
       `${enemy} bestraft ${mine} (${ratio}) — Kontakt vermeiden oder direkt wegräumen.`,
@@ -279,7 +280,7 @@ export const STRINGS = {
     "iq.rulesKicker": "Die sechs Kampfregeln",
     "iq.rulesTitle": "Ein kurzer Check vor jedem Commit.",
     "iq.rulesIntro":
-      "Öffne jede Regel und markiere sie, sobald du sie in einer echten Partie bewusst angewendet hast.",
+      "Lies jede Regel und markiere sie, sobald du sie in einer echten Partie bewusst angewendet hast (+6 % Fortschritt je Regel).",
     "iq.progress": ({ n, total }) => `${n}/${total} angewendet`,
     "iq.applied": "In Partie angewendet",
     "iq.setGoal": "Als Trainingsziel setzen",
@@ -437,6 +438,25 @@ export const STRINGS = {
     "meth.formula":
       "Kampfkraft = √(Schaden/s × LP) × Einheiten × Taktikfaktoren. Das Verhältnis beider Seiten wird auf einer log₂-Skala bewertet: ab ±0,3 leichter Vorteil, ab ±0,78 klarer Counter.",
     "meth.dataDate": ({ date }) => `Stand ${date}`,
+
+    // v3.1: Commander-Ränge, Head-to-Head-Balken & Mobil-Picker
+    "rank.scout": "Späher",
+    "rank.maa": "Waffenknecht",
+    "rank.knight": "Ritter",
+    "rank.commander": "Feldherr",
+    "rank.marshal": "Großmeister",
+    "rank.conqueror": "Eroberer",
+    "lab.h2hTitle": "Direktvergleich im Kampf",
+    "lab.h2hDps": "Effektive DPS",
+    "lab.h2hHp": "Trefferpunkte",
+    "lab.h2hCount": "Einheiten im Budget",
+    "lab.h2hRange": "Reichweite",
+    "lab.h2hSpeed": "Lauftempo",
+    "lab.tapToChange": "Tippen zum Wechseln",
+    "lab.pickUnit": "Einheit auswählen",
+    "lab.closePicker": "Auswahl schließen",
+    "lab.pickingNow": "Aktiv",
+    "drill.zenReady": "Sofort wählbar · kein Zeitdruck",
   },
   en: {
     "lang.switch": "Switch language",
@@ -465,6 +485,7 @@ export const STRINGS = {
 
     "picker.civ": "Civilization",
     "picker.allCivs": "All civilizations",
+    "picker.allShort": "All",
     "picker.expansion": "Expansion",
     "picker.searchUnit": "Search unit",
     "picker.searchPlaceholder": "Search unit …",
@@ -554,7 +575,7 @@ export const STRINGS = {
       "Every pairing at the selected age – click any cell to inspect in 1v1",
     "comp.focusTitle": "Focus-fire plan",
     "comp.focusArrow": ({ mine, enemy, ratio }) =>
-      `${mine} focuses ${enemy} (${ratio})`,
+      `${mine} focuses ${enemy} (${ratio.replace(/ /g, "\u00A0")})`,
     "comp.weakLinkTitle": "Biggest weak link",
     "comp.weakLinkBody": ({ mine, enemy, ratio }) =>
       `${enemy} punishes ${mine} (${ratio}) — deny contact or eliminate first.`,
@@ -704,7 +725,7 @@ export const STRINGS = {
     "iq.rulesKicker": "The six combat rules",
     "iq.rulesTitle": "A quick check before every commit.",
     "iq.rulesIntro":
-      "Open each rule and mark it once you have consciously applied it in a real game.",
+      "Review each rule and mark it once you have consciously applied it in a real game (+6% progress each).",
     "iq.progress": ({ n, total }) => `${n}/${total} applied`,
     "iq.applied": "Applied in a game",
     "iq.setGoal": "Set as training goal",
@@ -858,5 +879,23 @@ export const STRINGS = {
     "meth.formula":
       "Combat power = √(damage/s × HP) × units × tactical factors. The ratio of both sides is rated on a log₂ scale: ±0.3 is a slight edge, ±0.78 a clear counter.",
     "meth.dataDate": ({ date }) => `Snapshot ${date}`,
+
+    "rank.scout": "Scout",
+    "rank.maa": "Man-at-Arms",
+    "rank.knight": "Knight",
+    "rank.commander": "Commander",
+    "rank.marshal": "Marshal",
+    "rank.conqueror": "Conqueror",
+    "lab.h2hTitle": "Head-to-head combat stats",
+    "lab.h2hDps": "Effective DPS",
+    "lab.h2hHp": "Hit points",
+    "lab.h2hCount": "Units per budget",
+    "lab.h2hRange": "Range",
+    "lab.h2hSpeed": "Move speed",
+    "lab.tapToChange": "Tap to switch",
+    "lab.pickUnit": "Select unit",
+    "lab.closePicker": "Close picker",
+    "lab.pickingNow": "Active",
+    "drill.zenReady": "Pick anytime · untimed",
   },
 };

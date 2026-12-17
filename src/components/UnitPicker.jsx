@@ -8,6 +8,7 @@ import {
   Sparkles,
   Sword,
   Target,
+  X,
 } from "lucide-react";
 import { useDeferredValue, useMemo, useState } from "react";
 import {
@@ -43,6 +44,8 @@ export default function UnitPicker({
   onSelect,
   initialCategory = "alle",
   hint,
+  activeSlotLabel,
+  onClose,
 }) {
   const {
     t,
@@ -85,15 +88,17 @@ export default function UnitPicker({
     const needle = deferredQuery.trim().toLocaleLowerCase(lang);
     const expSet =
       expansion === "all" ? null : expansionCivCodes.get(expansion);
-    return units.filter((unit) => {
-      if (category !== "alle" && unit.category !== category) return false;
-      if (civ !== "all" && !unit.civs.includes(civ)) return false;
-      if (expSet && !unit.civs.some((code) => expSet.has(code))) return false;
-      if (!needle) return true;
-      return `${unitName(unit)} ${unit.name} ${unit.id} ${roleLabel(unit)}`
-        .toLocaleLowerCase(lang)
-        .includes(needle);
-    });
+    return units
+      .filter((unit) => {
+        if (category !== "alle" && unit.category !== category) return false;
+        if (civ !== "all" && !unit.civs.includes(civ)) return false;
+        if (expSet && !unit.civs.some((code) => expSet.has(code))) return false;
+        if (!needle) return true;
+        return `${unitName(unit)} ${unit.name} ${unit.id} ${roleLabel(unit)}`
+          .toLocaleLowerCase(lang)
+          .includes(needle);
+      })
+      .sort((a, b) => unitName(a).localeCompare(unitName(b), lang));
   }, [
     category,
     civ,
@@ -116,40 +121,32 @@ export default function UnitPicker({
 
   return (
     <aside className="unit-picker">
-      <div className="unit-picker__controls">
-        {hint ? <p className="unit-picker__hint">{hint}</p> : null}
-        <label className="field-label" htmlFor="picker-expansion">
-          {t("picker.expansion")}
-        </label>
-        <select
-          id="picker-expansion"
-          name="picker-expansion"
-          value={expansion}
-          onChange={(event) => handleExpansionChange(event.target.value)}
-        >
-          {EXPANSION_ORDER.map((id) => (
-            <option key={id} value={id}>
-              {expansionLabel(id)}
-            </option>
-          ))}
-        </select>
+      <div className="unit-picker__sheet-head">
+        <div>
+          <span>{t("lab.pickUnit")}</span>
+          {activeSlotLabel ? <strong>{activeSlotLabel}</strong> : null}
+        </div>
+        {onClose ? (
+          <button
+            type="button"
+            className="icon-button"
+            onClick={onClose}
+            aria-label={t("lab.closePicker")}
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+        ) : null}
+      </div>
 
-        <label className="field-label" htmlFor="picker-civilization">
-          {t("picker.civ")}
-        </label>
-        <select
-          id="picker-civilization"
-          name="picker-civilization"
-          value={civ}
-          onChange={(event) => setCiv(event.target.value)}
-        >
-          <option value="all">{t("picker.allCivs")}</option>
-          {visibleCivs.map((civilization) => (
-            <option key={civilization.code} value={civilization.code}>
-              {civName(civilization.code)}
-            </option>
-          ))}
-        </select>
+      <div className="unit-picker__controls">
+        {activeSlotLabel ? (
+          <div className="unit-picker__slot-pill">
+            <span>{t("lab.pickingNow")}</span>
+            <strong>{activeSlotLabel}</strong>
+          </div>
+        ) : null}
+        {hint ? <p className="unit-picker__hint">{hint}</p> : null}
+
         <label className="search-field">
           <Search size={15} aria-hidden="true" />
           <span className="sr-only">{t("picker.searchUnit")}</span>
@@ -165,6 +162,45 @@ export default function UnitPicker({
           />
           <kbd aria-hidden="true">{SHORTCUT_LABEL}</kbd>
         </label>
+
+        <div className="unit-picker__selects">
+          <div className="picker-field">
+            <label className="field-label" htmlFor="picker-expansion">
+              {t("picker.expansion")}
+            </label>
+            <select
+              id="picker-expansion"
+              name="picker-expansion"
+              value={expansion}
+              onChange={(event) => handleExpansionChange(event.target.value)}
+            >
+              {EXPANSION_ORDER.map((id) => (
+                <option key={id} value={id}>
+                  {id === "all" ? t("picker.allShort") : expansionLabel(id)}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="picker-field">
+            <label className="field-label" htmlFor="picker-civilization">
+              {t("picker.civ")}
+            </label>
+            <select
+              id="picker-civilization"
+              name="picker-civilization"
+              value={civ}
+              onChange={(event) => setCiv(event.target.value)}
+            >
+              <option value="all">{t("picker.allShort")}</option>
+              {visibleCivs.map((civilization) => (
+                <option key={civilization.code} value={civilization.code}>
+                  {civName(civilization.code)}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
       </div>
 
       <div
@@ -183,7 +219,7 @@ export default function UnitPicker({
               aria-pressed={category === id}
               onClick={() => setCategory(id)}
             >
-              <Icon size={15} aria-hidden="true" />
+              <Icon size={13} aria-hidden="true" />
               <span>{categoryLabel(id)}</span>
               <small>{categoryCounts[id]}</small>
             </button>

@@ -4,6 +4,57 @@ Alle nennenswerten Änderungen an WAR ROOM. Format angelehnt an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/); Versionierung nach
 [SemVer](https://semver.org/lang/de/).
 
+## [3.1.0] – 2026-12-17
+
+Kompletter Design-, Layout- und UX-Relaunch (**Obsidian × Forged Brass**) für
+maximale Übersicht, Lesbarkeit und Trainingsmotivation auf Desktop & Mobile.
+
+### Hinzugefügt
+
+- **Direktvergleich im Kampf (`HeadToHeadBars`)**: 5 zweiseitige Vergleichsbalken
+  direkt unter der Vorteilsskala im Counter-Lab (**Effektive DPS**,
+  **Trefferpunkte**, **Einheiten im Budget**, **Reichweite**, **Lauftempo**) mit
+  hervorgehobener Führung je Kennzahl.
+- **Commander-Rang-Badge im Header**: Dynamischer Fortschrittsrang (_Späher →
+  Waffenknecht → Ritter → Feldherr → Großmeister → Eroberer_) mit
+  Fortschrittsbalken und Direktklick zu den Drills.
+- **Mobiles Picker-Bottom-Sheet**: Auf Mobilgeräten (`≤ 760 px`) startet das
+  Counter-Lab direkt _above the fold_ in der Matchup-Arena; ein Tipp auf eine
+  Einheitenkarte öffnet die Einheitenauswahl als Slide-up-Sheet (inkl. Escape-
+  und Backdrop-Close).
+
+### Geändert
+
+- **Neues Designsystem „Obsidian × Forged Brass“ (`src/styles.css`)**:
+  Gerundete frosted-obsidian Panels (`18 px`/`14 px`), goldene Specular-Kanten,
+  dynamische Arena-Stimmung je Verdikt (Smaragd/Gold/Karminrot), Sieger-Krone
+  auf der stärkeren Fighter-Karte und entschlacktes Stylesheet (~1.750 statt
+  > 5.300 Zeilen, Standalone-Bundle **1061 KB**).
+- **Navigation & Header**: Schwebende Pill-Navigation, `AOE IV · PATCH 17.1`-
+  Subzeile und schwebendes mobiles Glass-Bottom-Dock.
+- **Counter-Lab & UnitPicker**: Kompakte 2-spaltige Filter (`Alle`), kompakte
+  Kategorie-Pills mit deutlich mehr Platz für die Einheitenliste, einzeilige
+  `Schnellstart`-Leiste mit weichem Rand-Fade, direkte Dossier-Buttons auf
+  beiden Fighter-Karten (ohne doppelte 1/2-Auswahlleiste) und sauberes
+  2-zeiliges `Nächster Drill`-Banner.
+- **Einheiten-Explorer**: Farbcodierte KPI-Kacheln, kompaktes
+  Zivilisations-Briefing, automatische Auswahl der passenden Ziv-Einheit beim
+  Filterwechsel und sauber ausgerichtete Matchup-Pfeile.
+- **Drills**: 4-Kachel-Scoreboard, Bedrohungs-Spotlight mit Puls-Timer (≤ 3 s)
+  und **2×2-Antwortkarten-Grid** komplett _above the fold_.
+- **Fight IQ**: Alle 6 Kampfregeln als offenes **2-Spalten-Mastery-Karten-Grid**
+  statt zugeklappter Akkordeon-Zeilen, inkl. grünem Abschluss-Glow je Regel.
+
+### Behoben
+
+- **Deutsche Sortierung & Typografie**: `UnitPicker` sortiert jetzt sauber nach
+  lokalisiertem Anzeigenamen (`Bogenschütze` unter `B`); Nahkampfwaffen melden
+  „je Treffer“ statt „je Projektil“; deutsche Dezimalkommas in allen
+  Begründungstexten; non-breaking Spaces für 2v2-Fokusfeuer-Verhältnisse.
+- **Berserker-Trait (`%1 %`)**: Ungefüllter Upstream-Platzhalter im deutschen
+  Spieltext wird im Generator (`scripts/generate-units.mjs`) automatisch anhand
+  des englischen Referenzwerts (`25 %`) repariert.
+
 ## [3.0.0] – 2026-12-17
 
 Großes **Raiders of the North**-Update (Patch 17.1.12388), Matchup-Modell v3,

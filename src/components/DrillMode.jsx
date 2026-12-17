@@ -300,22 +300,34 @@ export default function DrillMode({
           <p>{t("drill.intro")}</p>
         </div>
         <div className="drill-scoreboard">
-          <span>
-            <Flame aria-hidden="true" /> {t("drill.streak")}{" "}
-            <strong>{stats.streak}</strong>
-          </span>
-          <span>
-            <Trophy aria-hidden="true" /> {t("drill.bestStreak")}{" "}
-            <strong>{bestStreak}</strong>
-          </span>
-          <span>
-            <Check aria-hidden="true" /> {t("drill.accuracy")}{" "}
-            <strong>{accuracy}%</strong>
-          </span>
-          <span>
-            <Swords aria-hidden="true" /> {t("drill.played")}{" "}
-            <strong>{stats.answered}</strong>
-          </span>
+          <div className="drill-kpi drill-kpi--streak">
+            <Flame size={16} aria-hidden="true" />
+            <div>
+              <span>{t("drill.streak")}</span>
+              <strong>{stats.streak}</strong>
+            </div>
+          </div>
+          <div className="drill-kpi drill-kpi--best">
+            <Trophy size={16} aria-hidden="true" />
+            <div>
+              <span>{t("drill.bestStreak")}</span>
+              <strong>{bestStreak}</strong>
+            </div>
+          </div>
+          <div className="drill-kpi drill-kpi--acc">
+            <Check size={16} aria-hidden="true" />
+            <div>
+              <span>{t("drill.accuracy")}</span>
+              <strong>{accuracy}%</strong>
+            </div>
+          </div>
+          <div className="drill-kpi">
+            <Swords size={16} aria-hidden="true" />
+            <div>
+              <span>{t("drill.played")}</span>
+              <strong>{stats.answered}</strong>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -446,46 +458,50 @@ export default function DrillMode({
         </div>
 
         <div className="drill-board__answers">
-          {question.choices.map((entry, index) => {
-            const isSelected = selectedId === entry.unit.id;
-            const showCorrect =
-              answered && entry.unit.id === question.best.unit.id;
-            const showWrong = answered && isSelected && !correct;
-            return (
-              <button
-                type="button"
-                key={entry.unit.id}
-                className={[
-                  "answer-option",
-                  isSelected ? "is-selected" : "",
-                  showCorrect ? "is-correct" : "",
-                  showWrong ? "is-wrong" : "",
-                ].join(" ")}
-                aria-pressed={isSelected}
-                disabled={!canPick && !answered}
-                onClick={() => choose(entry)}
-              >
-                <span className="answer-option__key">
-                  {String.fromCharCode(65 + index)}
-                </span>
-                <UnitAvatar unit={entry.unit} size="medium" decorative />
-                <span>
-                  <strong>{unitName(entry.unit)}</strong>
-                  <small>{roleLabel(entry.unit)}</small>
-                  {answered ? (
-                    <em>{formatRatio(entry.result.ratio, lang)}</em>
-                  ) : null}
-                </span>
-                {showCorrect ? (
-                  <Check aria-hidden="true" />
-                ) : showWrong ? (
-                  <X aria-hidden="true" />
-                ) : (
-                  <ArrowRight aria-hidden="true" />
-                )}
-              </button>
-            );
-          })}
+          <div className="drill-answers-grid">
+            {question.choices.map((entry, index) => {
+              const isSelected = selectedId === entry.unit.id;
+              const showCorrect =
+                answered && entry.unit.id === question.best.unit.id;
+              const showWrong = answered && isSelected && !correct;
+              return (
+                <button
+                  type="button"
+                  key={entry.unit.id}
+                  className={[
+                    "answer-option",
+                    isSelected ? "is-selected" : "",
+                    showCorrect ? "is-correct" : "",
+                    showWrong ? "is-wrong" : "",
+                  ].join(" ")}
+                  aria-pressed={isSelected}
+                  disabled={!canPick && !answered}
+                  onClick={() => choose(entry)}
+                >
+                  <span className="answer-option__key">
+                    {String.fromCharCode(65 + index)}
+                  </span>
+                  <UnitAvatar unit={entry.unit} size="medium" decorative />
+                  <span className="answer-option__copy">
+                    <strong>{unitName(entry.unit)}</strong>
+                    <small>{roleLabel(entry.unit)}</small>
+                    {answered ? (
+                      <em>{formatRatio(entry.result.ratio, lang)}</em>
+                    ) : null}
+                  </span>
+                  <span className="answer-option__state" aria-hidden="true">
+                    {showCorrect ? (
+                      <Check size={17} />
+                    ) : showWrong ? (
+                      <X size={17} />
+                    ) : (
+                      <ArrowRight size={16} />
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
           {!canPick && !answered ? (
             <div className="drill-actions">
@@ -502,8 +518,20 @@ export default function DrillMode({
             </div>
           ) : !answered ? (
             <div className="drill-actions">
-              <span className="drill-keyhint">
-                <Keyboard size={14} aria-hidden="true" /> {t("drill.keyHint")}
+              <span
+                className={`drill-keyhint ${zenMode ? "drill-keyhint--zen" : ""}`}
+              >
+                {zenMode ? (
+                  <>
+                    <InfinityIcon size={14} aria-hidden="true" />{" "}
+                    {t("drill.zenReady")}
+                  </>
+                ) : (
+                  <>
+                    <Keyboard size={14} aria-hidden="true" />{" "}
+                    {t("drill.keyHint")}
+                  </>
+                )}
               </span>
               <button
                 className="primary-button drill-submit"

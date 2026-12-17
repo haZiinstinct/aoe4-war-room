@@ -42,14 +42,18 @@ const SORT_KEYS = ["name", "cost", "hp", "dps", "speed", "age"];
 
 const Stat = memo(
   /**
-   * @param {{ icon: import("lucide-react").LucideIcon, label: string, value: import("react").ReactNode }} props
+   * @param {{ icon: import("lucide-react").LucideIcon, label: string, value: import("react").ReactNode, tone?: string }} props
    */
-  function Stat({ icon: Icon, label, value }) {
+  function Stat({ icon: Icon, label, value, tone = "default" }) {
     return (
-      <div className="dossier-stat">
-        <Icon size={16} aria-hidden="true" />
-        <span>{label}</span>
-        <strong>{value}</strong>
+      <div className={`dossier-stat dossier-stat--${tone}`}>
+        <span className="dossier-stat__icon" aria-hidden="true">
+          <Icon size={15} />
+        </span>
+        <div className="dossier-stat__copy">
+          <span>{label}</span>
+          <strong>{value}</strong>
+        </div>
       </div>
     );
   },
@@ -92,10 +96,10 @@ const MatchupRow = memo(
           </i>
           <small>{formatRatio(entry.result.ratio, lang)}</small>
         </span>
+        <ChevronRight size={16} aria-hidden="true" />
         <span className="dossier-matchup-row__reason">
           {entry.result.reasons[0]?.text}
         </span>
-        <ChevronRight size={16} aria-hidden="true" />
       </button>
     );
   },
@@ -304,7 +308,21 @@ export default function UnitExplorer({
               <select
                 name="explorer-civilization"
                 value={civ}
-                onChange={(event) => setCiv(event.target.value)}
+                onChange={(event) => {
+                  const nextCiv = event.target.value;
+                  setCiv(nextCiv);
+                  if (nextCiv !== "all" && !selected.civs.includes(nextCiv)) {
+                    const firstUnique = units.find(
+                      (u) => u.unique && u.civs.includes(nextCiv),
+                    );
+                    const firstAny = units.find((u) =>
+                      u.civs.includes(nextCiv),
+                    );
+                    if (firstUnique || firstAny) {
+                      onSelect(firstUnique ?? firstAny);
+                    }
+                  }
+                }}
               >
                 <option value="all">{t("picker.allCivs")}</option>
                 {civilizations
@@ -421,30 +439,36 @@ export default function UnitExplorer({
             <span>{t("explorer.colAge")}</span>
           </div>
           <div className="unit-table__body">
-            {filtered.map((unit) => (
-              <button
-                type="button"
-                key={unit.id}
-                className={selected.id === unit.id ? "is-selected" : ""}
-                aria-pressed={selected.id === unit.id}
-                onClick={() => onSelect(unit)}
-              >
-                <UnitAvatar unit={unit} size="small" decorative />
-                <span>
-                  <strong>{unitName(unit)}</strong>
-                  <small>
-                    {unit.unique && unit.civs[0]
-                      ? civName(unit.civs[0])
-                      : unit.unique
-                        ? t("explorer.unique")
-                        : t("explorer.standard")}
-                  </small>
-                </span>
-                <span>{roleLabel(unit)}</span>
-                <span>{romanAge(unit.minAge)}</span>
-                <ChevronRight size={14} aria-hidden="true" />
-              </button>
-            ))}
+            {filtered.map((unit) => {
+              const rowStats = statsAt(unit, statsAge);
+              return (
+                <button
+                  type="button"
+                  key={unit.id}
+                  className={selected.id === unit.id ? "is-selected" : ""}
+                  aria-pressed={selected.id === unit.id}
+                  onClick={() => onSelect(unit)}
+                >
+                  <UnitAvatar unit={unit} size="small" decorative />
+                  <span className="unit-table__name">
+                    <strong>{unitName(unit)}</strong>
+                    <small>
+                      {unit.unique && unit.civs[0]
+                        ? civName(unit.civs[0])
+                        : unit.unique
+                          ? t("explorer.unique")
+                          : t("explorer.standard")}
+                      {rowStats.costs.total ? ` · ${rowStats.costs.total}` : ""}
+                    </small>
+                  </span>
+                  <span className="unit-table__role">{roleLabel(unit)}</span>
+                  <span className="unit-table__age">
+                    {romanAge(unit.minAge)}
+                  </span>
+                  <ChevronRight size={14} aria-hidden="true" />
+                </button>
+              );
+            })}
           </div>
           <footer aria-live="polite">
             <span>{t("explorer.results", { n: filtered.length })}</span>
@@ -510,6 +534,7 @@ export default function UnitExplorer({
                 icon={Heart}
                 label={t("stat.life")}
                 value={stats.hp || "–"}
+                tone="green"
               />
               <Stat
                 icon={Swords}
@@ -521,11 +546,13 @@ export default function UnitExplorer({
                       : mainWeapon.damage
                     : "–"
                 }
+                tone="red"
               />
               <Stat
                 icon={Zap}
                 label={t("explorer.dps")}
                 value={mainWeapon ? fmt(mainDps, 1) : "–"}
+                tone="gold"
               />
               <Stat
                 icon={Shield}
@@ -541,6 +568,7 @@ export default function UnitExplorer({
                 icon={Coins}
                 label={t("stat.cost")}
                 value={stats.costs.total || t("lab.special")}
+                tone="gold"
               />
             </div>
             <button

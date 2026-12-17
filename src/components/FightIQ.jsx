@@ -1,21 +1,19 @@
 import {
   ArrowRight,
   Check,
-  ChevronDown,
   CircleDot,
   Crosshair,
   Eye,
   Factory,
   Footprints,
   Layers3,
-  Map,
+  Map as MapIcon,
   Route,
   Shield,
   Swords,
   TimerReset,
   Users,
 } from "lucide-react";
-import { useState } from "react";
 import { useI18n } from "../i18n/LanguageProvider.jsx";
 
 // Reihenfolge + Icons der sechs Regeln; die Texte kommen sprachabhängig aus t().
@@ -23,7 +21,7 @@ const PRINCIPLES = [
   { id: "scout", number: "01", icon: Eye },
   { id: "budget", number: "02", icon: Users },
   { id: "contact", number: "03", icon: Footprints },
-  { id: "terrain", number: "04", icon: Map },
+  { id: "terrain", number: "04", icon: MapIcon },
   { id: "targets", number: "05", icon: Crosshair },
   { id: "switch", number: "06", icon: Factory },
 ];
@@ -40,30 +38,31 @@ export const PRINCIPLE_IDS = PRINCIPLES.map((principle) => principle.id);
 
 export default function FightIQ({ applied, onToggleApplied }) {
   const { t } = useI18n();
-  const [open, setOpen] = useState("scout");
   const checked = applied;
-
-  function toggleChecked(id) {
-    onToggleApplied(id);
-  }
 
   return (
     <div className="iq-page">
       <header className="iq-hero">
-        <div>
+        <div className="iq-hero__copy">
           <span>Fight IQ</span>
           <h1>{t("iq.heroTitle")}</h1>
           <p>{t("iq.heroIntro")}</p>
         </div>
         <div className="iq-loop">
           {FLOW.map(([titleKey, textKey, Icon], index) => (
-            <div key={titleKey}>
-              <span>0{index + 1}</span>
-              <Icon aria-hidden="true" />
+            <div className="iq-loop__step" key={titleKey}>
+              <div className="iq-loop__head">
+                <span>0{index + 1}</span>
+                <Icon size={17} aria-hidden="true" />
+              </div>
               <strong>{t(`iq.flow.${titleKey}`)}</strong>
               <small>{t(`iq.flow.${textKey}`)}</small>
               {index < FLOW.length - 1 ? (
-                <ArrowRight aria-hidden="true" />
+                <ArrowRight
+                  className="iq-loop__arrow"
+                  size={15}
+                  aria-hidden="true"
+                />
               ) : null}
             </div>
           ))}
@@ -72,10 +71,23 @@ export default function FightIQ({ applied, onToggleApplied }) {
 
       <section className="principles-section">
         <div className="principles-intro">
-          <span>{t("iq.rulesKicker")}</span>
-          <h2>{t("iq.rulesTitle")}</h2>
-          <p>{t("iq.rulesIntro")}</p>
+          <div>
+            <span>{t("iq.rulesKicker")}</span>
+            <h2>{t("iq.rulesTitle")}</h2>
+            <p>{t("iq.rulesIntro")}</p>
+          </div>
           <div className="iq-progress">
+            <div className="iq-progress__meta">
+              <span>
+                {t("iq.progress", {
+                  n: checked.length,
+                  total: PRINCIPLES.length,
+                })}
+              </span>
+              <strong>
+                {Math.round((checked.length / PRINCIPLES.length) * 100)} %
+              </strong>
+            </div>
             <i>
               <b
                 style={{
@@ -83,64 +95,53 @@ export default function FightIQ({ applied, onToggleApplied }) {
                 }}
               />
             </i>
-            <span>
-              {t("iq.progress", {
-                n: checked.length,
-                total: PRINCIPLES.length,
-              })}
-            </span>
           </div>
         </div>
 
-        <div className="principle-list">
+        <div className="principle-grid">
           {PRINCIPLES.map((principle) => {
             const Icon = principle.icon;
-            const isOpen = open === principle.id;
             const isChecked = checked.includes(principle.id);
-            const detailId = `principle-detail-${principle.id}`;
             return (
               <article
                 key={principle.id}
-                className={`${isOpen ? "is-open" : ""} ${
-                  isChecked ? "is-checked" : ""
-                }`}
+                className={`principle-card ${isChecked ? "is-checked" : ""}`}
               >
+                <div className="principle-card__head">
+                  <span className="principle-card__num">
+                    {principle.number}
+                  </span>
+                  <span className="principle-card__icon" aria-hidden="true">
+                    <Icon size={18} />
+                  </span>
+                  <div className="principle-card__titles">
+                    <h3>{t(`iq.${principle.id}.title`)}</h3>
+                    <strong>{t(`iq.${principle.id}.lead`)}</strong>
+                  </div>
+                </div>
+
+                <p className="principle-card__body">
+                  {t(`iq.${principle.id}.body`)}
+                </p>
+
+                <div className="principle-card__cue">
+                  <CircleDot size={15} aria-hidden="true" />
+                  <span>{t(`iq.${principle.id}.cue`)}</span>
+                </div>
+
                 <button
                   type="button"
-                  className="principle-toggle"
-                  onClick={() => setOpen(isOpen ? null : principle.id)}
-                  aria-expanded={isOpen}
-                  aria-controls={detailId}
+                  className={`principle-card__toggle ${isChecked ? "is-checked" : ""}`}
+                  aria-pressed={isChecked}
+                  onClick={() => onToggleApplied(principle.id)}
                 >
-                  <span>{principle.number}</span>
-                  <Icon aria-hidden="true" />
-                  <div>
-                    <strong>{t(`iq.${principle.id}.title`)}</strong>
-                    <small>{t(`iq.${principle.id}.lead`)}</small>
-                  </div>
-                  <ChevronDown aria-hidden="true" />
+                  {isChecked ? (
+                    <Check size={15} aria-hidden="true" />
+                  ) : (
+                    <TimerReset size={15} aria-hidden="true" />
+                  )}
+                  <span>{isChecked ? t("iq.applied") : t("iq.setGoal")}</span>
                 </button>
-                {isOpen ? (
-                  <div className="principle-detail" id={detailId}>
-                    <p>{t(`iq.${principle.id}.body`)}</p>
-                    <div>
-                      <CircleDot aria-hidden="true" />
-                      <span>{t(`iq.${principle.id}.cue`)}</span>
-                    </div>
-                    <button
-                      type="button"
-                      aria-pressed={isChecked}
-                      onClick={() => toggleChecked(principle.id)}
-                    >
-                      {isChecked ? (
-                        <Check aria-hidden="true" />
-                      ) : (
-                        <TimerReset aria-hidden="true" />
-                      )}
-                      {isChecked ? t("iq.applied") : t("iq.setGoal")}
-                    </button>
-                  </div>
-                ) : null}
               </article>
             );
           })}
@@ -148,22 +149,22 @@ export default function FightIQ({ applied, onToggleApplied }) {
       </section>
 
       <section className="preflight">
-        <div>
-          <Swords aria-hidden="true" />
+        <div className="preflight__head">
+          <Swords size={20} aria-hidden="true" />
           <span>{t("iq.preflightTitle")}</span>
         </div>
         <ol>
           <li>
-            <b>1</b> {t("iq.preflight1")}
+            <b>01</b> <span>{t("iq.preflight1")}</span>
           </li>
           <li>
-            <b>2</b> {t("iq.preflight2")}
+            <b>02</b> <span>{t("iq.preflight2")}</span>
           </li>
           <li>
-            <b>3</b> {t("iq.preflight3")}
+            <b>03</b> <span>{t("iq.preflight3")}</span>
           </li>
           <li>
-            <b>4</b> {t("iq.preflight4")}
+            <b>04</b> <span>{t("iq.preflight4")}</span>
           </li>
         </ol>
       </section>

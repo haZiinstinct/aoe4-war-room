@@ -570,6 +570,12 @@ function matchupReasons(attacker, defender, a, b, ratio, settings, lang) {
   const nA = unitName(attacker, lang);
   const nD = unitName(defender, lang);
   const percent = (value) => `${Math.round(value * 100)} %`;
+  const fmt = (value, digits = 1) =>
+    Number(value)
+      .toFixed(digits)
+      .replace(".", lang === "de" ? "," : ".");
+  const hitUnitDe = (type) =>
+    type === "ranged" ? "je Projektil" : "je Treffer";
   const reasons = [];
 
   if (a.weapon.bonus > 0) {
@@ -578,7 +584,7 @@ function matchupReasons(attacker, defender, a, b, ratio, settings, lang) {
     reasons.push({
       title: L(`+${bonus} Bonusschaden`, `+${bonus} bonus damage`),
       text: L(
-        `${nA} trifft gezielt eine Klasse von ${nD}: ${Math.round(a.weapon.hitPerShot)} statt ${plainHit} Schaden je Projektil.`,
+        `${nA} trifft gezielt eine Klasse von ${nD}: ${Math.round(a.weapon.hitPerShot)} statt ${plainHit} Schaden ${hitUnitDe(a.weapon.type)}.`,
         `${nA} hits a class ${nD} belongs to: ${Math.round(a.weapon.hitPerShot)} instead of ${plainHit} damage per hit.`,
       ),
       good: true,
@@ -657,8 +663,8 @@ function matchupReasons(attacker, defender, a, b, ratio, settings, lang) {
     reasons.push({
       title: L("Freier Schaden beim Anlaufen", "Free damage on approach"),
       text: L(
-        `+${a.opening.rangeLead.toFixed(1)} Felder Reichweite: ${nD} braucht ~${a.opening.approachTime.toFixed(1)} s bis zum Kontakt – das sind ~${Math.round(a.opening.freeDamage)} Schaden (${percent(a.opening.freeDamage / b.hp)} der LP) ohne Gegenwehr.`,
-        `+${a.opening.rangeLead.toFixed(1)} tiles of range: ${nD} needs ~${a.opening.approachTime.toFixed(1)} s to close – about ${Math.round(a.opening.freeDamage)} damage (${percent(a.opening.freeDamage / b.hp)} of its HP) without reply.`,
+        `+${fmt(a.opening.rangeLead)} Felder Reichweite: ${nD} braucht ~${fmt(a.opening.approachTime)} s bis zum Kontakt – das sind ~${Math.round(a.opening.freeDamage)} Schaden (${percent(a.opening.freeDamage / b.hp)} der LP) ohne Gegenwehr.`,
+        `+${fmt(a.opening.rangeLead)} tiles of range: ${nD} needs ~${fmt(a.opening.approachTime)} s to close – about ${Math.round(a.opening.freeDamage)} damage (${percent(a.opening.freeDamage / b.hp)} of its HP) without reply.`,
       ),
       good: true,
     });
@@ -666,8 +672,8 @@ function matchupReasons(attacker, defender, a, b, ratio, settings, lang) {
     reasons.push({
       title: L("Reichweitenproblem", "Range problem"),
       text: L(
-        `${nA} muss erst ${b.opening.rangeLead.toFixed(1)} Felder überbrücken und verliert dabei ~${percent(b.opening.freeDamage / a.hp)} der LP.`,
-        `${nA} first has to close ${b.opening.rangeLead.toFixed(1)} tiles and loses ~${percent(b.opening.freeDamage / a.hp)} of its HP on the way.`,
+        `${nA} muss erst ${fmt(b.opening.rangeLead)} Felder überbrücken und verliert dabei ~${percent(b.opening.freeDamage / a.hp)} der LP.`,
+        `${nA} first has to close ${fmt(b.opening.rangeLead)} tiles and loses ~${percent(b.opening.freeDamage / a.hp)} of its HP on the way.`,
       ),
       good: false,
     });
@@ -692,12 +698,12 @@ function matchupReasons(attacker, defender, a, b, ratio, settings, lang) {
       text:
         costGap > 0
           ? L(
-              `Bei ${settings.budget} Ressourcen stehen ungefähr ${a.count.toFixed(1)} gegen ${b.count.toFixed(1)} Einheiten.`,
-              `At ${settings.budget} resources that is roughly ${a.count.toFixed(1)} vs ${b.count.toFixed(1)} units.`,
+              `Bei ${settings.budget} Ressourcen stehen ungefähr ${fmt(a.count)} gegen ${fmt(b.count)} Einheiten.`,
+              `At ${settings.budget} resources that is roughly ${fmt(a.count)} vs ${fmt(b.count)} units.`,
             )
           : L(
-              `${nA} kostet ${a.cost} statt ${b.cost}; bei ${settings.budget} Ressourcen stehen nur ${a.count.toFixed(1)} gegen ${b.count.toFixed(1)}.`,
-              `${nA} costs ${a.cost} instead of ${b.cost}; at ${settings.budget} resources that is only ${a.count.toFixed(1)} vs ${b.count.toFixed(1)}.`,
+              `${nA} kostet ${a.cost} statt ${b.cost}; bei ${settings.budget} Ressourcen stehen nur ${fmt(a.count)} gegen ${fmt(b.count)}.`,
+              `${nA} costs ${a.cost} instead of ${b.cost}; at ${settings.budget} resources that is only ${fmt(a.count)} vs ${fmt(b.count)}.`,
             ),
       good: costGap > 0,
     });
@@ -709,8 +715,8 @@ function matchupReasons(attacker, defender, a, b, ratio, settings, lang) {
     reasons.push({
       title: L("Rüstung frisst Schaden", "Armour eats damage"),
       text: L(
-        `${nD} blockt ${a.weapon.armor} von ${a.weapon.damage + a.weapon.upgradeAttack + a.weapon.bonus} Schaden je Projektil – es bleiben nur ${Math.round(a.weapon.hitPerShot)}${a.weapon.shots > 1 ? ` (× ${Number(a.weapon.shots.toFixed(1))})` : ""}.`,
-        `${nD} blocks ${a.weapon.armor} of ${a.weapon.damage + a.weapon.upgradeAttack + a.weapon.bonus} damage per hit – only ${Math.round(a.weapon.hitPerShot)} gets through${a.weapon.shots > 1 ? ` (× ${Number(a.weapon.shots.toFixed(1))})` : ""}.`,
+        `${nD} blockt ${a.weapon.armor} von ${a.weapon.damage + a.weapon.upgradeAttack + a.weapon.bonus} Schaden ${hitUnitDe(a.weapon.type)} – es bleiben nur ${Math.round(a.weapon.hitPerShot)}${a.weapon.shots > 1 ? ` (× ${fmt(a.weapon.shots)})` : ""}.`,
+        `${nD} blocks ${a.weapon.armor} of ${a.weapon.damage + a.weapon.upgradeAttack + a.weapon.bonus} damage per hit – only ${Math.round(a.weapon.hitPerShot)} gets through${a.weapon.shots > 1 ? ` (× ${fmt(a.weapon.shots)})` : ""}.`,
       ),
       good: false,
     });
@@ -721,7 +727,7 @@ function matchupReasons(attacker, defender, a, b, ratio, settings, lang) {
     reasons.push({
       title: L("Rüstungsvorteil", "Armour advantage"),
       text: L(
-        `${nA} blockt ${b.weapon.armor} von ${b.weapon.damage + b.weapon.upgradeAttack + b.weapon.bonus} gegnerischen Schadenspunkten je Projektil.`,
+        `${nA} blockt ${b.weapon.armor} von ${b.weapon.damage + b.weapon.upgradeAttack + b.weapon.bonus} gegnerischen Schadenspunkten ${hitUnitDe(b.weapon.type)}.`,
         `${nA} blocks ${b.weapon.armor} of ${b.weapon.damage + b.weapon.upgradeAttack + b.weapon.bonus} enemy damage per hit.`,
       ),
       good: true,
@@ -756,8 +762,8 @@ function matchupReasons(attacker, defender, a, b, ratio, settings, lang) {
       text:
         ratio > 1
           ? L(
-              `Schaden, Haltbarkeit und Kosten greifen hier besser ineinander: ${a.weapon.dps.toFixed(1)} DPS bei ${a.hp} LP gegen ${b.weapon.dps.toFixed(1)} DPS bei ${b.hp} LP.`,
-              `Damage, durability and cost mesh better here: ${a.weapon.dps.toFixed(1)} DPS at ${a.hp} HP versus ${b.weapon.dps.toFixed(1)} DPS at ${b.hp} HP.`,
+              `Schaden, Haltbarkeit und Kosten greifen hier besser ineinander: ${fmt(a.weapon.dps)} DPS bei ${a.hp} LP gegen ${fmt(b.weapon.dps)} DPS bei ${b.hp} LP.`,
+              `Damage, durability and cost mesh better here: ${fmt(a.weapon.dps)} DPS at ${a.hp} HP versus ${fmt(b.weapon.dps)} DPS at ${b.hp} HP.`,
             )
           : L(
               "Ohne Klassenbonus entscheiden Support, Zahl, Position und Fokusfeuer.",

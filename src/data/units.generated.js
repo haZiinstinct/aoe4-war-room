@@ -2668,7 +2668,7 @@ export const units = [
    ],
    "de": [
     "+ Hohe Bewegungsgeschwindigkeit",
-    "+ Wenn die Gesundheit unter %1 % fällt, wird sie geheilt und erhält erhöhten Schaden",
+    "+ Wenn die Gesundheit unter 25 % fällt, wird sie geheilt und erhält erhöhten Schaden",
     "- Niedrige Rüstung",
     "- Konter: Bogenschützen"
    ]

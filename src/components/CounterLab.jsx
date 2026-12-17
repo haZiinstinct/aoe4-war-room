@@ -2,12 +2,14 @@ import {
   AlertTriangle,
   ArrowDown,
   ArrowLeftRight,
+  BookOpen,
   Calculator,
   Check,
   ChevronDown,
   ChevronRight,
   Coins,
   Crosshair,
+  Crown,
   Footprints,
   Info,
   Layers,
@@ -26,7 +28,7 @@ import {
   Users,
   Zap,
 } from "lucide-react";
-import { memo, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import { romanAge } from "../data/localization";
 import { useI18n } from "../i18n/LanguageProvider.jsx";
 import { EDGE_DISPLAY_LIMIT, EDGE_THRESHOLDS } from "../lib/matchup.config";
@@ -85,58 +87,191 @@ const SettingButton = memo(
   },
 );
 
-function MatchupUnit({ unit, side, age, onChoose, active }) {
+function MatchupUnit({
+  unit,
+  side,
+  age,
+  onChoose,
+  onOpenDossier,
+  active,
+  winner,
+}) {
   const { t, unitName, roleLabel, civName, ageLabel, formatNumber } = useI18n();
   const stats = statsAt(unit, age);
   const locked = unit.minAge > age;
   return (
-    <button
-      type="button"
-      className={`matchup-unit matchup-unit--${side} ${active ? "is-picking" : ""}`}
-      onClick={onChoose}
-      aria-label={t("lab.change", { name: unitName(unit) })}
+    <div
+      className={`matchup-unit matchup-unit--${side} ${active ? "is-picking" : ""} ${winner ? "is-winner" : ""}`}
     >
-      <span className="matchup-unit__label">
-        {side === "mine" ? t("lab.mine") : t("lab.enemy")}
-      </span>
-      <UnitAvatar unit={unit} size="hero" decorative />
-      <span className="matchup-unit__copy">
-        <strong>{unitName(unit)}</strong>
-        <span>{roleLabel(unit)}</span>
-        <small>
-          {ageLabel(unit.minAge)}
-          {unit.unique && unit.civs[0] ? ` · ${civName(unit.civs[0])}` : ""}
-        </small>
-      </span>
-      <span className="matchup-unit__stats">
-        <b>
-          <Shield size={13} aria-hidden="true" /> {stats.hp || "–"}{" "}
-          {t("lab.hp")}
-        </b>
-        <b>
-          <Footprints size={13} aria-hidden="true" />{" "}
-          {stats.movement
-            ? formatNumber(Number(stats.movement.toFixed(2)))
-            : "–"}
-        </b>
-        <b>
-          <Coins size={13} aria-hidden="true" />{" "}
-          {stats.costs.total || t("lab.special")}
-        </b>
-      </span>
-      <span
-        className={`matchup-unit__age ${locked ? "is-locked" : ""}`}
-        title={
-          locked
-            ? t("lab.notYetAvailable", { age: romanAge(unit.minAge) })
-            : undefined
-        }
+      <div className="matchup-unit__top">
+        <span className="matchup-unit__label">
+          {winner ? <Crown size={12} aria-hidden="true" /> : null}
+          {side === "mine" ? t("lab.mine") : t("lab.enemy")}
+        </span>
+        <div className="matchup-unit__actions">
+          {active ? (
+            <span className="matchup-unit__active-pill">
+              {t("lab.pickingNow")}
+            </span>
+          ) : null}
+          <button
+            type="button"
+            className="matchup-unit__dossier"
+            onClick={onOpenDossier}
+            aria-label={`${t("lab.openDossier")}: ${unitName(unit)}`}
+            title={t("lab.openDossier")}
+          >
+            <BookOpen size={13} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        className="matchup-unit__body"
+        onClick={onChoose}
+        aria-label={t("lab.change", { name: unitName(unit) })}
       >
-        {locked
-          ? t("lab.notYetAvailable", { age: romanAge(unit.minAge) })
-          : t("lab.ageStats", { age: romanAge(stats.age ?? age) })}
-      </span>
-    </button>
+        <UnitAvatar unit={unit} size="hero" decorative />
+        <span className="matchup-unit__copy">
+          <strong>{unitName(unit)}</strong>
+          <span>{roleLabel(unit)}</span>
+          <small>
+            {ageLabel(unit.minAge)}
+            {unit.unique && unit.civs[0] ? ` · ${civName(unit.civs[0])}` : ""}
+          </small>
+        </span>
+        <span className="matchup-unit__stats">
+          <b>
+            <Shield size={13} aria-hidden="true" /> {stats.hp || "–"}{" "}
+            {t("lab.hp")}
+          </b>
+          <b>
+            <Footprints size={13} aria-hidden="true" />{" "}
+            {stats.movement
+              ? formatNumber(Number(stats.movement.toFixed(2)))
+              : "–"}
+          </b>
+          <b>
+            <Coins size={13} aria-hidden="true" />{" "}
+            {stats.costs.total || t("lab.special")}
+          </b>
+        </span>
+        <span className="matchup-unit__footer">
+          <span
+            className={`matchup-unit__age ${locked ? "is-locked" : ""}`}
+            title={
+              locked
+                ? t("lab.notYetAvailable", { age: romanAge(unit.minAge) })
+                : undefined
+            }
+          >
+            {locked
+              ? t("lab.notYetAvailable", { age: romanAge(unit.minAge) })
+              : t("lab.ageStats", { age: romanAge(stats.age ?? age) })}
+          </span>
+          <span className="matchup-unit__tap-hint">{t("lab.tapToChange")}</span>
+        </span>
+      </button>
+    </div>
+  );
+}
+
+/** Kompakte Head-to-Head-Stat-Balken direkt in der Arena. */
+function HeadToHeadBars({ result, settings }) {
+  const { t, formatNumber } = useI18n();
+  if (!result?.comparable) return null;
+
+  const fmt = (value, digits = 1) =>
+    formatNumber(Number(Number(value || 0).toFixed(digits)));
+
+  const metrics = [
+    {
+      key: "dps",
+      label: t("lab.h2hDps"),
+      left: result.attacker.weapon.dps || 0,
+      right: result.defender.weapon.dps || 0,
+      digits: 1,
+    },
+    {
+      key: "hp",
+      label: t("lab.h2hHp"),
+      left: result.attacker.hp || 0,
+      right: result.defender.hp || 0,
+      digits: 0,
+    },
+    ...(settings.mode === "resources"
+      ? [
+          {
+            key: "count",
+            label: t("lab.h2hCount"),
+            left: result.attacker.count || 0,
+            right: result.defender.count || 0,
+            digits: 1,
+          },
+        ]
+      : []),
+    {
+      key: "range",
+      label: t("lab.h2hRange"),
+      left: result.attacker.weapon.range || 0,
+      right: result.defender.weapon.range || 0,
+      digits: 1,
+    },
+    {
+      key: "speed",
+      label: t("lab.h2hSpeed"),
+      left: result.attacker.stats.movement || 0,
+      right: result.defender.stats.movement || 0,
+      digits: 2,
+    },
+  ];
+
+  return (
+    <div className="h2h-panel" aria-label={t("lab.h2hTitle")}>
+      <div className="h2h-panel__title">{t("lab.h2hTitle")}</div>
+      <div className="h2h-rows">
+        {metrics.map((metric) => {
+          const maxVal = Math.max(metric.left, metric.right, 0.01);
+          const leftPct = Math.max(6, Math.round((metric.left / maxVal) * 100));
+          const rightPct = Math.max(
+            6,
+            Math.round((metric.right / maxVal) * 100),
+          );
+          const leftLeads = metric.left > metric.right * 1.03;
+          const rightLeads = metric.right > metric.left * 1.03;
+          return (
+            <div className="h2h-row" key={metric.key}>
+              <strong
+                className={`h2h-val h2h-val--left ${leftLeads ? "is-lead" : ""}`}
+              >
+                {fmt(metric.left, metric.digits)}
+              </strong>
+              <div className="h2h-bar-group" aria-hidden="true">
+                <div className="h2h-track h2h-track--left">
+                  <i
+                    className={leftLeads ? "is-lead" : ""}
+                    style={{ width: `${leftPct}%` }}
+                  />
+                </div>
+                <span className="h2h-label">{metric.label}</span>
+                <div className="h2h-track h2h-track--right">
+                  <i
+                    className={rightLeads ? "is-lead" : ""}
+                    style={{ width: `${rightPct}%` }}
+                  />
+                </div>
+              </div>
+              <strong
+                className={`h2h-val h2h-val--right ${rightLeads ? "is-lead" : ""}`}
+              >
+                {fmt(metric.right, metric.digits)}
+              </strong>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -681,17 +816,19 @@ function DrillTeaser({ target, onOpenDrills }) {
           {t("lab.drillBodyPost")}
         </p>
       </div>
-      <div className="drill-teaser__meta">
-        <span>{t("lab.drillGoal")}</span>
-        <strong>{t("lab.drillGoalValue")}</strong>
-      </div>
-      <div className="drill-teaser__meta">
-        <span>{t("lab.drillReward")}</span>
-        <strong>{t("lab.drillRewardValue")}</strong>
-      </div>
       <button className="primary-button" type="button" onClick={onOpenDrills}>
         {t("lab.drillStart")} <Swords size={16} aria-hidden="true" />
       </button>
+      <div className="drill-teaser__metas">
+        <div className="drill-teaser__meta">
+          <span>{t("lab.drillGoal")}</span>
+          <strong>{t("lab.drillGoalValue")}</strong>
+        </div>
+        <div className="drill-teaser__meta">
+          <span>{t("lab.drillReward")}</span>
+          <strong>{t("lab.drillRewardValue")}</strong>
+        </div>
+      </div>
     </section>
   );
 }
@@ -723,6 +860,24 @@ export default function CounterLab({
   const [mySplit, setMySplit] = useState(0.5);
   const [enemySplit, setEnemySplit] = useState(0.5);
   const [copied, setCopied] = useState(false);
+  const [mobilePickerOpen, setMobilePickerOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobilePickerOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    function onKey(event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMobilePickerOpen(false);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [mobilePickerOpen]);
 
   const unitById = useMemo(() => new Map(units.map((u) => [u.id, u])), [units]);
 
@@ -804,11 +959,35 @@ export default function CounterLab({
           ? minePartner
           : enemyPartner;
 
+  const activeSlotLabel =
+    pickerSlot === "mine"
+      ? subMode === "comp"
+        ? `${t("comp.myArmy")} · ${t("comp.slot1")}`
+        : t("lab.mine")
+      : pickerSlot === "enemy"
+        ? subMode === "comp"
+          ? `${t("comp.enemyArmy")} · ${t("comp.slot1")}`
+          : t("lab.enemy")
+        : pickerSlot === "mine2"
+          ? `${t("comp.myArmy")} · ${t("comp.slot2")}`
+          : `${t("comp.enemyArmy")} · ${t("comp.slot2")}`;
+
+  function chooseSlot(slot) {
+    setPickerSlot(slot);
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 760px)").matches
+    ) {
+      setMobilePickerOpen(true);
+    }
+  }
+
   function selectFromPicker(unit) {
     if (pickerSlot === "mine") onPairChange({ mine: unit, enemy });
     else if (pickerSlot === "enemy") onPairChange({ mine, enemy: unit });
     else if (pickerSlot === "mine2") setMinePartner(unit);
     else setEnemyPartner(unit);
+    setMobilePickerOpen(false);
   }
 
   function swap() {
@@ -857,16 +1036,30 @@ export default function CounterLab({
   }
 
   const activeModeResult = subMode === "comp" ? compResult : result;
+  const arenaTone = activeModeResult?.verdict?.tone ?? "neutral";
 
   return (
     <div className="counter-layout">
-      <UnitPicker
-        units={units}
-        civilizations={civilizations}
-        selected={activePickerUnit}
-        onSelect={selectFromPicker}
-        hint={subMode === "comp" ? t("comp.pickHint") : undefined}
-      />
+      <div className={`picker-drawer ${mobilePickerOpen ? "is-open" : ""}`}>
+        <button
+          type="button"
+          className="picker-drawer__backdrop"
+          tabIndex={-1}
+          aria-label={t("lab.closePicker")}
+          onClick={() => setMobilePickerOpen(false)}
+        />
+        <div className="picker-drawer__panel">
+          <UnitPicker
+            units={units}
+            civilizations={civilizations}
+            selected={activePickerUnit}
+            onSelect={selectFromPicker}
+            hint={subMode === "comp" ? t("comp.pickHint") : undefined}
+            activeSlotLabel={activeSlotLabel}
+            onClose={() => setMobilePickerOpen(false)}
+          />
+        </div>
+      </div>
 
       <div className="counter-workspace">
         <div className="lab-modebar">
@@ -913,7 +1106,7 @@ export default function CounterLab({
           </div>
         </div>
 
-        <section className="matchup-arena">
+        <section className={`matchup-arena matchup-arena--${arenaTone}`}>
           <div className="matchup-arena__topline">
             <div>
               <span>{t("lab.activeMatchup")}</span>
@@ -974,7 +1167,11 @@ export default function CounterLab({
                   side="mine"
                   age={settings.age}
                   active={pickerSlot === "mine"}
-                  onChoose={() => setPickerSlot("mine")}
+                  winner={
+                    result.comparable && result.verdict.tone === "positive"
+                  }
+                  onChoose={() => chooseSlot("mine")}
+                  onOpenDossier={() => onOpenUnit(mine)}
                 />
 
                 <div className={`verdict verdict--${result.verdict.tone}`}>
@@ -982,8 +1179,9 @@ export default function CounterLab({
                     type="button"
                     onClick={swap}
                     aria-label={t("lab.swap")}
+                    title={t("lab.swap")}
                   >
-                    <ArrowLeftRight size={18} aria-hidden="true" />
+                    <ArrowLeftRight size={17} aria-hidden="true" />
                   </button>
                   <span>{t("lab.versus")}</span>
                   <div className="verdict__arrow" aria-hidden="true">
@@ -1010,7 +1208,11 @@ export default function CounterLab({
                   side="enemy"
                   age={settings.age}
                   active={pickerSlot === "enemy"}
-                  onChoose={() => setPickerSlot("enemy")}
+                  winner={
+                    result.comparable && result.verdict.tone === "negative"
+                  }
+                  onChoose={() => chooseSlot("enemy")}
+                  onOpenDossier={() => onOpenUnit(enemy)}
                 />
               </div>
 
@@ -1020,42 +1222,7 @@ export default function CounterLab({
                 rightLabel={unitName(mine)}
               />
 
-              <div className="selection-steps">
-                <button
-                  type="button"
-                  className={pickerSlot === "mine" ? "is-active" : ""}
-                  aria-pressed={pickerSlot === "mine"}
-                  onClick={() => setPickerSlot("mine")}
-                >
-                  <span>1</span>
-                  <div>
-                    <small>{t("lab.step1")}</small>
-                    <strong>{unitName(mine)}</strong>
-                  </div>
-                  <ChevronRight size={16} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  className={pickerSlot === "enemy" ? "is-active" : ""}
-                  aria-pressed={pickerSlot === "enemy"}
-                  onClick={() => setPickerSlot("enemy")}
-                >
-                  <span>2</span>
-                  <div>
-                    <small>{t("lab.step2")}</small>
-                    <strong>{unitName(enemy)}</strong>
-                  </div>
-                  <ChevronRight size={16} aria-hidden="true" />
-                </button>
-                <button
-                  className="primary-button"
-                  type="button"
-                  onClick={() => onOpenUnit(mine)}
-                >
-                  {t("lab.openDossier")}{" "}
-                  <ChevronRight size={16} aria-hidden="true" />
-                </button>
-              </div>
+              <HeadToHeadBars result={result} settings={settings} />
             </>
           ) : (
             <>
@@ -1082,7 +1249,7 @@ export default function CounterLab({
                         key={slot}
                         className={`comp-slot ${pickerSlot === slot ? "is-picking" : ""}`}
                         aria-pressed={pickerSlot === slot}
-                        onClick={() => setPickerSlot(slot)}
+                        onClick={() => chooseSlot(slot)}
                       >
                         <UnitAvatar unit={unit} size="medium" decorative />
                         <span>
@@ -1118,8 +1285,9 @@ export default function CounterLab({
                     type="button"
                     onClick={swap}
                     aria-label={t("lab.swap")}
+                    title={t("lab.swap")}
                   >
-                    <ArrowLeftRight size={18} aria-hidden="true" />
+                    <ArrowLeftRight size={17} aria-hidden="true" />
                   </button>
                   <span>{t("lab.versus")}</span>
                   <div className="verdict__arrow" aria-hidden="true">
@@ -1163,7 +1331,7 @@ export default function CounterLab({
                         key={slot}
                         className={`comp-slot ${pickerSlot === slot ? "is-picking" : ""}`}
                         aria-pressed={pickerSlot === slot}
-                        onClick={() => setPickerSlot(slot)}
+                        onClick={() => chooseSlot(slot)}
                       >
                         <UnitAvatar unit={unit} size="medium" decorative />
                         <span>
