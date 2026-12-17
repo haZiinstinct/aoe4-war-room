@@ -1,6 +1,7 @@
-// Auto-generated from aoe4world/data @ b2cd382. Do not edit by hand.
-export const dataCommit = "b2cd382";
-export const dataDate = "2026-05-04";
+// Auto-generated from aoe4world/data @ 4152ba7. Do not edit by hand.
+export const dataCommit = "4152ba7";
+export const dataDate = "2026-12-07";
+export const dataPatch = "17.1.12388";
 
 export const units = [
  {
@@ -13,6 +14,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/akinji-2.png",
   "description": "Highly mobile long ranged cavalry which fires two arrows in quick succession. \n+ High mobility\n- Weak vs ranged units",
+  "traits": {
+   "en": [
+    "+ High mobility",
+    "- Weak vs ranged units"
+   ],
+   "de": [
+    "+ Hohe Mobilität",
+    "- Schwach gegen Fernkämpfer"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Cavalry"
   ],
@@ -38,6 +49,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 160,
    "popcap": 1,
    "time": 24
@@ -50,7 +62,8 @@ export const units = [
     "speed": 2.625,
     "range": 4.5,
     "burst": false,
-    "modifiers": []
+    "modifiers": [],
+    "burstCount": 2
    }
   ],
   "ages": {
@@ -67,6 +80,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 1,
      "time": 24
@@ -79,7 +93,8 @@ export const units = [
       "speed": 2.625,
       "range": 4.5,
       "burst": false,
-      "modifiers": []
+      "modifiers": [],
+      "burstCount": 2
      }
     ]
    },
@@ -96,6 +111,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 1,
      "time": 24
@@ -108,7 +124,8 @@ export const units = [
       "speed": 2.625,
       "range": 4.5,
       "burst": false,
-      "modifiers": []
+      "modifiers": [],
+      "burstCount": 2
      }
     ]
    },
@@ -125,6 +142,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 1,
      "time": 24
@@ -137,14 +155,19 @@ export const units = [
       "speed": 2.625,
       "range": 4.5,
       "burst": false,
-      "modifiers": []
+      "modifiers": [],
+      "burstCount": 2
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -155,9 +178,23 @@ export const units = [
   "civs": [
    "tug"
   ],
-  "minAge": 1,
+  "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/amir-warrior-1.png",
   "description": "Powerful Heavy Infantry trained for free that excels in combat near to Tughlaqabad Forts. \n+ No population cost\n+ High health and armor\n- Rapidly loses strength away from Tughlaqabad Forts\n- Countered by Crossbowmen",
+  "traits": {
+   "en": [
+    "+ No population cost",
+    "+ High health and armor",
+    "- Rapidly loses strength away from Tughlaqabad Forts",
+    "- Countered by Crossbowmen"
+   ],
+   "de": [
+    "+ Keine Bevölkerungskosten",
+    "+ Hohe Gesundheit und Rüstung",
+    "- Verliert abseits von Tughlaqabad-Forts schnell an Kraft",
+    "- Kann durch Armbrustschützen gekontert werden"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -183,6 +220,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 80,
    "popcap": 0,
    "time": 20.5
@@ -199,7 +237,7 @@ export const units = [
    }
   ],
   "ages": {
-   "1": {
+   "2": {
     "hp": 180,
     "armor": {
      "melee": 3,
@@ -212,6 +250,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 80,
      "popcap": 0,
      "time": 20.5
@@ -231,7 +270,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -247,6 +290,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/arbaletrier-3.png",
   "description": "High damage ranged unit with a defensive pavise shield. Best used when supported by others.\n+ Anti-heavy specialist\n+ Comes with melee armor\n- Low health\n- Countered by Horsemen\n\nMercenary that can be purchased per 4 units for a total of 440 Olive Oil.\n\nThis Mercenary can only be purchased on Mercenary Houses built near a neutral Trade Post that list this unit. The chance of this unit being available on a Trade Post is 20%.",
+  "traits": {
+   "en": [
+    "+ Anti-heavy specialist",
+    "+ Comes with melee armor",
+    "- Low health",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Spezialeinheit gegen schwere Einheiten",
+    "+ Mit Nahkampfrüstung",
+    "- Niedrige Gesundheit",
+    "- Konter: Reiter"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry"
   ],
@@ -271,6 +328,7 @@ export const units = [
    "gold": 40,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 120,
    "popcap": 1,
    "time": 22.5
@@ -310,6 +368,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 22.5
@@ -349,6 +408,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 22.5
@@ -378,7 +438,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -401,11 +465,24 @@ export const units = [
    "mo",
    "ot",
    "ru",
-   "tug"
+   "tug",
+   "vik"
   ],
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/archer-2.png",
   "description": "Cheap ranged infantry with good damage vs. unarmored targets.\n+ High rate of fire\n- Weak against high ranged armor targets\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ High rate of fire",
+    "- Weak against high ranged armor targets",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Hohe Feuerrate",
+    "- Schwach gegen weit entfernte gepanzerte Ziele",
+    "- Konter: Reiter"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry"
   ],
@@ -430,6 +507,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 80,
    "popcap": 1,
    "time": 15
@@ -460,8 +538,7 @@ export const units = [
       "groups": [
        [
         "light",
-        "gunpowder",
-        "infantry"
+        "gunpowder"
        ]
       ]
      }
@@ -482,6 +559,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 80,
      "popcap": 1,
      "time": 15
@@ -512,8 +590,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -534,6 +611,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 80,
      "popcap": 1,
      "time": 15
@@ -564,8 +642,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -586,6 +663,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 80,
      "popcap": 1,
      "time": 15
@@ -616,8 +694,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -628,7 +705,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -643,6 +724,18 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/atakebune-4.png",
   "description": "Large sailed war vessel armed with rockets.\n+ Anti-structure specialist\n- Vulnerable vs. Incendiary Ships\n- Low movement speed",
+  "traits": {
+   "en": [
+    "+ Anti-structure specialist",
+    "- Vulnerable vs. Incendiary Ships",
+    "- Low movement speed"
+   ],
+   "de": [
+    "+ Effektiv gegen Gebäude",
+    "- Anfällig gegen Brandschiffe",
+    "- Geringe Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
    "Warship"
   ],
@@ -656,7 +749,7 @@ export const units = [
    "ship"
   ],
   "category": "marine",
-  "hp": 650,
+  "hp": 700,
   "armor": {
    "melee": 0,
    "ranged": 5
@@ -668,6 +761,7 @@ export const units = [
    "gold": 220,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 540,
    "popcap": 5,
    "time": 45
@@ -695,7 +789,7 @@ export const units = [
   ],
   "ages": {
    "4": {
-    "hp": 650,
+    "hp": 700,
     "armor": {
      "melee": 0,
      "ranged": 5
@@ -707,6 +801,7 @@ export const units = [
      "gold": 220,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 540,
      "popcap": 5,
      "time": 45
@@ -736,7 +831,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -750,6 +849,19 @@ export const units = [
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/atgeirmadr-1.png",
   "description": "Infantry best used against mounted units. Attacks faster with nearby Varangians.\n+ Anti-cavalry specialist\n+ Additional damage against Elephants\n- Weak against armored infantry\n- Countered by Archers",
+  "traits": {
+   "en": [
+    "+ Anti-cavalry specialist",
+    "+ Additional damage against Elephants",
+    "- Weak against armored infantry",
+    "- Countered by Archers"
+   ],
+   "de": [
+    "+ Anti-Kavallerie-Spezialisten",
+    "+ Zusätzlicher Schaden bei Elefanten",
+    "- Konter durch Bogenschützen"
+   ]
+  },
   "displayClasses": [
    "Light Melee Varangian Infantry"
   ],
@@ -775,6 +887,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 90,
    "popcap": 1,
    "time": 17
@@ -834,6 +947,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 17
@@ -893,6 +1007,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 17
@@ -952,6 +1067,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 17
@@ -1011,6 +1127,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 17
@@ -1060,7 +1177,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": true,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -1074,6 +1195,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/attack-ship-2.png",
   "description": "Ship equipped with broadside ballistae.\n+ Strong against Arrow Ships\n- Lower maneuverability",
+  "traits": {
+   "en": [
+    "+ Strong against Arrow Ships",
+    "- Lower maneuverability"
+   ],
+   "de": [
+    "+ Stark gegen Bogenschützenschiffe",
+    "- Schlechte Manövrierfähigkeit"
+   ]
+  },
   "displayClasses": [
    "Springald Ship"
   ],
@@ -1098,6 +1229,7 @@ export const units = [
    "gold": 30,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 340,
    "popcap": 3,
    "time": 30
@@ -1131,35 +1263,6 @@ export const units = [
       ]
      }
     ]
-   },
-   {
-    "name": "Cannon",
-    "type": "siege",
-    "damage": 40,
-    "speed": 4.125,
-    "range": 8,
-    "burst": false,
-    "modifiers": [
-     {
-      "value": 45,
-      "property": "siegeAttack",
-      "groups": [
-       [
-        "archer",
-        "ship"
-       ]
-      ]
-     },
-     {
-      "value": 80,
-      "property": "siegeAttack",
-      "groups": [
-       [
-        "building"
-       ]
-      ]
-     }
-    ]
    }
   ],
   "ages": {
@@ -1176,6 +1279,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 340,
      "popcap": 3,
      "time": 30
@@ -1209,42 +1313,17 @@ export const units = [
         ]
        }
       ]
-     },
-     {
-      "name": "Cannon",
-      "type": "siege",
-      "damage": 40,
-      "speed": 4.125,
-      "range": 8,
-      "burst": false,
-      "modifiers": [
-       {
-        "value": 45,
-        "property": "siegeAttack",
-        "groups": [
-         [
-          "archer",
-          "ship"
-         ]
-        ]
-       },
-       {
-        "value": 80,
-        "property": "siegeAttack",
-        "groups": [
-         [
-          "building"
-         ]
-        ]
-       }
-      ]
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -1261,6 +1340,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/baghlah-2.png",
   "description": "Ship equipped with broadside ballistae.\n+ Strong against Arrow Ships\n- Lower maneuverability",
+  "traits": {
+   "en": [
+    "+ Strong against Arrow Ships",
+    "- Lower maneuverability"
+   ],
+   "de": [
+    "+ Stark gegen Bogenschützenschiffe",
+    "- Schlechte Manövrierfähigkeit"
+   ]
+  },
   "displayClasses": [
    "Springald Ship"
   ],
@@ -1285,6 +1374,7 @@ export const units = [
    "gold": 30,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 340,
    "popcap": 3,
    "time": 30
@@ -1334,6 +1424,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 340,
      "popcap": 3,
      "time": 30
@@ -1373,7 +1464,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -1387,6 +1482,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/ballista-elephant-3.png",
   "description": "Ballista mounted elephant effective at dealing with melee infantry and hitting multiple targets.\n+ High health and armor\n+ Bonus damage vs. melee\n- Slow movement speed",
+  "traits": {
+   "en": [
+    "+ High health and armor",
+    "+ Bonus damage vs. melee",
+    "- Slow movement speed"
+   ],
+   "de": [
+    "+ Hohe Gesundheit und Rüstung",
+    "+ Bonusschaden gegen Nahkampf",
+    "- Niedrige Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
    "Heavy Cavalry",
    "Elephant"
@@ -1403,19 +1510,20 @@ export const units = [
   "category": "belagerung",
   "hp": 400,
   "armor": {
-   "melee": 2,
+   "melee": 4,
    "ranged": 2
   },
   "movement": 1,
   "costs": {
-   "food": 300,
+   "food": 250,
    "wood": 0,
    "gold": 350,
    "stone": 0,
    "oliveoil": 0,
-   "total": 650,
-   "popcap": 4,
-   "time": 45
+   "silver": 0,
+   "total": 600,
+   "popcap": 3,
+   "time": 40
   },
   "weapons": [
    {
@@ -1427,7 +1535,7 @@ export const units = [
     "burst": false,
     "modifiers": [
      {
-      "value": 13,
+      "value": 15,
       "property": "rangedAttack",
       "groups": [
        [
@@ -1453,19 +1561,20 @@ export const units = [
    "3": {
     "hp": 400,
     "armor": {
-     "melee": 2,
+     "melee": 4,
      "ranged": 2
     },
     "movement": 1,
     "costs": {
-     "food": 300,
+     "food": 250,
      "wood": 0,
      "gold": 350,
      "stone": 0,
      "oliveoil": 0,
-     "total": 650,
-     "popcap": 4,
-     "time": 45
+     "silver": 0,
+     "total": 600,
+     "popcap": 3,
+     "time": 40
     },
     "weapons": [
      {
@@ -1477,7 +1586,7 @@ export const units = [
       "burst": false,
       "modifiers": [
        {
-        "value": 13,
+        "value": 15,
         "property": "rangedAttack",
         "groups": [
          [
@@ -1503,19 +1612,20 @@ export const units = [
    "4": {
     "hp": 475,
     "armor": {
-     "melee": 3,
+     "melee": 5,
      "ranged": 3
     },
     "movement": 1,
     "costs": {
-     "food": 300,
+     "food": 250,
      "wood": 0,
      "gold": 350,
      "stone": 0,
      "oliveoil": 0,
-     "total": 650,
-     "popcap": 4,
-     "time": 45
+     "silver": 0,
+     "total": 600,
+     "popcap": 3,
+     "time": 40
     },
     "weapons": [
      {
@@ -1527,7 +1637,7 @@ export const units = [
       "burst": false,
       "modifiers": [
        {
-        "value": 15,
+        "value": 17,
         "property": "rangedAttack",
         "groups": [
          [
@@ -1552,8 +1662,12 @@ export const units = [
    }
   },
   "flags": {
-   "splash": false,
+   "splash": true,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -1571,6 +1685,16 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/baochuan-4.png",
   "description": "Large sailed war vessel armed with broadside cannons.\n+ Anti-structure specialist\n- Low movement speed",
+  "traits": {
+   "en": [
+    "+ Anti-structure specialist",
+    "- Low movement speed"
+   ],
+   "de": [
+    "+ Effektiv gegen Gebäude",
+    "- Geringe Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
    "Warship"
   ],
@@ -1596,6 +1720,7 @@ export const units = [
    "gold": 200,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 600,
    "popcap": 5,
    "time": 45
@@ -1618,7 +1743,8 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 3
    }
   ],
   "ages": {
@@ -1635,6 +1761,7 @@ export const units = [
      "gold": 200,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 600,
      "popcap": 5,
      "time": 45
@@ -1657,14 +1784,19 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 3
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -1691,13 +1823,27 @@ export const units = [
    "od",
    "ot",
    "ru",
+   "sco",
    "sen",
    "tug",
+   "vik",
    "zx"
   ],
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/battering-ram-3.png",
   "description": "Durable infantry transport effective against buildings and walls.\n+ High ranged armor\n+ High health\n- Takes bonus damage from melee attacks\n- Can only attack buildings\n- Slow movement speed",
+  "traits": {
+   "en": [
+    "+ High ranged armor",
+    "+ High health",
+    "- Takes bonus damage from melee attacks",
+    "- Can only attack buildings"
+   ],
+   "de": [
+    "+ Hohe Fernkampfrüstung",
+    "+ Hohe Gesundheit"
+   ]
+  },
   "displayClasses": [
    "Siege"
   ],
@@ -1707,10 +1853,14 @@ export const units = [
    "ranged"
   ],
   "category": "belagerung",
-  "hp": 370,
+  "hp": 410,
   "armor": {
    "melee": 0,
    "ranged": 0
+  },
+  "resistance": {
+   "melee": 0,
+   "ranged": 95
   },
   "movement": 0.75,
   "costs": {
@@ -1719,6 +1869,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 200,
    "popcap": 1,
    "time": 35
@@ -1726,7 +1877,7 @@ export const units = [
   "weapons": [],
   "ages": {
    "1": {
-    "hp": 370,
+    "hp": 410,
     "armor": {
      "melee": 0,
      "ranged": 0
@@ -1738,14 +1889,19 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 200,
      "popcap": 1,
      "time": 35
     },
-    "weapons": []
+    "weapons": [],
+    "resistance": {
+     "melee": 0,
+     "ranged": 95
+    }
    },
    "2": {
-    "hp": 370,
+    "hp": 410,
     "armor": {
      "melee": 0,
      "ranged": 0
@@ -1757,16 +1913,25 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 200,
      "popcap": 1,
      "time": 35
     },
-    "weapons": []
+    "weapons": [],
+    "resistance": {
+     "melee": 0,
+     "ranged": 95
+    }
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -1780,6 +1945,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/batu-khan-2.png",
   "description": "Melee cavalry leader that buffs the attack damage of nearby allies while the Khan is attacking. Can only be recruited from the Golden Tent.\n+ Durable heavy cavalry\n+ Automatically improves with each Age\n- Only one Khan per Golden Horde player",
+  "traits": {
+   "en": [
+    "+ Durable heavy cavalry",
+    "+ Automatically improves with each Age",
+    "- Only one Khan per Golden Horde player"
+   ],
+   "de": [
+    "+ Robuste schwere Kavallerie.",
+    "+ Verbessert sich automatisch mit jedem Zeitalter",
+    "- Nur ein Khan pro Spieler der Goldenen Horde"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -1807,6 +1984,7 @@ export const units = [
    "gold": 0,
    "stone": 140,
    "oliveoil": 0,
+   "silver": 0,
    "total": 140,
    "popcap": 1,
    "time": 22.5
@@ -1845,6 +2023,7 @@ export const units = [
      "gold": 0,
      "stone": 140,
      "oliveoil": 0,
+     "silver": 0,
      "total": 140,
      "popcap": 1,
      "time": 22.5
@@ -1883,6 +2062,7 @@ export const units = [
      "gold": 0,
      "stone": 140,
      "oliveoil": 0,
+     "silver": 0,
      "total": 140,
      "popcap": 1,
      "time": 22.5
@@ -1921,6 +2101,7 @@ export const units = [
      "gold": 0,
      "stone": 140,
      "oliveoil": 0,
+     "silver": 0,
      "total": 140,
      "popcap": 1,
      "time": 22.5
@@ -1949,7 +2130,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -1963,6 +2148,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/bed-crossbow-2.png",
   "description": "Anti-melee infantry siege weapon. Fires a burst of bolts that pierce multiple units.\n+ Does not require setup to fire\n+ Bonus damage vs. melee infantry\n- Weak to melee attacks",
+  "traits": {
+   "en": [
+    "+ Does not require setup to fire",
+    "+ Bonus damage vs. melee infantry",
+    "- Weak to melee attacks"
+   ],
+   "de": [
+    "+ Muss zum Abfeuern nicht erst aufgebaut werden",
+    "+ Zusätzlicher Schaden gegen Nahkampfinfanterie",
+    "- Schwach bei Nahkampfangriffen"
+   ]
+  },
   "displayClasses": [
    "Siege"
   ],
@@ -1971,10 +2168,14 @@ export const units = [
    "siege"
   ],
   "category": "belagerung",
-  "hp": 85,
+  "hp": 90,
   "armor": {
    "melee": 0,
    "ranged": 0
+  },
+  "resistance": {
+   "melee": 0,
+   "ranged": 60
   },
   "movement": 0.91,
   "costs": {
@@ -1983,6 +2184,7 @@ export const units = [
    "gold": 100,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 225,
    "popcap": 2,
    "time": 15
@@ -1991,13 +2193,13 @@ export const units = [
    {
     "name": "Bed Crossbow",
     "type": "ranged",
-    "damage": 7,
+    "damage": 10,
     "speed": 3.125,
     "range": 7.5,
     "burst": false,
     "modifiers": [
      {
-      "value": 4,
+      "value": 6,
       "property": "rangedAttack",
       "groups": [
        [
@@ -2016,12 +2218,13 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 2
    }
   ],
   "ages": {
    "2": {
-    "hp": 85,
+    "hp": 90,
     "armor": {
      "melee": 0,
      "ranged": 0
@@ -2033,6 +2236,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 225,
      "popcap": 2,
      "time": 15
@@ -2041,13 +2245,13 @@ export const units = [
      {
       "name": "Bed Crossbow",
       "type": "ranged",
-      "damage": 7,
+      "damage": 10,
       "speed": 3.125,
       "range": 7.5,
       "burst": false,
       "modifiers": [
        {
-        "value": 4,
+        "value": 6,
         "property": "rangedAttack",
         "groups": [
          [
@@ -2066,14 +2270,19 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 2
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 60
+    }
    },
    "3": {
     "hp": 95,
     "armor": {
-     "melee": 0,
+     "melee": 1,
      "ranged": 0
     },
     "movement": 0.91,
@@ -2083,6 +2292,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 225,
      "popcap": 2,
      "time": 15
@@ -2091,13 +2301,13 @@ export const units = [
      {
       "name": "Bed Crossbow",
       "type": "ranged",
-      "damage": 9,
+      "damage": 11,
       "speed": 3.125,
       "range": 7.5,
       "burst": false,
       "modifiers": [
        {
-        "value": 4,
+        "value": 6,
         "property": "rangedAttack",
         "groups": [
          [
@@ -2116,14 +2326,19 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 2
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 60
+    }
    },
    "4": {
-    "hp": 110,
+    "hp": 115,
     "armor": {
-     "melee": 0,
+     "melee": 2,
      "ranged": 0
     },
     "movement": 0.91,
@@ -2133,6 +2348,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 225,
      "popcap": 2,
      "time": 15
@@ -2141,13 +2357,13 @@ export const units = [
      {
       "name": "Bed Crossbow",
       "type": "ranged",
-      "damage": 12,
+      "damage": 14,
       "speed": 3.125,
       "range": 7.5,
       "burst": false,
       "modifiers": [
        {
-        "value": 5,
+        "value": 7,
         "property": "rangedAttack",
         "groups": [
          [
@@ -2166,14 +2382,23 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 2
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 60
+    }
    }
   },
   "flags": {
-   "splash": false,
+   "splash": true,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -2186,7 +2411,19 @@ export const units = [
   ],
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/bedouin-skirmisher-2.png",
-  "description": "Ranged infantry wielding a javelin to fend off lightly armored enemies.\n+ Bonus against light infantry\n+ Long Range\n- Weak against cavalry\n\nRequires the Trade Wing - Bazaar",
+  "description": "Ranged infantry wielding a javelin to fend off lightly armored enemies.\n+ Bonus against light infantry\n+ Long Range\n- Weak against cavalry\n\nRequires the Trade Wing: Bazaar",
+  "traits": {
+   "en": [
+    "+ Bonus against light infantry",
+    "+ Long Range",
+    "- Weak against cavalry"
+   ],
+   "de": [
+    "+ Bonus gegen leichte Infanterieeinheiten",
+    "+ Große Reichweite",
+    "- Schwach gegen Kavallerie"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry"
   ],
@@ -2210,6 +2447,7 @@ export const units = [
    "gold": 40,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 120,
    "popcap": 1,
    "time": 0
@@ -2250,6 +2488,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 0
@@ -2280,7 +2519,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -2293,7 +2536,17 @@ export const units = [
   ],
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/bedouin-swordsman-1.png",
-  "description": "Master Swordsman who excels in melee combat\n+ Bonus vs Melee units\n- Weak to ranged units\n\nRequires the Trade Wing - Bazaar",
+  "description": "Master Swordsman who excels in melee combat\n+ Bonus vs Melee units\n- Weak to ranged units\n\nRequires the Trade Wing: Bazaar",
+  "traits": {
+   "en": [
+    "+ Bonus vs Melee units",
+    "- Weak to ranged units"
+   ],
+   "de": [
+    "+ Bonus gegen Nahkampfeinheiten",
+    "- Schwach gegenüber Fernkampfeinheiten"
+   ]
+  },
   "displayClasses": [
    "Light Melee Infantry"
   ],
@@ -2318,6 +2571,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 60,
    "popcap": 1,
    "time": 0
@@ -2357,6 +2611,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 60,
      "popcap": 1,
      "time": 0
@@ -2386,7 +2641,207 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
+   "formation": false
+  }
+ },
+ {
+  "id": "berserker",
+  "name": "Berserker",
+  "unique": true,
+  "civs": [
+   "vik"
+  ],
+  "minAge": 1,
+  "icon": "https://data.aoe4world.com/images/units/berserker-1.png",
+  "description": "Fast and light infantry that have good damage and are effective against light units.\n+ High movement\n+ When health is below 25% they will heal and get increased damage\n- Low Armor\n- Countered by Archers",
+  "traits": {
+   "en": [
+    "+ High movement",
+    "+ When health is below 25% they will heal and get increased damage",
+    "- Low Armor",
+    "- Countered by Archers"
+   ],
+   "de": [
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "+ Wenn die Gesundheit unter %1 % fällt, wird sie geheilt und erhält erhöhten Schaden",
+    "- Niedrige Rüstung",
+    "- Konter: Bogenschützen"
+   ]
+  },
+  "displayClasses": [
+   "Light Melee Infantry"
+  ],
+  "classes": [
+   "infantry",
+   "infantry_light",
+   "light_melee_infantry",
+   "melee",
+   "melee_infantry",
+   "military"
+  ],
+  "category": "infanterie",
+  "hp": 90,
+  "armor": {
+   "melee": 0,
+   "ranged": 0
+  },
+  "movement": 1.3,
+  "costs": {
+   "food": 75,
+   "wood": 0,
+   "gold": 40,
+   "stone": 0,
+   "oliveoil": 0,
+   "silver": 0,
+   "total": 115,
+   "popcap": 1,
+   "time": 22
+  },
+  "weapons": [
+   {
+    "name": "Bearded Axe",
+    "type": "melee",
+    "damage": 8,
+    "speed": 1.25,
+    "range": 0.295,
+    "burst": false,
+    "modifiers": []
+   }
+  ],
+  "ages": {
+   "1": {
+    "hp": 90,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.3,
+    "costs": {
+     "food": 75,
+     "wood": 0,
+     "gold": 40,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 115,
+     "popcap": 1,
+     "time": 22
+    },
+    "weapons": [
+     {
+      "name": "Bearded Axe",
+      "type": "melee",
+      "damage": 8,
+      "speed": 1.25,
+      "range": 0.295,
+      "burst": false,
+      "modifiers": []
+     }
+    ]
+   },
+   "2": {
+    "hp": 105,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.38,
+    "costs": {
+     "food": 75,
+     "wood": 0,
+     "gold": 40,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 115,
+     "popcap": 1,
+     "time": 22
+    },
+    "weapons": [
+     {
+      "name": "Bearded Axe",
+      "type": "melee",
+      "damage": 12,
+      "speed": 1.25,
+      "range": 0.295,
+      "burst": false,
+      "modifiers": []
+     }
+    ]
+   },
+   "3": {
+    "hp": 125,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.38,
+    "costs": {
+     "food": 75,
+     "wood": 0,
+     "gold": 40,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 115,
+     "popcap": 1,
+     "time": 22
+    },
+    "weapons": [
+     {
+      "name": "Bearded Axe",
+      "type": "melee",
+      "damage": 14,
+      "speed": 1.25,
+      "range": 0.295,
+      "burst": false,
+      "modifiers": []
+     }
+    ]
+   },
+   "4": {
+    "hp": 145,
+    "armor": {
+     "melee": 0,
+     "ranged": 1
+    },
+    "movement": 1.38,
+    "costs": {
+     "food": 75,
+     "wood": 0,
+     "gold": 40,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 115,
+     "popcap": 1,
+     "time": 22
+    },
+    "weapons": [
+     {
+      "name": "Bearded Axe",
+      "type": "melee",
+      "damage": 16,
+      "speed": 1.25,
+      "range": 0.295,
+      "burst": false,
+      "modifiers": []
+     }
+    ]
+   }
+  },
+  "flags": {
+   "splash": false,
+   "scatter": false,
+   "kamikaze": false,
+   "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -2399,7 +2854,17 @@ export const units = [
   ],
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/black-rider-4.png",
-  "description": "Expensive cavalry with high armor and a powerful arquebus. Effective against melee units. Has the Caracole ability.\nOnly 5 Riders can be trained for each standing Keep built.\n+ Heavy armor\n- Countered by Crossbowmen",
+  "description": "Expensive cavalry with high armor and a powerful arquebus. Effective against melee units. Has the Caracole ability.\nOnly 6 Riders can be trained for each standing Keep built.\n+ Heavy armor\n- Countered by Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "- Countered by Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "- Konter durch Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Ranged Gunpowder Cavalry"
   ],
@@ -2428,9 +2893,10 @@ export const units = [
    "gold": 150,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 300,
    "popcap": 1,
-   "time": 35
+   "time": 30
   },
   "weapons": [
    {
@@ -2457,9 +2923,10 @@ export const units = [
      "gold": 150,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 300,
      "popcap": 1,
-     "time": 35
+     "time": 30
     },
     "weapons": [
      {
@@ -2476,7 +2943,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -2490,6 +2961,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/bogmadr-2.png",
   "description": "Ranged infantry with good damage vs. unarmored targets. Has an ability to pierce enemy armor for reduced move speed.\n+ High rate of fire\n- Weak against armored targets\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ High rate of fire",
+    "- Weak against armored targets",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Hohe Feuerrate.",
+    "- Schwach gegen gepanzerte Ziele",
+    "- Konter durch Reiter"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Varangian Infantry"
   ],
@@ -2514,6 +2997,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 90,
    "popcap": 1,
    "time": 15
@@ -2544,8 +3028,7 @@ export const units = [
       "groups": [
        [
         "light",
-        "gunpowder",
-        "infantry"
+        "gunpowder"
        ]
       ]
      }
@@ -2566,6 +3049,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 15
@@ -2596,8 +3080,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -2618,6 +3101,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 15
@@ -2648,8 +3132,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -2670,6 +3153,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 15
@@ -2700,8 +3184,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -2712,7 +3195,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -2734,11 +3221,22 @@ export const units = [
    "ru",
    "sen",
    "tug",
+   "vik",
    "zx"
   ],
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/bombard-4.png",
   "description": "Intimidating siege gun excellent against buildings or any stubborn targets.\n+ High damage\n- Must be set up to fire",
+  "traits": {
+   "en": [
+    "+ High damage",
+    "- Must be set up to fire"
+   ],
+   "de": [
+    "+ Hoher Schaden",
+    "- Muss vor dem Einsatz aufgebaut werden"
+   ]
+  },
   "displayClasses": [
    "Siege",
    "Gunpowder"
@@ -2754,6 +3252,10 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 85
+  },
   "movement": 0.75,
   "costs": {
    "food": 0,
@@ -2761,6 +3263,7 @@ export const units = [
    "gold": 500,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 850,
    "popcap": 3,
    "time": 45
@@ -2829,6 +3332,7 @@ export const units = [
      "gold": 500,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 850,
      "popcap": 3,
      "time": 45
@@ -2882,12 +3386,495 @@ export const units = [
        }
       ]
      }
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 85
+    }
+   }
+  },
+  "flags": {
+   "splash": false,
+   "scatter": false,
+   "kamikaze": false,
+   "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
+   "formation": false
+  }
+ },
+ {
+  "id": "bondi",
+  "name": "Bondi",
+  "unique": true,
+  "civs": [
+   "vik"
+  ],
+  "minAge": 1,
+  "icon": "https://data.aoe4world.com/images/units/bondi-1.png",
+  "description": "Infantry best used against mounted units with increased health and armor. While they are near other Bondi they form a shield wall giving them bonus health.\n+ Anti-cavalry specialist\n+ Additional damage against Elephants\n- More expensive\n- Weak against heavy infantry\n- Countered by Archers",
+  "traits": {
+   "en": [
+    "+ Anti-cavalry specialist",
+    "+ Additional damage against Elephants",
+    "- More expensive",
+    "- Weak against heavy infantry"
+   ],
+   "de": [
+    "+ Anti-Kavallerie-Spezialeinheit",
+    "+ Zusätzlicher Schaden bei Elefanten",
+    "- Kostspieliger",
+    "- Schwach gegen schwere Infanterie"
+   ]
+  },
+  "displayClasses": [
+   "Light Melee Infantry"
+  ],
+  "classes": [
+   "infantry",
+   "infantry_light",
+   "light_melee_infantry",
+   "melee",
+   "melee_infantry",
+   "military"
+  ],
+  "category": "infanterie",
+  "hp": 90,
+  "armor": {
+   "melee": 1,
+   "ranged": 0
+  },
+  "movement": 1.25,
+  "costs": {
+   "food": 85,
+   "wood": 15,
+   "gold": 0,
+   "stone": 0,
+   "oliveoil": 0,
+   "silver": 0,
+   "total": 100,
+   "popcap": 1,
+   "time": 17
+  },
+  "weapons": [
+   {
+    "name": "Spear",
+    "type": "melee",
+    "damage": 7,
+    "speed": 1.875,
+    "range": 0.295,
+    "burst": false,
+    "modifiers": [
+     {
+      "value": 17,
+      "property": "meleeAttack",
+      "groups": [
+       [
+        "cavalry"
+       ]
+      ]
+     },
+     {
+      "value": 3,
+      "property": "meleeAttack",
+      "groups": [
+       [
+        "war",
+        "elephant"
+       ]
+      ]
+     },
+     {
+      "value": 20,
+      "property": "meleeAttack",
+      "groups": [
+       [
+        "worker",
+        "elephant"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "ages": {
+   "1": {
+    "hp": 90,
+    "armor": {
+     "melee": 1,
+     "ranged": 0
+    },
+    "movement": 1.25,
+    "costs": {
+     "food": 85,
+     "wood": 15,
+     "gold": 0,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 100,
+     "popcap": 1,
+     "time": 17
+    },
+    "weapons": [
+     {
+      "name": "Spear",
+      "type": "melee",
+      "damage": 7,
+      "speed": 1.875,
+      "range": 0.295,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 17,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "cavalry"
+         ]
+        ]
+       },
+       {
+        "value": 3,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "war",
+          "elephant"
+         ]
+        ]
+       },
+       {
+        "value": 20,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "worker",
+          "elephant"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "2": {
+    "hp": 105,
+    "armor": {
+     "melee": 1,
+     "ranged": 0
+    },
+    "movement": 1.25,
+    "costs": {
+     "food": 85,
+     "wood": 15,
+     "gold": 0,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 100,
+     "popcap": 1,
+     "time": 17
+    },
+    "weapons": [
+     {
+      "name": "Spear",
+      "type": "melee",
+      "damage": 8,
+      "speed": 1.875,
+      "range": 0.295,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 20,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "cavalry"
+         ]
+        ]
+       },
+       {
+        "value": 4,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "war",
+          "elephant"
+         ]
+        ]
+       },
+       {
+        "value": 24,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "worker",
+          "elephant"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "3": {
+    "hp": 125,
+    "armor": {
+     "melee": 1,
+     "ranged": 0
+    },
+    "movement": 1.25,
+    "costs": {
+     "food": 85,
+     "wood": 15,
+     "gold": 0,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 100,
+     "popcap": 1,
+     "time": 17
+    },
+    "weapons": [
+     {
+      "name": "Spear",
+      "type": "melee",
+      "damage": 9,
+      "speed": 1.875,
+      "range": 0.295,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 23,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "cavalry"
+         ]
+        ]
+       },
+       {
+        "value": 5,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "war",
+          "elephant"
+         ]
+        ]
+       },
+       {
+        "value": 28,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "worker",
+          "elephant"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "4": {
+    "hp": 145,
+    "armor": {
+     "melee": 1,
+     "ranged": 0
+    },
+    "movement": 1.3,
+    "costs": {
+     "food": 85,
+     "wood": 15,
+     "gold": 0,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 100,
+     "popcap": 1,
+     "time": 17
+    },
+    "weapons": [
+     {
+      "name": "Spear",
+      "type": "melee",
+      "damage": 11,
+      "speed": 1.875,
+      "range": 0.295,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 28,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "cavalry"
+         ]
+        ]
+       },
+       {
+        "value": 6,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "war",
+          "elephant"
+         ]
+        ]
+       },
+       {
+        "value": 34,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "worker",
+          "elephant"
+         ]
+        ]
+       }
+      ]
+     }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": true,
+   "hpPercentDamage": 0,
+   "formation": false
+  }
+ },
+ {
+  "id": "border-reiver",
+  "name": "Border Reiver",
+  "unique": true,
+  "civs": [
+   "sco"
+  ],
+  "minAge": 4,
+  "icon": "https://data.aoe4world.com/images/units/border-reiver-4.png",
+  "description": "Fast moving light cavalry that excel at countering ranged cavalry and raiding.\n+ Uses Torches when attacking buildings\n+ Bonus damage to ranged cavalry\n- Low Health\n- Countered by Horseman and Archers",
+  "traits": {
+   "en": [
+    "+ Uses Torches when attacking buildings",
+    "+ Bonus damage to ranged cavalry",
+    "- Low Health",
+    "- Countered by Horseman and Archers"
+   ],
+   "de": [
+    "+ Verwendet Fackeln beim Angriff auf Gebäude",
+    "+ Bonusschaden gegen Fernkampfkavallerie",
+    "- Niedrige Gesundheit",
+    "- Konter: Reiter und Bogenschützen"
+   ]
+  },
+  "displayClasses": [
+   "Light Gunpowder Cavalry"
+  ],
+  "classes": [
+   "cavalry",
+   "gunpowder",
+   "horse",
+   "light_gunpowder",
+   "military",
+   "military_cavalry",
+   "ranged"
+  ],
+  "category": "kavallerie",
+  "hp": 140,
+  "armor": {
+   "melee": 0,
+   "ranged": 3
+  },
+  "movement": 1.6875,
+  "costs": {
+   "food": 120,
+   "wood": 0,
+   "gold": 30,
+   "stone": 0,
+   "oliveoil": 0,
+   "silver": 0,
+   "total": 150,
+   "popcap": 1,
+   "time": 17
+  },
+  "weapons": [
+   {
+    "name": "Pistol",
+    "type": "ranged",
+    "damage": 19,
+    "speed": 2.125,
+    "range": 3.75,
+    "burst": false,
+    "modifiers": [
+     {
+      "value": 10,
+      "property": "rangedAttack",
+      "groups": [
+       [
+        "cavalry",
+        "archer"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "ages": {
+   "4": {
+    "hp": 140,
+    "armor": {
+     "melee": 0,
+     "ranged": 3
+    },
+    "movement": 1.6875,
+    "costs": {
+     "food": 120,
+     "wood": 0,
+     "gold": 30,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 150,
+     "popcap": 1,
+     "time": 17
+    },
+    "weapons": [
+     {
+      "name": "Pistol",
+      "type": "ranged",
+      "damage": 19,
+      "speed": 2.125,
+      "range": 3.75,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 10,
+        "property": "rangedAttack",
+        "groups": [
+         [
+          "cavalry",
+          "archer"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "flags": {
+   "splash": false,
+   "scatter": false,
+   "kamikaze": false,
+   "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -2901,6 +3888,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/buddhist-monk-3.png",
   "description": "Support unit with the ability to decrease enemy attack damage. Can pick up Relics, convert enemy units, and capture Sacred Sites.\n+ Reduced cost\n+ Conversion enhances friendly unit damage\n+ Automatically reduces enemy attack damage\n+ Heals units",
+  "traits": {
+   "en": [
+    "+ Reduced cost",
+    "+ Conversion enhances friendly unit damage",
+    "+ Automatically reduces enemy attack damage",
+    "+ Heals units"
+   ],
+   "de": [
+    "+ Reduzierte Kosten",
+    "+ Bekehrung erhöht den Schaden verbündeter Einheiten",
+    "+ Verringert automatisch gegnerischen Angriffsschaden",
+    "+ Heilt Einheiten"
+   ]
+  },
   "displayClasses": [
    "Religious"
   ],
@@ -2921,6 +3922,7 @@ export const units = [
    "gold": 80,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 80,
    "popcap": 1,
    "time": 30
@@ -2940,6 +3942,7 @@ export const units = [
      "gold": 80,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 80,
      "popcap": 1,
      "time": 30
@@ -2949,7 +3952,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -2964,6 +3971,13 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/camel-archer-2.png",
   "description": "Highly mobile and durable ranged unit.\n+Bonus damage vs Spearmen\n-High cost",
+  "traits": {
+   "en": [],
+   "de": [
+    "+ Bonusschaden gegen Speerkämpfer",
+    "- Hohe Kosten"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Cavalry",
    "Camel"
@@ -2989,6 +4003,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 230,
    "popcap": 1,
    "time": 35
@@ -3019,8 +4034,7 @@ export const units = [
       "groups": [
        [
         "light",
-        "gunpowder",
-        "infantry"
+        "gunpowder"
        ]
       ]
      }
@@ -3041,6 +4055,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 230,
      "popcap": 1,
      "time": 35
@@ -3071,8 +4086,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -3093,6 +4107,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 230,
      "popcap": 1,
      "time": 35
@@ -3123,8 +4138,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -3145,6 +4159,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 230,
      "popcap": 1,
      "time": 35
@@ -3175,8 +4190,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -3187,7 +4201,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -3201,6 +4219,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/camel-lancer-3.png",
   "description": "Higher mobility Lancer with a more powerful charge, but less powerful melee attack. Effective against most units.\n+ Heavy armor\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "- Konter: Speerkämpfer und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -3228,6 +4258,7 @@ export const units = [
    "gold": 110,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 240,
    "popcap": 1,
    "time": 35
@@ -3266,6 +4297,7 @@ export const units = [
      "gold": 110,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -3304,6 +4336,7 @@ export const units = [
      "gold": 110,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -3332,7 +4365,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -3347,6 +4384,14 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/camel-rider-3.png",
   "description": "Highly mobile and durable melee unit effective against all cavalry.\n+Bonus damage to cavalry\n+Causes enemy cavalry to deal less damage\n-High cost",
+  "traits": {
+   "en": [],
+   "de": [
+    "+ Bonusschaden gegen Kavallerie",
+    "+ Verringert den Angriffsschaden gegnerischer Kavallerie",
+    "- Kostspielig"
+   ]
+  },
   "displayClasses": [
    "Light Melee Cavalry",
    "Camel"
@@ -3371,6 +4416,7 @@ export const units = [
    "gold": 45,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 220,
    "popcap": 1,
    "time": 35
@@ -3419,6 +4465,7 @@ export const units = [
      "gold": 45,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 220,
      "popcap": 1,
      "time": 35
@@ -3467,6 +4514,7 @@ export const units = [
      "gold": 45,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 220,
      "popcap": 1,
      "time": 35
@@ -3505,7 +4553,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -3522,6 +4574,14 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/cannon-4.png",
   "description": "Most powerful siege cannon. Excellent against buildings or any stubborn targets.\n+ Bonus damage to buildings",
+  "traits": {
+   "en": [
+    "+ Bonus damage to buildings"
+   ],
+   "de": [
+    "+ Bonusschaden gegen Gebäude"
+   ]
+  },
   "displayClasses": [
    "Siege",
    "Gunpowder"
@@ -3537,6 +4597,10 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 85
+  },
   "movement": 0.875,
   "costs": {
    "food": 0,
@@ -3544,6 +4608,7 @@ export const units = [
    "gold": 600,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 900,
    "popcap": 3,
    "time": 45
@@ -3612,6 +4677,7 @@ export const units = [
      "gold": 600,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 900,
      "popcap": 3,
      "time": 45
@@ -3665,12 +4731,20 @@ export const units = [
        }
       ]
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 85
+    }
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -3686,11 +4760,22 @@ export const units = [
    "hr",
    "je",
    "od",
-   "ot"
+   "ot",
+   "sco"
   ],
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/carrack-4.png",
   "description": "Large sailed war vessel armed with broadside cannons.\n+ Anti-structure specialist\n- Low movement speed",
+  "traits": {
+   "en": [
+    "+ Anti-structure specialist",
+    "- Low movement speed"
+   ],
+   "de": [
+    "+ Effektiv gegen Gebäude",
+    "- Geringe Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
    "Warship"
   ],
@@ -3716,6 +4801,7 @@ export const units = [
    "gold": 200,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 600,
    "popcap": 5,
    "time": 45
@@ -3738,7 +4824,8 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 3
    }
   ],
   "ages": {
@@ -3755,6 +4842,7 @@ export const units = [
      "gold": 200,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 600,
      "popcap": 5,
      "time": 45
@@ -3777,14 +4865,19 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 3
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -3799,6 +4892,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/cataphract-3.png",
   "description": "Expensive cavalry with high damage and a powerful Trample ability that charges through enemies.\n+ Heavy armor\n+ Trample deals area damage\n- No base charge attack\n- Slower move speed\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Trample deals area damage",
+    "- No base charge attack",
+    "- Slower move speed"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Niedertrampeln verursacht Flächenschaden",
+    "- Kein Basis-Sturmangriff",
+    "- Langsamere Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -3826,6 +4933,7 @@ export const units = [
    "gold": 150,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 330,
    "popcap": 1,
    "time": 40
@@ -3864,6 +4972,7 @@ export const units = [
      "gold": 150,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 330,
      "popcap": 1,
      "time": 40
@@ -3902,6 +5011,7 @@ export const units = [
      "gold": 150,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 330,
      "popcap": 1,
      "time": 40
@@ -3930,7 +5040,215 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
+   "formation": false
+  }
+ },
+ {
+  "id": "cateran",
+  "name": "Cateran",
+  "unique": true,
+  "civs": [
+   "sco"
+  ],
+  "minAge": 2,
+  "icon": "https://data.aoe4world.com/images/units/cateran-2.png",
+  "description": "Swift light melee infantry with bonus damage against workers and buildings.\n+ Fast move speed\n+ Stronger torch\n- Countered by Archers, Knights, Lancers",
+  "traits": {
+   "en": [
+    "+ Fast move speed",
+    "+ Stronger torch",
+    "- Countered by Archers, Knights, Lancers"
+   ],
+   "de": [
+    "+ Schnelle Bewegungsgeschwindigkeit",
+    "+ Stärkere Fackel",
+    "- Konter: Bogenschützen, Ritter und Lanzenreiter"
+   ]
+  },
+  "displayClasses": [
+   "Light Melee Infantry",
+   "Highland Warrior"
+  ],
+  "classes": [
+   "infantry",
+   "light_melee_infantry",
+   "melee",
+   "melee_infantry",
+   "military"
+  ],
+  "category": "infanterie",
+  "hp": 110,
+  "armor": {
+   "melee": 0,
+   "ranged": 0
+  },
+  "movement": 1.5,
+  "costs": {
+   "food": 90,
+   "wood": 0,
+   "gold": 0,
+   "stone": 0,
+   "oliveoil": 0,
+   "silver": 0,
+   "total": 90,
+   "popcap": 1,
+   "time": 10
+  },
+  "weapons": [
+   {
+    "name": "Axe",
+    "type": "melee",
+    "damage": 9,
+    "speed": 1.375,
+    "range": 0.295,
+    "burst": false,
+    "modifiers": [
+     {
+      "value": 4,
+      "property": "meleeAttack",
+      "groups": [
+       [
+        "worker"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "ages": {
+   "2": {
+    "hp": 110,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.5,
+    "costs": {
+     "food": 90,
+     "wood": 0,
+     "gold": 0,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 90,
+     "popcap": 1,
+     "time": 10
+    },
+    "weapons": [
+     {
+      "name": "Axe",
+      "type": "melee",
+      "damage": 9,
+      "speed": 1.375,
+      "range": 0.295,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 4,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "worker"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "3": {
+    "hp": 135,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.5,
+    "costs": {
+     "food": 90,
+     "wood": 0,
+     "gold": 0,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 90,
+     "popcap": 1,
+     "time": 10
+    },
+    "weapons": [
+     {
+      "name": "Axe",
+      "type": "melee",
+      "damage": 11,
+      "speed": 1.375,
+      "range": 0.295,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 5,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "worker"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "4": {
+    "hp": 155,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.5,
+    "costs": {
+     "food": 90,
+     "wood": 0,
+     "gold": 0,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 90,
+     "popcap": 1,
+     "time": 10
+    },
+    "weapons": [
+     {
+      "name": "Axe",
+      "type": "melee",
+      "damage": 12,
+      "speed": 1.375,
+      "range": 0.295,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 6,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "worker"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "flags": {
+   "splash": false,
+   "scatter": false,
+   "kamikaze": false,
+   "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -3945,6 +5263,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/cheirosiphon-3.png",
   "description": "Durable infantry transport equipped with Greek Fire, effective against Buildings and Walls.\n+ Greek Fire persists on ground\n+ High ranged armor\n+ High health\n- Only attacks buildings\n- Slow move speed",
+  "traits": {
+   "en": [
+    "+ Greek Fire persists on ground",
+    "+ High ranged armor",
+    "+ High health",
+    "- Only attacks buildings"
+   ],
+   "de": [
+    "+ Griechisches Feuer verweilt am Boden",
+    "+ Hohe Fernkampfrüstung",
+    "+ Hohe Trefferpunkte",
+    "- Greift nur Gebäude an"
+   ]
+  },
   "displayClasses": [
    "Siege"
   ],
@@ -3953,10 +5285,14 @@ export const units = [
    "siege"
   ],
   "category": "belagerung",
-  "hp": 310,
+  "hp": 330,
   "armor": {
    "melee": 0,
    "ranged": 0
+  },
+  "resistance": {
+   "melee": 0,
+   "ranged": 95
   },
   "movement": 0.75,
   "costs": {
@@ -3965,6 +5301,7 @@ export const units = [
    "gold": 60,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 260,
    "popcap": 1,
    "time": 35
@@ -3987,12 +5324,13 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 28
    }
   ],
   "ages": {
    "3": {
-    "hp": 310,
+    "hp": 330,
     "armor": {
      "melee": 0,
      "ranged": 0
@@ -4004,6 +5342,7 @@ export const units = [
      "gold": 60,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 260,
      "popcap": 1,
      "time": 35
@@ -4026,14 +5365,23 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 28
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 95
+    }
    }
   },
   "flags": {
    "splash": true,
+   "scatter": true,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -4047,6 +5395,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/chevalier-confrere-2.png",
   "description": "Heavy cavalry with high damage. Gains health from nearby Heavy Cavalry.\n+ Cheaper than a regular knight\n+ Heavy armor\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Cheaper than a regular knight",
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Günstiger als ein normaler Ritter",
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "- Konter: Speerkämpfer und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -4074,6 +5436,7 @@ export const units = [
    "gold": 80,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 170,
    "popcap": 1,
    "time": 26
@@ -4112,6 +5475,7 @@ export const units = [
      "gold": 80,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 170,
      "popcap": 1,
      "time": 26
@@ -4150,6 +5514,7 @@ export const units = [
      "gold": 80,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 170,
      "popcap": 1,
      "time": 26
@@ -4188,6 +5553,7 @@ export const units = [
      "gold": 80,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 170,
      "popcap": 1,
      "time": 26
@@ -4216,7 +5582,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -4230,6 +5600,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/clocktower-battering-ram-3.png",
   "description": "Durable infantry transport effective against buildings and walls.\n+ High ranged armor\n+ High health\n- Takes bonus damage from melee attacks\n- Can only attack buildings\n- Slow movement speed",
+  "traits": {
+   "en": [
+    "+ High ranged armor",
+    "+ High health",
+    "- Takes bonus damage from melee attacks",
+    "- Can only attack buildings"
+   ],
+   "de": [
+    "+ Hohe Fernkampfrüstung",
+    "+ Hohe Gesundheit"
+   ]
+  },
   "displayClasses": [
    "Siege"
   ],
@@ -4238,10 +5620,14 @@ export const units = [
    "siege"
   ],
   "category": "belagerung",
-  "hp": 370,
+  "hp": 410,
   "armor": {
    "melee": 0,
    "ranged": 0
+  },
+  "resistance": {
+   "melee": 0,
+   "ranged": 95
   },
   "movement": 0.75,
   "costs": {
@@ -4250,6 +5636,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 200,
    "popcap": 1,
    "time": 35
@@ -4257,7 +5644,7 @@ export const units = [
   "weapons": [],
   "ages": {
    "3": {
-    "hp": 370,
+    "hp": 410,
     "armor": {
      "melee": 0,
      "ranged": 0
@@ -4269,16 +5656,25 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 200,
      "popcap": 1,
      "time": 35
     },
-    "weapons": []
+    "weapons": [],
+    "resistance": {
+     "melee": 0,
+     "ranged": 95
+    }
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -4292,6 +5688,16 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/clocktower-bombard-4.png",
   "description": "Intimidating siege gun excellent against buildings or any stubborn targets.\n+ High damage\n- Must be set up to fire",
+  "traits": {
+   "en": [
+    "+ High damage",
+    "- Must be set up to fire"
+   ],
+   "de": [
+    "+ Hoher Schaden",
+    "- Muss vor dem Einsatz aufgebaut werden"
+   ]
+  },
   "displayClasses": [
    "Siege",
    "Gunpowder"
@@ -4307,6 +5713,10 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 85
+  },
   "movement": 0.75,
   "costs": {
    "food": 0,
@@ -4314,6 +5724,7 @@ export const units = [
    "gold": 500,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 850,
    "popcap": 3,
    "time": 45
@@ -4382,6 +5793,7 @@ export const units = [
      "gold": 500,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 850,
      "popcap": 3,
      "time": 45
@@ -4435,12 +5847,20 @@ export const units = [
        }
       ]
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 85
+    }
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -4454,6 +5874,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/clocktower-counterweight-trebuchet-3.png",
   "description": "Powerful siege engine effective at destroying buildings and walls over a great distance.\n+ Bonus damage vs buildings\n- Must be set up to fire\n- Inaccurate against units",
+  "traits": {
+   "en": [
+    "+ Bonus damage vs buildings",
+    "- Must be set up to fire",
+    "- Inaccurate against units"
+   ],
+   "de": [
+    "+ Bonusschaden gegen Gebäude",
+    "- Muss vor dem Einsatz aufgebaut werden",
+    "- Ungenau gegen Einheiten"
+   ]
+  },
   "displayClasses": [
    "Siege"
   ],
@@ -4467,6 +5899,10 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 80
+  },
   "movement": 0.625,
   "costs": {
    "food": 0,
@@ -4474,6 +5910,7 @@ export const units = [
    "gold": 150,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 550,
    "popcap": 2,
    "time": 30
@@ -4523,6 +5960,7 @@ export const units = [
      "gold": 150,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 550,
      "popcap": 2,
      "time": 30
@@ -4557,12 +5995,20 @@ export const units = [
        }
       ]
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 80
+    }
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -4576,6 +6022,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/clocktower-nest-of-bees-3.png",
   "description": "Innovative field weapon capable of firing a barrage of rockets to damage defensive positions and clumped enemy troops.\n+ Good area of effect damage against most targets\n- Slowest movement speed\n- Weak if surrounded",
+  "traits": {
+   "en": [
+    "+ Good area of effect damage against most targets",
+    "- Slowest movement speed",
+    "- Weak if surrounded"
+   ],
+   "de": [
+    "+ Guter Flächenschaden gegen die meisten Ziele",
+    "- Niedrigste Bewegungsgeschwindigkeit",
+    "- Schwach bei Umzingelung"
+   ]
+  },
   "displayClasses": [
    "Siege",
    "Gunpowder"
@@ -4591,6 +6049,10 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 85
+  },
   "movement": 0.8125,
   "costs": {
    "food": 0,
@@ -4598,6 +6060,7 @@ export const units = [
    "gold": 300,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 600,
    "popcap": 3,
    "time": 40
@@ -4630,7 +6093,8 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 7
    }
   ],
   "ages": {
@@ -4647,6 +6111,7 @@ export const units = [
      "gold": 300,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 600,
      "popcap": 3,
      "time": 40
@@ -4679,14 +6144,23 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 7
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 85
+    }
    }
   },
   "flags": {
    "splash": true,
+   "scatter": true,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -4700,6 +6174,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/clocktower-springald-3.png",
   "description": "Anti-unit siege weapon. Fires bolts that pierce multiple units.\n+ Does not require setup to fire\n+ Bonus damage vs. melee infantry\n- Trivial damage vs. buildings",
+  "traits": {
+   "en": [
+    "+ Does not require setup to fire",
+    "+ Bonus damage vs. melee infantry",
+    "- Trivial damage vs. buildings"
+   ],
+   "de": [
+    "+ Muss zum Abfeuern nicht erst aufgebaut werden",
+    "+ Bonusschaden gegen Nahkampfinfanterie",
+    "- Minimaler Schaden gegen Gebäude"
+   ]
+  },
   "displayClasses": [
    "Siege"
   ],
@@ -4713,6 +6199,10 @@ export const units = [
    "melee": 3,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 55
+  },
   "movement": 0.875,
   "costs": {
    "food": 0,
@@ -4720,6 +6210,7 @@ export const units = [
    "gold": 100,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 250,
    "popcap": 2,
    "time": 20
@@ -4770,6 +6261,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 250,
      "popcap": 2,
      "time": 20
@@ -4805,12 +6297,20 @@ export const units = [
        }
       ]
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 55
+    }
    }
   },
   "flags": {
-   "splash": false,
+   "splash": true,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -4824,12 +6324,24 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/condottiero-4.png",
   "description": "Fast Heavy Infantry that deals more and takes less damage from Gunpowder units.\n+ High damage\n+ Moves quickly\n- High Gold cost",
+  "traits": {
+   "en": [
+    "+ High damage",
+    "+ Moves quickly",
+    "- High Gold cost"
+   ],
+   "de": [
+    "+ Hohe Schadenswirkung",
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "- Hohe Goldkosten"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
   "classes": [
+   "heavy",
    "infantry",
-   "infantry_light",
    "melee",
    "melee_infantry",
    "military"
@@ -4847,6 +6359,7 @@ export const units = [
    "gold": 120,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 120,
    "popcap": 1,
    "time": 19
@@ -4895,6 +6408,7 @@ export const units = [
      "gold": 120,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 19
@@ -4933,7 +6447,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -4959,13 +6477,27 @@ export const units = [
    "od",
    "ot",
    "ru",
+   "sco",
    "sen",
    "tug",
+   "vik",
    "zx"
   ],
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/counterweight-trebuchet-3.png",
   "description": "Powerful siege engine effective at destroying buildings and walls over a great distance.\n+ Bonus damage vs buildings\n- Must be set up to fire\n- Inaccurate against units",
+  "traits": {
+   "en": [
+    "+ Bonus damage vs buildings",
+    "- Must be set up to fire",
+    "- Inaccurate against units"
+   ],
+   "de": [
+    "+ Bonusschaden gegen Gebäude",
+    "- Muss vor dem Einsatz aufgebaut werden",
+    "- Ungenau gegen Einheiten"
+   ]
+  },
   "displayClasses": [
    "Siege"
   ],
@@ -4979,6 +6511,10 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 80
+  },
   "movement": 0.625,
   "costs": {
    "food": 0,
@@ -4986,6 +6522,7 @@ export const units = [
    "gold": 150,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 550,
    "popcap": 2,
    "time": 30
@@ -5035,6 +6572,7 @@ export const units = [
      "gold": 150,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 550,
      "popcap": 2,
      "time": 30
@@ -5069,12 +6607,20 @@ export const units = [
        }
       ]
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 80
+    }
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -5098,12 +6644,25 @@ export const units = [
    "mo",
    "ot",
    "ru",
+   "sco",
    "tug",
    "zx"
   ],
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/crossbowman-3.png",
   "description": "High damage ranged unit best against heavy targets.\n+ Anti-heavy specialist\n- Low health\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ Anti-heavy specialist",
+    "- Low health",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Spezialeinheit gegen schwere Einheiten",
+    "- Niedrige Gesundheit",
+    "- Konter: Reiter"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry"
   ],
@@ -5128,6 +6687,7 @@ export const units = [
    "gold": 40,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 120,
    "popcap": 1,
    "time": 22.5
@@ -5167,6 +6727,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 22.5
@@ -5206,6 +6767,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 22.5
@@ -5235,7 +6797,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -5248,11 +6814,22 @@ export const units = [
    "ay",
    "hl",
    "hr",
-   "od"
+   "od",
+   "sco"
   ],
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/culverin-4.png",
   "description": "Long-range mobile cannon with bonus vs buildings.\n+ Effective against Defenses\n+ Does not require setup to fire",
+  "traits": {
+   "en": [
+    "+ Effective against Defenses",
+    "+ Does not require setup to fire"
+   ],
+   "de": [
+    "+ Effektiv gegen Verteidigungsanlagen",
+    "+ Muss zum Abfeuern nicht erst aufgebaut werden"
+   ]
+  },
   "displayClasses": [
    "Siege",
    "Gunpowder"
@@ -5268,6 +6845,10 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 85
+  },
   "movement": 0.625,
   "costs": {
    "food": 0,
@@ -5275,6 +6856,7 @@ export const units = [
    "gold": 550,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 875,
    "popcap": 3,
    "time": 45
@@ -5343,6 +6925,7 @@ export const units = [
      "gold": 550,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 875,
      "popcap": 3,
      "time": 45
@@ -5396,12 +6979,20 @@ export const units = [
        }
       ]
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 85
+    }
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -5415,6 +7006,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/daimyo-2.png",
   "description": "High health and damage melee cavalry that provides an aura that increases attack speed of nearby military units. Effective against melee units. Limited to one per Daimyo Estate built.\n+ Heavy armor\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "- Konter durch Speerkämpfer und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -5442,6 +7045,7 @@ export const units = [
    "gold": 110,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 250,
    "popcap": 1,
    "time": 25
@@ -5480,6 +7084,7 @@ export const units = [
      "gold": 110,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 250,
      "popcap": 1,
      "time": 25
@@ -5508,7 +7113,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -5527,11 +7136,23 @@ export const units = [
    "ma",
    "mac",
    "od",
-   "ot"
+   "ot",
+   "sco",
+   "vik"
   ],
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/demolition-ship-2.png",
   "description": "Small ship packed with explosives. Detonates when killed, damaging any units in the area.\n- Damage is reduced further from the explosion center\n- No weapons other than self-destruction",
+  "traits": {
+   "en": [
+    "- Damage is reduced further from the explosion center",
+    "- No weapons other than self-destruction"
+   ],
+   "de": [
+    "- Schaden nimmt mit Entfernung vom Explosionszentrum ab",
+    "- Keine Waffen außer Selbstzerstörung"
+   ]
+  },
   "displayClasses": [
    "Incendiary Ship"
   ],
@@ -5555,6 +7176,7 @@ export const units = [
    "gold": 80,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 160,
    "popcap": 2,
    "time": 15
@@ -5565,8 +7187,8 @@ export const units = [
     "type": "siege",
     "damage": 95,
     "speed": 0.125,
-    "range": 2,
-    "burst": true,
+    "range": 1,
+    "burst": false,
     "modifiers": [
      {
       "value": 300,
@@ -5603,6 +7225,7 @@ export const units = [
      "gold": 80,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 2,
      "time": 15
@@ -5613,8 +7236,8 @@ export const units = [
       "type": "siege",
       "damage": 95,
       "speed": 0.125,
-      "range": 2,
-      "burst": true,
+      "range": 1,
+      "burst": false,
       "modifiers": [
        {
         "value": 300,
@@ -5640,8 +7263,12 @@ export const units = [
    }
   },
   "flags": {
-   "splash": false,
+   "splash": true,
+   "scatter": false,
+   "kamikaze": true,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -5655,6 +7282,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/dervish-2.png",
   "description": "Mounted Religious unit. Can pick up Relics, convert enemy units, and capture Sacred Sites.\n+ Uses a powerful Mass Heal ability to heal friendly units in an area.\n+ Gains increased Healing when carrying a relic.\n+ High speed.",
+  "traits": {
+   "en": [
+    "+ Uses a powerful Mass Heal ability to heal friendly units in an area.",
+    "+ Gains increased Healing when carrying a relic.",
+    "+ High speed."
+   ],
+   "de": [
+    "+ Verwendet eine mächtige Massenheilungsfähigkeit, um befreundete Einheiten in einem Gebiet zu heilen.",
+    "+ Erhöht die Heilung, wenn sie eine Reliquie trägt.",
+    "+ Hohe Geschwindigkeit."
+   ]
+  },
   "displayClasses": [
    "Religious"
   ],
@@ -5677,6 +7316,7 @@ export const units = [
    "gold": 140,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 200,
    "popcap": 1,
    "time": 40
@@ -5696,6 +7336,7 @@ export const units = [
      "gold": 140,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 200,
      "popcap": 1,
      "time": 40
@@ -5705,7 +7346,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -5720,6 +7365,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/desert-raider-2.png",
   "description": "Versatile Cavalry unit that can swap between ranged and melee attacks with a toggle.\n+ Effective against Light Infantry in Ranged Mode\n+ Effective against Cavalry in Melee Mode\n- High cost\n- Weak to Ranged units",
+  "traits": {
+   "en": [
+    "+ Effective against Light Infantry in Ranged Mode",
+    "+ Effective against Cavalry in Melee Mode",
+    "- High cost",
+    "- Weak to Ranged units"
+   ],
+   "de": [
+    "+ Effektiv gegen leichte Infanterie im Fernkampfmodus",
+    "+ Effektiv gegen Kavallerie im Nahkampfmodus",
+    "- Hohe Kosten",
+    "- Schwach gegen Fernkampfeinheiten"
+   ]
+  },
   "displayClasses": [
    "Light Ranged and Melee Camel"
   ],
@@ -5744,6 +7403,7 @@ export const units = [
    "gold": 50,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 180,
    "popcap": 1,
    "time": 30
@@ -5792,6 +7452,7 @@ export const units = [
      "gold": 50,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 180,
      "popcap": 1,
      "time": 30
@@ -5840,6 +7501,7 @@ export const units = [
      "gold": 50,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 180,
      "popcap": 1,
      "time": 30
@@ -5888,6 +7550,7 @@ export const units = [
      "gold": 50,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 180,
      "popcap": 1,
      "time": 30
@@ -5926,7 +7589,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -5944,6 +7611,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/dhow-2.png",
   "description": "Light war vessel armed with a crew of archers.\n+ Increased maneuverability and speed.\n+ Benefits from ranged damage Blacksmith technology",
+  "traits": {
+   "en": [
+    "+ Increased maneuverability and speed.",
+    "+ Benefits from ranged damage Blacksmith technology"
+   ],
+   "de": [
+    "+ Erhöhte Manövrierfähigkeit und Geschwindigkeit",
+    "+ Profitiert von Fernkampfschaden-Schmiedetechnologie"
+   ]
+  },
   "displayClasses": [
    "Archer Ship"
   ],
@@ -5968,6 +7645,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 230,
    "popcap": 3,
    "time": 25
@@ -5991,7 +7669,8 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 5
    }
   ],
   "ages": {
@@ -6008,6 +7687,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 230,
      "popcap": 3,
      "time": 25
@@ -6031,14 +7711,19 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 5
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -6052,6 +7737,20 @@ export const units = [
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/donso-1.png",
   "description": "Infantry best used against mounted units. Periodically throws a javelin when attacking from ranged.\n+ Anti-cavalry specialist\n+ Additional damage against Elephants\n+ Comes with melee armor\n- Weak against heavy infantry\n- Countered by Archers and Longbowmen",
+  "traits": {
+   "en": [
+    "+ Anti-cavalry specialist",
+    "+ Additional damage against Elephants",
+    "+ Comes with melee armor",
+    "- Weak against heavy infantry"
+   ],
+   "de": [
+    "+ Anti-Kavallerie-Spezialeinheit",
+    "+ Zusätzlicher Schaden bei Elefanten",
+    "+ Mit Nahkampfrüstung",
+    "- Schwach gegen schwere Infanterieeinheiten"
+   ]
+  },
   "displayClasses": [
    "Light Melee Infantry"
   ],
@@ -6076,6 +7775,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 90,
    "popcap": 1,
    "time": 15
@@ -6126,7 +7826,7 @@ export const units = [
     "damage": 5,
     "speed": 0.75,
     "range": 6.5,
-    "burst": false,
+    "burst": true,
     "modifiers": [
      {
       "value": 5,
@@ -6154,6 +7854,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 15
@@ -6204,7 +7905,7 @@ export const units = [
       "damage": 5,
       "speed": 0.75,
       "range": 6.5,
-      "burst": false,
+      "burst": true,
       "modifiers": [
        {
         "value": 5,
@@ -6232,6 +7933,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 15
@@ -6282,7 +7984,7 @@ export const units = [
       "damage": 7,
       "speed": 0.75,
       "range": 6.5,
-      "burst": false,
+      "burst": true,
       "modifiers": [
        {
         "value": 7,
@@ -6310,6 +8012,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 15
@@ -6360,7 +8063,7 @@ export const units = [
       "damage": 8,
       "speed": 0.75,
       "range": 6.5,
-      "burst": false,
+      "burst": true,
       "modifiers": [
        {
         "value": 8,
@@ -6388,6 +8091,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 15
@@ -6438,7 +8142,7 @@ export const units = [
       "damage": 10,
       "speed": 0.75,
       "range": 6.5,
-      "burst": false,
+      "burst": true,
       "modifiers": [
        {
         "value": 10,
@@ -6456,7 +8160,155 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
+   "formation": false
+  }
+ },
+ {
+  "id": "drakkar",
+  "name": "Drakkar",
+  "unique": true,
+  "civs": [
+   "vik"
+  ],
+  "minAge": 2,
+  "icon": "https://data.aoe4world.com/images/units/drakkar-2.png",
+  "description": "Oared war vessel armed with a crew of axe throwers.\n+ Increased maneuverability\n+ Can slow enemy ships with nets",
+  "traits": {
+   "en": [
+    "+ Increased maneuverability",
+    "+ Can slow enemy ships with nets"
+   ],
+   "de": [
+    "+ Verbesserte Manövrierfähigkeit",
+    "+ Kann feindliche Schiffe mit Netzen verlangsamen"
+   ]
+  },
+  "displayClasses": [
+   "Dragon Ship"
+  ],
+  "classes": [
+   "massive",
+   "military",
+   "naval_military",
+   "naval_unit",
+   "ranged",
+   "ship"
+  ],
+  "category": "marine",
+  "hp": 500,
+  "armor": {
+   "melee": 0,
+   "ranged": 3
+  },
+  "movement": 1.5,
+  "costs": {
+   "food": 110,
+   "wood": 200,
+   "gold": 30,
+   "stone": 0,
+   "oliveoil": 0,
+   "silver": 0,
+   "total": 340,
+   "popcap": 3,
+   "time": 30
+  },
+  "weapons": [
+   {
+    "name": "Throwing Axe",
+    "type": "melee",
+    "damage": 6,
+    "speed": 4.875,
+    "range": 5.25,
+    "burst": false,
+    "modifiers": [
+     {
+      "value": 7,
+      "property": "meleeAttack",
+      "groups": [
+       [
+        "archer",
+        "ship"
+       ]
+      ]
+     },
+     {
+      "value": 2,
+      "property": "meleeAttack",
+      "groups": [
+       [
+        "heavy"
+       ]
+      ]
+     }
+    ],
+    "burstCount": 2
+   }
+  ],
+  "ages": {
+   "2": {
+    "hp": 500,
+    "armor": {
+     "melee": 0,
+     "ranged": 3
+    },
+    "movement": 1.5,
+    "costs": {
+     "food": 110,
+     "wood": 200,
+     "gold": 30,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 340,
+     "popcap": 3,
+     "time": 30
+    },
+    "weapons": [
+     {
+      "name": "Throwing Axe",
+      "type": "melee",
+      "damage": 6,
+      "speed": 4.875,
+      "range": 5.25,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 7,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "archer",
+          "ship"
+         ]
+        ]
+       },
+       {
+        "value": 2,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "heavy"
+         ]
+        ]
+       }
+      ],
+      "burstCount": 2
+     }
+    ]
+   }
+  },
+  "flags": {
+   "splash": false,
+   "scatter": false,
+   "kamikaze": false,
+   "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -6471,8 +8323,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/dromon-2.png",
   "description": "Military ship equipped a flamethrower that can be upgraded to use Greek Fire.\n+ Strong against Arrow Ships\n- Low weapon range\n- Countered by Demolition Ships",
+  "traits": {
+   "en": [
+    "+ Strong against Arrow Ships",
+    "- Low weapon range",
+    "- Countered by Demolition Ships"
+   ],
+   "de": [
+    "+ Stark gegen Pfeilschiffe",
+    "- Geringe Waffenreichweite",
+    "- Konter: Brander"
+   ]
+  },
   "displayClasses": [
-   "Springald Ship"
+   "Massive Ship"
   ],
   "classes": [
    "massive",
@@ -6495,6 +8359,7 @@ export const units = [
    "gold": 60,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 360,
    "popcap": 3,
    "time": 30
@@ -6528,7 +8393,8 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 6
    }
   ],
   "ages": {
@@ -6545,6 +8411,7 @@ export const units = [
      "gold": 60,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 360,
      "popcap": 3,
      "time": 30
@@ -6578,14 +8445,19 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 6
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": true,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -6596,9 +8468,21 @@ export const units = [
   "civs": [
    "hl"
   ],
-  "minAge": 1,
+  "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/earls-guard-1.png",
   "description": "Tough infantry with good damage. Periodically throws Daggers at nearby enemies.\n+ High armor\n- Slow movement\n- Countered by Knights, Lancers, and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ High armor",
+    "- Slow movement",
+    "- Countered by Knights, Lancers, and Crossbowmen"
+   ],
+   "de": [
+    "+ Hohe Rüstung",
+    "- Langsame Bewegung",
+    "- Konter: Ritter, Lanzenreiter und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -6624,6 +8508,7 @@ export const units = [
    "gold": 20,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 110,
    "popcap": 1,
    "time": 20.5
@@ -6644,30 +8529,11 @@ export const units = [
     "damage": 16,
     "speed": 1.25,
     "range": 6.5,
-    "burst": false,
+    "burst": true,
     "modifiers": []
    }
   ],
   "ages": {
-   "1": {
-    "hp": 0,
-    "armor": {
-     "melee": 0,
-     "ranged": 0
-    },
-    "movement": 0,
-    "costs": {
-     "food": 0,
-     "wood": 0,
-     "gold": 0,
-     "stone": 0,
-     "oliveoil": 0,
-     "total": 0,
-     "popcap": 0,
-     "time": 0
-    },
-    "weapons": []
-   },
    "3": {
     "hp": 155,
     "armor": {
@@ -6681,6 +8547,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 110,
      "popcap": 1,
      "time": 20.5
@@ -6701,7 +8568,7 @@ export const units = [
       "damage": 16,
       "speed": 1.25,
       "range": 6.5,
-      "burst": false,
+      "burst": true,
       "modifiers": []
      }
     ]
@@ -6719,6 +8586,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 110,
      "popcap": 1,
      "time": 20.5
@@ -6736,10 +8604,10 @@ export const units = [
      {
       "name": "Dagger",
       "type": "ranged",
-      "damage": 22,
+      "damage": 21,
       "speed": 1.25,
       "range": 6.5,
-      "burst": false,
+      "burst": true,
       "modifiers": []
      }
     ]
@@ -6747,72 +8615,176 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
  {
-  "id": "earls-retinue",
-  "name": "Earl's Retinue",
-  "unique": false,
+  "id": "demilancer",
+  "name": "Elite Demilancer",
+  "unique": true,
   "civs": [
    "hl"
   ],
-  "minAge": 4,
-  "icon": "https://data.aoe4world.com/images/units/earls-retinue-4.png",
-  "description": "Produces an army of 6 Demilancers and 2 Hobelar.",
+  "minAge": 3,
+  "icon": "https://data.aoe4world.com/images/units/demilancer-3.png",
+  "description": "Unique heavy cavalry with moderate damage and durability. Effective frontline unit.\n+ Heavy armor\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "- Konter: Speerkämpfer und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
-   "Mixed Force Army"
+   "Heavy Melee Cavalry"
   ],
   "classes": [
-   "archer",
-   "infantry",
+   "armored",
+   "cavalry",
+   "cavalry_armored",
+   "heavy",
+   "horse",
+   "knight",
+   "melee",
    "military",
-   "ranged"
+   "military_cavalry"
   ],
-  "category": "support",
-  "hp": 0,
+  "category": "kavallerie",
+  "hp": 150,
   "armor": {
-   "melee": 0,
-   "ranged": 0
+   "melee": 3,
+   "ranged": 3
   },
-  "movement": 0,
+  "movement": 1.625,
   "costs": {
-   "food": 650,
+   "food": 140,
    "wood": 0,
-   "gold": 200,
+   "gold": 100,
    "stone": 0,
    "oliveoil": 0,
-   "total": 850,
-   "popcap": 8,
-   "time": 50
+   "silver": 0,
+   "total": 240,
+   "popcap": 1,
+   "time": 35
   },
-  "weapons": [],
+  "weapons": [
+   {
+    "name": "Sword",
+    "type": "melee",
+    "damage": 9,
+    "speed": 1.5,
+    "range": 0.2875,
+    "burst": false,
+    "modifiers": []
+   },
+   {
+    "name": "Lance",
+    "type": "melee",
+    "damage": 14,
+    "speed": 0.525,
+    "range": 1.0375,
+    "burst": true,
+    "modifiers": []
+   }
+  ],
   "ages": {
-   "4": {
-    "hp": 0,
+   "3": {
+    "hp": 150,
     "armor": {
-     "melee": 0,
-     "ranged": 0
+     "melee": 3,
+     "ranged": 3
     },
-    "movement": 0,
+    "movement": 1.625,
     "costs": {
-     "food": 650,
+     "food": 140,
      "wood": 0,
-     "gold": 200,
+     "gold": 100,
      "stone": 0,
      "oliveoil": 0,
-     "total": 850,
-     "popcap": 8,
-     "time": 50
+     "silver": 0,
+     "total": 240,
+     "popcap": 1,
+     "time": 35
     },
-    "weapons": []
+    "weapons": [
+     {
+      "name": "Sword",
+      "type": "melee",
+      "damage": 9,
+      "speed": 1.5,
+      "range": 0.2875,
+      "burst": false,
+      "modifiers": []
+     },
+     {
+      "name": "Lance",
+      "type": "melee",
+      "damage": 14,
+      "speed": 0.525,
+      "range": 1.0375,
+      "burst": true,
+      "modifiers": []
+     }
+    ]
+   },
+   "4": {
+    "hp": 190,
+    "armor": {
+     "melee": 5,
+     "ranged": 5
+    },
+    "movement": 1.625,
+    "costs": {
+     "food": 140,
+     "wood": 0,
+     "gold": 100,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 240,
+     "popcap": 1,
+     "time": 35
+    },
+    "weapons": [
+     {
+      "name": "Sword",
+      "type": "melee",
+      "damage": 14,
+      "speed": 1.5,
+      "range": 0.2875,
+      "burst": false,
+      "modifiers": []
+     },
+     {
+      "name": "Lance",
+      "type": "melee",
+      "damage": 21,
+      "speed": 0.525,
+      "range": 1.0375,
+      "burst": true,
+      "modifiers": []
+     }
+    ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
-   "formation": true
+   "brace": false,
+   "hpPercentDamage": 0,
+   "formation": false
   }
  },
  {
@@ -6825,8 +8797,12 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/eruptor-4.png",
   "description": "Expensive mid-range gunpowder infantry that deals high single target damage.",
+  "traits": {
+   "en": [],
+   "de": []
+  },
   "displayClasses": [
-   "Ranged Gunpowder Infantry"
+   "Medium Gunpowder Infantry"
   ],
   "classes": [
    "gunpowder",
@@ -6849,6 +8825,7 @@ export const units = [
    "gold": 150,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 270,
    "popcap": 1,
    "time": 40
@@ -6878,6 +8855,7 @@ export const units = [
      "gold": 150,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 270,
      "popcap": 1,
      "time": 40
@@ -6897,7 +8875,11 @@ export const units = [
   },
   "flags": {
    "splash": true,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -6914,6 +8896,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/explosive-dhow-2.png",
   "description": "Small ship packed with explosives. Detonates when killed, damaging any units in the area.\n- Damage is reduced further from the explosion center\n- No weapons other than self-destruction",
+  "traits": {
+   "en": [
+    "- Damage is reduced further from the explosion center",
+    "- No weapons other than self-destruction"
+   ],
+   "de": [
+    "- Schaden nimmt mit Entfernung vom Explosionszentrum ab",
+    "- Keine Waffen außer Selbstzerstörung"
+   ]
+  },
   "displayClasses": [
    "Incendiary Ship"
   ],
@@ -6937,6 +8929,7 @@ export const units = [
    "gold": 80,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 160,
    "popcap": 2,
    "time": 15
@@ -6947,8 +8940,8 @@ export const units = [
     "type": "siege",
     "damage": 95,
     "speed": 0.125,
-    "range": 2,
-    "burst": true,
+    "range": 1,
+    "burst": false,
     "modifiers": [
      {
       "value": 300,
@@ -6985,6 +8978,7 @@ export const units = [
      "gold": 80,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 2,
      "time": 15
@@ -6995,8 +8989,8 @@ export const units = [
       "type": "siege",
       "damage": 95,
       "speed": 0.125,
-      "range": 2,
-      "burst": true,
+      "range": 1,
+      "burst": false,
       "modifiers": [
        {
         "value": 300,
@@ -7022,8 +9016,12 @@ export const units = [
    }
   },
   "flags": {
-   "splash": false,
+   "splash": true,
+   "scatter": false,
+   "kamikaze": true,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -7043,6 +9041,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/explosive-junk-2.png",
   "description": "Small ship packed with explosives. Detonates when killed, damaging any units in the area.\n- Damage is reduced further from the explosion center\n- No weapons other than self-destruction",
+  "traits": {
+   "en": [
+    "- Damage is reduced further from the explosion center",
+    "- No weapons other than self-destruction"
+   ],
+   "de": [
+    "- Schaden nimmt mit Entfernung vom Explosionszentrum ab",
+    "- Keine Waffen außer Selbstzerstörung"
+   ]
+  },
   "displayClasses": [
    "Incendiary Ship"
   ],
@@ -7066,6 +9074,7 @@ export const units = [
    "gold": 80,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 160,
    "popcap": 2,
    "time": 15
@@ -7076,8 +9085,8 @@ export const units = [
     "type": "siege",
     "damage": 95,
     "speed": 0.125,
-    "range": 2,
-    "burst": true,
+    "range": 1,
+    "burst": false,
     "modifiers": [
      {
       "value": 300,
@@ -7114,6 +9123,7 @@ export const units = [
      "gold": 80,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 2,
      "time": 15
@@ -7124,8 +9134,8 @@ export const units = [
       "type": "siege",
       "damage": 95,
       "speed": 0.125,
-      "range": 2,
-      "burst": true,
+      "range": 1,
+      "burst": false,
       "modifiers": [
        {
         "value": 300,
@@ -7151,8 +9161,12 @@ export const units = [
    }
   },
   "flags": {
-   "splash": false,
+   "splash": true,
+   "scatter": false,
+   "kamikaze": true,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -7166,6 +9180,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/fire-lancer-3.png",
   "description": "Cavalry wielding explosive-tipped lances.\n+ Charge deals area damage\n+ Effective at raiding buildings and siege engines\n+ Good ranged armor\n- Weak in melee combat\n- Countered by Spearmen",
+  "traits": {
+   "en": [
+    "+ Charge deals area damage",
+    "+ Effective at raiding buildings and siege engines",
+    "+ Good ranged armor",
+    "- Weak in melee combat"
+   ],
+   "de": [
+    "+ Sturmangriff verursacht Flächenschaden",
+    "+ Effektiv beim Plündern von Gebäuden und Belagerungsmaschinen",
+    "+ Gute Fernkampfrüstung",
+    "- Schwach im Nahkampf"
+   ]
+  },
   "displayClasses": [
    "Light Melee Cavalry"
   ],
@@ -7189,6 +9217,7 @@ export const units = [
    "gold": 20,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 160,
    "popcap": 1,
    "time": 22.5
@@ -7247,6 +9276,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 1,
      "time": 22.5
@@ -7305,6 +9335,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 1,
      "time": 22.5
@@ -7353,7 +9384,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -7381,6 +9416,7 @@ export const units = [
    "mo",
    "od",
    "ot",
+   "sco",
    "sen",
    "tug",
    "zx"
@@ -7388,6 +9424,16 @@ export const units = [
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/fishing-boat-2.png",
   "description": "Small boat that gathers Food from either Deep Water Fish or Shoreline Fish. Drops off gathered resources at the Dock.\n+ Can repair\n- No combat",
+  "traits": {
+   "en": [
+    "+ Can repair",
+    "- No combat"
+   ],
+   "de": [
+    "+ Kann reparieren",
+    "- Keine Kampffähigkeiten"
+   ]
+  },
   "displayClasses": [
    "Worker",
    "Ship"
@@ -7412,6 +9458,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 75,
    "popcap": 1,
    "time": 30
@@ -7451,6 +9498,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 75,
      "popcap": 1,
      "time": 30
@@ -7470,6 +9518,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 75,
      "popcap": 1,
      "time": 30
@@ -7499,7 +9548,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -7513,6 +9566,15 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/freeborn-warrior-3.png",
   "description": "Infantry with high ranged armor and bonus against ranged.\n+ Strong against ranged units\n-weak against heavy melee units",
+  "traits": {
+   "en": [
+    "+ Strong against ranged units"
+   ],
+   "de": [
+    "+ Stark gegen Fernkampfeinheiten",
+    "- Schwach gegen schwere Nahkampfeinheiten"
+   ]
+  },
   "displayClasses": [
    "Melee Infantry"
   ],
@@ -7535,6 +9597,7 @@ export const units = [
    "gold": 35,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 115,
    "popcap": 1,
    "time": 15
@@ -7574,6 +9637,7 @@ export const units = [
      "gold": 35,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 115,
      "popcap": 1,
      "time": 15
@@ -7613,6 +9677,7 @@ export const units = [
      "gold": 35,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 115,
      "popcap": 1,
      "time": 15
@@ -7642,7 +9707,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -7657,8 +9726,19 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/galleass-3.png",
   "description": "Large oared vessel with a powerful forward mounted bombard.\n+ Long Range\n+ Anti-structure specialist",
+  "traits": {
+   "en": [
+    "+ Long Range",
+    "+ Anti-structure specialist"
+   ],
+   "de": [
+    "+ Hohe Reichweite",
+    "+ Effektiv gegen Gebäude"
+   ]
+  },
   "displayClasses": [
-   "Gunpowder Ship"
+   "Gunpowder Ship",
+   "Ship"
   ],
   "classes": [
    "massive",
@@ -7666,7 +9746,8 @@ export const units = [
    "naval_military",
    "naval_unit",
    "ranged",
-   "ship"
+   "ship",
+   "gunpowder"
   ],
   "category": "marine",
   "hp": 700,
@@ -7681,6 +9762,7 @@ export const units = [
    "gold": 300,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 660,
    "popcap": 5,
    "time": 50
@@ -7710,6 +9792,7 @@ export const units = [
      "gold": 300,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 660,
      "popcap": 5,
      "time": 50
@@ -7729,7 +9812,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -7746,11 +9833,22 @@ export const units = [
    "je",
    "kt",
    "mac",
-   "od"
+   "od",
+   "sco"
   ],
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/galley-2.png",
   "description": "Oared war vessel armed with a crew of archers.\n+ Increased maneuverability\n+ Benefits from ranged damage Blacksmith technology",
+  "traits": {
+   "en": [
+    "+ Increased maneuverability",
+    "+ Benefits from ranged damage Blacksmith technology"
+   ],
+   "de": [
+    "+ Erhöhte Manövrierfähigkeit",
+    "+ Profitiert von Fernkampfschaden-Schmiedetechnologie"
+   ]
+  },
   "displayClasses": [
    "Archer Ship"
   ],
@@ -7775,6 +9873,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 230,
    "popcap": 3,
    "time": 25
@@ -7798,7 +9897,8 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 5
    }
   ],
   "ages": {
@@ -7815,6 +9915,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 230,
      "popcap": 3,
      "time": 25
@@ -7838,79 +9939,157 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 5
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
  {
-  "id": "garrison-command",
-  "name": "Garrison Command",
-  "unique": false,
+  "id": "gallowglass",
+  "name": "Gallowglass",
+  "unique": true,
   "civs": [
-   "hl"
+   "sco"
   ],
-  "minAge": 4,
-  "icon": "https://data.aoe4world.com/images/units/garrison-command-4.png",
-  "description": "Produces an army of 8 Spearman and 1 Earl's Guard.",
+  "minAge": 3,
+  "icon": "https://data.aoe4world.com/images/units/gallowglass-3.png",
+  "description": "Heavy melee infantry equipped with a two-handed claymore, effective in mixed armies.\n+ Melee attack deals area damage\n+ Braces for cavalry charges\n- Slow attack speed\n- Countered by Crossbows, Knights",
+  "traits": {
+   "en": [
+    "+ Melee attack deals area damage",
+    "+ Braces for cavalry charges",
+    "- Slow attack speed",
+    "- Countered by Crossbows, Knights"
+   ],
+   "de": [
+    "+ Nahkampfangriff verursacht Flächenschaden",
+    "+ Hält Kavallerie-Sturmangriffen stand",
+    "- Langsame Angriffsgeschwindigkeit",
+    "- Konter: Armbrüste, Ritter"
+   ]
+  },
   "displayClasses": [
-   "Mixed Force Army"
+   "Heavy Melee Infantry",
+   "Highland Warrior"
   ],
   "classes": [
-   "archer",
+   "armored",
+   "heavy",
    "infantry",
-   "military",
-   "ranged"
+   "melee",
+   "melee_infantry",
+   "military"
   ],
-  "category": "support",
-  "hp": 0,
+  "category": "infanterie",
+  "hp": 180,
   "armor": {
-   "melee": 0,
-   "ranged": 0
+   "melee": 3,
+   "ranged": 2
   },
-  "movement": 0,
+  "movement": 1.125,
   "costs": {
-   "food": 300,
-   "wood": 200,
-   "gold": 0,
+   "food": 140,
+   "wood": 0,
+   "gold": 80,
    "stone": 0,
    "oliveoil": 0,
-   "total": 500,
-   "popcap": 9,
-   "time": 30
+   "silver": 0,
+   "total": 220,
+   "popcap": 1,
+   "time": 28
   },
-  "weapons": [],
+  "weapons": [
+   {
+    "name": "Claymore",
+    "type": "melee",
+    "damage": 19,
+    "speed": 1.625,
+    "range": 0.295,
+    "burst": false,
+    "modifiers": []
+   }
+  ],
   "ages": {
-   "4": {
-    "hp": 0,
+   "3": {
+    "hp": 180,
     "armor": {
-     "melee": 0,
-     "ranged": 0
+     "melee": 3,
+     "ranged": 2
     },
-    "movement": 0,
+    "movement": 1.125,
     "costs": {
-     "food": 300,
-     "wood": 200,
-     "gold": 0,
+     "food": 140,
+     "wood": 0,
+     "gold": 80,
      "stone": 0,
      "oliveoil": 0,
-     "total": 500,
-     "popcap": 9,
-     "time": 30
+     "silver": 0,
+     "total": 220,
+     "popcap": 1,
+     "time": 28
     },
-    "weapons": []
+    "weapons": [
+     {
+      "name": "Claymore",
+      "type": "melee",
+      "damage": 19,
+      "speed": 1.625,
+      "range": 0.295,
+      "burst": false,
+      "modifiers": []
+     }
+    ]
+   },
+   "4": {
+    "hp": 210,
+    "armor": {
+     "melee": 4,
+     "ranged": 3
+    },
+    "movement": 1.125,
+    "costs": {
+     "food": 140,
+     "wood": 0,
+     "gold": 80,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 220,
+     "popcap": 1,
+     "time": 28
+    },
+    "weapons": [
+     {
+      "name": "Claymore",
+      "type": "melee",
+      "damage": 23,
+      "speed": 1.625,
+      "range": 0.295,
+      "burst": false,
+      "modifiers": []
+     }
+    ]
    }
   },
   "flags": {
    "splash": false,
-   "antiInfantryMelee": false,
-   "formation": true
+   "scatter": false,
+   "kamikaze": false,
+   "antiInfantryMelee": true,
+   "brace": true,
+   "hpPercentDamage": 0,
+   "formation": false
   }
  },
  {
@@ -7923,6 +10102,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/genitour-3.png",
   "description": "Highly mobile ranged cavalry that throws javelins.\n+ High mobility\n+ Exceptional versus ranged units\n+ High ranged armor\n- Weak versus Melee",
+  "traits": {
+   "en": [
+    "+ High mobility",
+    "+ Exceptional versus ranged units",
+    "+ High ranged armor",
+    "- Weak versus Melee"
+   ],
+   "de": [
+    "+ Große Mobilität",
+    "+ Höchste Effektivität im Kampf gegen Fernangriffe",
+    "+ Starke Fernkampfrüstung",
+    "- Schwach im Nahkampf"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Cavalry"
   ],
@@ -7948,6 +10141,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 120,
    "popcap": 1,
    "time": 22.5
@@ -7987,6 +10181,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 22.5
@@ -8026,6 +10221,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 22.5
@@ -8055,7 +10251,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -8069,6 +10269,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/genoese-crossbowman-3.png",
   "description": "High damage ranged unit effective against Melee Infantry.\n+ High damage\n- Low health\n- Countered by Horseman",
+  "traits": {
+   "en": [
+    "+ High damage",
+    "- Low health",
+    "- Countered by Horseman"
+   ],
+   "de": [
+    "+ Hoher Schaden",
+    "- Geringe Gesundheit",
+    "- Konter: Reiter"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry"
   ],
@@ -8093,6 +10305,7 @@ export const units = [
    "gold": 90,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 170,
    "popcap": 1,
    "time": 26
@@ -8133,6 +10346,7 @@ export const units = [
      "gold": 90,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 170,
      "popcap": 1,
      "time": 26
@@ -8173,6 +10387,7 @@ export const units = [
      "gold": 90,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 170,
      "popcap": 1,
      "time": 26
@@ -8203,7 +10418,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -8217,6 +10436,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/ghazi-raider-2.png",
   "description": "Fast cavalry effective at raiding, flanking, and countering ranged units.\n+ High movement speed\n+ Increased effectiveness against heavy units\n- Countered by Spearmen",
+  "traits": {
+   "en": [
+    "+ High movement speed",
+    "+ Increased effectiveness against heavy units",
+    "- Countered by Spearmen"
+   ],
+   "de": [
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "+ Erhöhte Effektivität gegen schwere Einheiten",
+    "- Konter: Speerkämpfer"
+   ]
+  },
   "displayClasses": [
    "Light Melee Cavalry"
   ],
@@ -8241,6 +10472,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 140,
    "popcap": 1,
    "time": 25
@@ -8298,6 +10530,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 140,
      "popcap": 1,
      "time": 25
@@ -8355,6 +10588,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 140,
      "popcap": 1,
      "time": 25
@@ -8412,6 +10646,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 140,
      "popcap": 1,
      "time": 25
@@ -8459,7 +10694,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -8475,6 +10714,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/ghulam-3.png",
   "description": "Tough infantry that deal two attacks in rapid succession.\n+ High armor\n+ Higher attack damage on charge\n- Lower base attack damage than a Man-at-Arms\n- Slow movement\n- Countered by Knights, Lancers, and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ High armor",
+    "+ Higher attack damage on charge",
+    "- Lower base attack damage than a Man-at-Arms",
+    "- Slow movement"
+   ],
+   "de": [
+    "+ Hoher Rüstungswert",
+    "+ Höherer Angriffsschaden bei Sturmangriff",
+    "- Geringerer Basisangriffsschaden als ein Waffenknecht",
+    "- Langsame Bewegung"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -8500,6 +10753,7 @@ export const units = [
    "gold": 30,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 140,
    "popcap": 1,
    "time": 25
@@ -8529,6 +10783,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 140,
      "popcap": 1,
      "time": 25
@@ -8558,6 +10813,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 140,
      "popcap": 1,
      "time": 25
@@ -8577,7 +10833,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -8591,6 +10851,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/gilded-archer-2.png",
   "description": "Ranged infantry with good damage vs. unarmored targets and increased fire rate and longer weapon range than standard Archers.\n+ Increased weapon range\n+ Faster attack speed\n- Weak against armored targets\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ Increased weapon range",
+    "+ Faster attack speed",
+    "- Weak against armored targets",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Erhöhte Waffenreichweite",
+    "+ Schnellere Angriffsgeschwindigkeit",
+    "- Schwach gegen gepanzerte Ziele",
+    "- Konter: Reiter"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry"
   ],
@@ -8615,6 +10889,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 160,
    "popcap": 2,
    "time": 18
@@ -8645,8 +10920,7 @@ export const units = [
       "groups": [
        [
         "light",
-        "gunpowder",
-        "infantry"
+        "gunpowder"
        ]
       ]
      }
@@ -8667,6 +10941,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 2,
      "time": 18
@@ -8697,8 +10972,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -8719,6 +10993,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 2,
      "time": 18
@@ -8749,8 +11024,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -8771,6 +11045,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 2,
      "time": 18
@@ -8801,8 +11076,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -8813,7 +11087,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -8827,6 +11105,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/gilded-crossbowman-3.png",
   "description": "Crossbowmen with increased range and exceptionally high damage against heavy units.\n+ Anti-heavy specialist\n+ Long range\n- Low health\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ Anti-heavy specialist",
+    "+ Long range",
+    "- Low health",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Spezialeinheit gegen schwere Einheiten",
+    "+ Hohe Reichweite",
+    "- Geringe Gesundheit",
+    "- Konter: Reiter"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry"
   ],
@@ -8851,6 +11143,7 @@ export const units = [
    "gold": 80,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 240,
    "popcap": 2,
    "time": 27
@@ -8890,6 +11183,7 @@ export const units = [
      "gold": 80,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 2,
      "time": 27
@@ -8929,6 +11223,7 @@ export const units = [
      "gold": 80,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 2,
      "time": 27
@@ -8958,7 +11253,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -8972,8 +11271,22 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/gilded-handcannoneer-4.png",
   "description": "More powerful all-purpose ranged infantry with increased attack speed.\n+ High damage\n+ Increased attack speed\n- High cost\n- Slow movement speed\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ High damage",
+    "+ Increased attack speed",
+    "- High cost",
+    "- Slow movement speed"
+   ],
+   "de": [
+    "+ Hoher Schaden",
+    "+ Erhöhte Angriffsgeschwindigkeit",
+    "- Hohe Kosten",
+    "- Langsame Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
-   "Ranged Gunpowder Infantry"
+   "Medium Gunpowder Infantry"
   ],
   "classes": [
    "gunpowder",
@@ -8996,6 +11309,7 @@ export const units = [
    "gold": 240,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 480,
    "popcap": 2,
    "time": 35
@@ -9025,6 +11339,7 @@ export const units = [
      "gold": 240,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 480,
      "popcap": 2,
      "time": 35
@@ -9044,7 +11359,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -9058,6 +11377,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/gilded-horseman-2.png",
   "description": "Fast cavalry effective at raiding, flanking, and countering ranged units.\n+ High movement speed\n- Weak against melee units\n- Countered by Spearmen",
+  "traits": {
+   "en": [
+    "+ High movement speed",
+    "- Weak against melee units",
+    "- Countered by Spearmen"
+   ],
+   "de": [
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "- Schwach gegen Nahkampfeinheiten",
+    "- Konter: Speerkämpfer"
+   ]
+  },
   "displayClasses": [
    "Light Melee Cavalry"
   ],
@@ -9082,6 +11413,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 240,
    "popcap": 2,
    "time": 27
@@ -9130,6 +11462,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 2,
      "time": 27
@@ -9178,6 +11511,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 2,
      "time": 27
@@ -9226,6 +11560,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 2,
      "time": 27
@@ -9264,7 +11599,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -9278,6 +11617,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/gilded-knight-3.png",
   "description": "Expensive cavalry with a powerful charge.\n+ Heavy armor\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "- Konter: Speerkämpfer und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -9305,6 +11656,7 @@ export const units = [
    "gold": 200,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 480,
    "popcap": 2,
    "time": 42
@@ -9343,6 +11695,7 @@ export const units = [
      "gold": 200,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 480,
      "popcap": 2,
      "time": 42
@@ -9381,6 +11734,7 @@ export const units = [
      "gold": 200,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 480,
      "popcap": 2,
      "time": 42
@@ -9409,7 +11763,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -9423,6 +11781,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/gilded-landsknecht-3.png",
   "description": "Brave unarmored infantry with an enormous two-handed sword, effective in mixed armies.\n+ Melee attack deals area damage\n- Low health\n- Countered by Archers",
+  "traits": {
+   "en": [
+    "+ Melee attack deals area damage",
+    "- Low health",
+    "- Countered by Archers"
+   ],
+   "de": [
+    "+ Nahkampfangriffe verursachen Flächenschaden",
+    "- Niedrige Gesundheit",
+    "- Konter: Bogenschützen"
+   ]
+  },
   "displayClasses": [
    "Light Melee Infantry"
   ],
@@ -9443,12 +11813,13 @@ export const units = [
   },
   "movement": 1.25,
   "costs": {
-   "food": 120,
+   "food": 100,
    "wood": 0,
    "gold": 200,
    "stone": 0,
    "oliveoil": 0,
-   "total": 320,
+   "silver": 0,
+   "total": 300,
    "popcap": 2,
    "time": 27
   },
@@ -9472,12 +11843,13 @@ export const units = [
     },
     "movement": 1.25,
     "costs": {
-     "food": 120,
+     "food": 100,
      "wood": 0,
      "gold": 200,
      "stone": 0,
      "oliveoil": 0,
-     "total": 320,
+     "silver": 0,
+     "total": 300,
      "popcap": 2,
      "time": 27
     },
@@ -9501,12 +11873,13 @@ export const units = [
     },
     "movement": 1.25,
     "costs": {
-     "food": 120,
+     "food": 100,
      "wood": 0,
      "gold": 200,
      "stone": 0,
      "oliveoil": 0,
-     "total": 320,
+     "silver": 0,
+     "total": 300,
      "popcap": 2,
      "time": 27
     },
@@ -9525,7 +11898,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": true,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -9539,6 +11916,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/gilded-man-at-arms-2.png",
   "description": "Tough infantry with good damage.\n+ High armor\n- Slow movement\n- Countered by Knights, Lancers, and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ High armor",
+    "- Slow movement",
+    "- Countered by Knights, Lancers, and Crossbowmen"
+   ],
+   "de": [
+    "+ Hoher Rüstungswert",
+    "- Langsame Bewegungsgeschwindigkeit",
+    "- Konter: Ritter, Lanzenreiter und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -9564,6 +11953,7 @@ export const units = [
    "gold": 40,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 220,
    "popcap": 2,
    "time": 25
@@ -9573,15 +11963,6 @@ export const units = [
     "name": "Sword",
     "type": "melee",
     "damage": 14,
-    "speed": 1.125,
-    "range": 0.295,
-    "burst": false,
-    "modifiers": []
-   },
-   {
-    "name": "Ax",
-    "type": "melee",
-    "damage": 15,
     "speed": 1.125,
     "range": 0.295,
     "burst": false,
@@ -9602,6 +11983,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 220,
      "popcap": 2,
      "time": 25
@@ -9611,15 +11993,6 @@ export const units = [
       "name": "Sword",
       "type": "melee",
       "damage": 14,
-      "speed": 1.125,
-      "range": 0.295,
-      "burst": false,
-      "modifiers": []
-     },
-     {
-      "name": "Ax",
-      "type": "melee",
-      "damage": 15,
       "speed": 1.125,
       "range": 0.295,
       "burst": false,
@@ -9640,6 +12013,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 220,
      "popcap": 2,
      "time": 25
@@ -9649,34 +12023,6 @@ export const units = [
       "name": "Sword",
       "type": "melee",
       "damage": 17,
-      "speed": 1.125,
-      "range": 0.295,
-      "burst": false,
-      "modifiers": []
-     },
-     {
-      "name": "Mace",
-      "type": "melee",
-      "damage": 18,
-      "speed": 1.125,
-      "range": 0.295,
-      "burst": false,
-      "modifiers": [
-       {
-        "value": 6,
-        "property": "meleeAttack",
-        "groups": [
-         [
-          "heavy"
-         ]
-        ]
-       }
-      ]
-     },
-     {
-      "name": "Ax",
-      "type": "melee",
-      "damage": 18,
       "speed": 1.125,
       "range": 0.295,
       "burst": false,
@@ -9697,6 +12043,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 220,
      "popcap": 2,
      "time": 25
@@ -9710,41 +12057,17 @@ export const units = [
       "range": 0.295,
       "burst": false,
       "modifiers": []
-     },
-     {
-      "name": "Ax",
-      "type": "melee",
-      "damage": 22,
-      "speed": 1.125,
-      "range": 0.295,
-      "burst": false,
-      "modifiers": []
-     },
-     {
-      "name": "Bludgeon",
-      "type": "melee",
-      "damage": 22,
-      "speed": 1.125,
-      "range": 0.295,
-      "burst": false,
-      "modifiers": [
-       {
-        "value": 6,
-        "property": "meleeAttack",
-        "groups": [
-         [
-          "heavy"
-         ]
-        ]
-       }
-      ]
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -9758,6 +12081,20 @@ export const units = [
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/gilded-spearman-1.png",
   "description": "Infantry best used against mounted units.\n+ Anti-cavalry specialist\n+ Additional damage against Elephants\n- Weak against heavy infantry\n- Countered by Archers",
+  "traits": {
+   "en": [
+    "+ Anti-cavalry specialist",
+    "+ Additional damage against Elephants",
+    "- Weak against heavy infantry",
+    "- Countered by Archers"
+   ],
+   "de": [
+    "+ Anti-Kavallerie-Spezialeinheit",
+    "+ Zusätzlicher Schaden bei Elefanten",
+    "- Schwach gegen schwere Infanterie",
+    "- Konter: Bogenschützen"
+   ]
+  },
   "displayClasses": [
    "Light Melee Infantry"
   ],
@@ -9783,6 +12120,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 160,
    "popcap": 2,
    "time": 18
@@ -9816,7 +12154,7 @@ export const units = [
       ]
      },
      {
-      "value": 40,
+      "value": 20,
       "property": "meleeAttack",
       "groups": [
        [
@@ -9842,6 +12180,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 2,
      "time": 18
@@ -9875,7 +12214,7 @@ export const units = [
         ]
        },
        {
-        "value": 40,
+        "value": 20,
         "property": "meleeAttack",
         "groups": [
          [
@@ -9901,6 +12240,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 2,
      "time": 18
@@ -9934,7 +12274,7 @@ export const units = [
         ]
        },
        {
-        "value": 40,
+        "value": 24,
         "property": "meleeAttack",
         "groups": [
          [
@@ -9960,6 +12300,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 2,
      "time": 18
@@ -9993,7 +12334,7 @@ export const units = [
         ]
        },
        {
-        "value": 24,
+        "value": 28,
         "property": "meleeAttack",
         "groups": [
          [
@@ -10019,6 +12360,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 2,
      "time": 18
@@ -10052,7 +12394,7 @@ export const units = [
         ]
        },
        {
-        "value": 28,
+        "value": 34,
         "property": "meleeAttack",
         "groups": [
          [
@@ -10068,7 +12410,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": true,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -10082,6 +12428,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/grand-galley-3.png",
   "description": "Large oared vessel which can be upgraded into a naval Military School.\n+ Large hold which can be garrisoned by any unit once upgraded into a Military School\n+ Very long range\n- Lower damage",
+  "traits": {
+   "en": [
+    "+ Large hold which can be garrisoned by any unit once upgraded into a Military School",
+    "+ Very long range",
+    "- Lower damage"
+   ],
+   "de": [
+    "+ Großer Laderaum, in dem beliebige Einheiten einquartiert werden können",
+    "+ Sehr hohe Reichweite",
+    "- Geringerer Schaden"
+   ]
+  },
   "displayClasses": [
    "Gunpowder Ship"
   ],
@@ -10107,6 +12465,7 @@ export const units = [
    "gold": 300,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 795,
    "popcap": 5,
    "time": 50
@@ -10119,7 +12478,8 @@ export const units = [
     "speed": 4,
     "range": 9.5,
     "burst": false,
-    "modifiers": []
+    "modifiers": [],
+    "burstCount": 3
    }
   ],
   "ages": {
@@ -10136,6 +12496,7 @@ export const units = [
      "gold": 300,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 795,
      "popcap": 5,
      "time": 50
@@ -10148,14 +12509,19 @@ export const units = [
       "speed": 4,
       "range": 9.5,
       "burst": false,
-      "modifiers": []
+      "modifiers": [],
+      "burstCount": 3
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -10169,6 +12535,20 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/great-bombard-4.png",
   "description": "Largest cannon that can be fielded. Excellent against buildings or groups of targets.\n+ High damage\n+ Area damage\n+ Long Range\n- Must be set up to fire",
+  "traits": {
+   "en": [
+    "+ High damage",
+    "+ Area damage",
+    "+ Long Range",
+    "- Must be set up to fire"
+   ],
+   "de": [
+    "+ Hoher Schaden",
+    "+ Flächenschaden",
+    "+ Hohe Reichweite",
+    "- Muss vor dem Einsatz aufgebaut werden"
+   ]
+  },
   "displayClasses": [
    "Siege",
    "Gunpowder"
@@ -10184,6 +12564,10 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 85
+  },
   "movement": 0.75,
   "costs": {
    "food": 0,
@@ -10191,6 +12575,7 @@ export const units = [
    "gold": 800,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 1250,
    "popcap": 4,
    "time": 60
@@ -10249,6 +12634,7 @@ export const units = [
      "gold": 800,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 1250,
      "popcap": 4,
      "time": 60
@@ -10292,12 +12678,20 @@ export const units = [
        }
       ]
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 85
+    }
    }
   },
   "flags": {
    "splash": true,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -10312,7 +12706,19 @@ export const units = [
   ],
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/grenadier-4.png",
-  "description": "Advanced ranged infantry with thrown explosive canisters that deal damage in a small area.\n+ Deals area damage\n- Low single target damage\n- Slow movement speed\n\nMercenary that can be purchased per 2 units for a total of 480 Olive Oil.\n\nRequires the Silk Road Contract.",
+  "description": "Advanced ranged infantry with thrown explosive canisters that deal damage in a small area.\n+ Deals area damage\n- Low single target damage\n- Slow movement speed\n\nMercenary that can be purchased per 2 units for a total of 480 Olive Oil.\n\nRequires the Silk Road Mercenary Contract.",
+  "traits": {
+   "en": [
+    "+ Deals area damage",
+    "- Low single target damage",
+    "- Slow movement speed"
+   ],
+   "de": [
+    "+ Verursacht Flächenschaden",
+    "- Niedriger Schaden bei einem Ziel",
+    "- Niedrige Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Gunpowder Infantry",
    "Ranged Gunpowder Infantry"
@@ -10337,6 +12743,7 @@ export const units = [
    "gold": 60,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 220,
    "popcap": 1,
    "time": 30
@@ -10345,7 +12752,7 @@ export const units = [
    {
     "name": "Grenade",
     "type": "siege",
-    "damage": 10,
+    "damage": 11,
     "speed": 1.625,
     "range": 3.5,
     "burst": false,
@@ -10376,6 +12783,7 @@ export const units = [
      "gold": 60,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 220,
      "popcap": 1,
      "time": 30
@@ -10384,7 +12792,7 @@ export const units = [
      {
       "name": "Grenade",
       "type": "siege",
-      "damage": 10,
+      "damage": 11,
       "speed": 1.625,
       "range": 3.5,
       "burst": false,
@@ -10415,6 +12823,7 @@ export const units = [
      "gold": 60,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 220,
      "popcap": 1,
      "time": 30
@@ -10423,7 +12832,7 @@ export const units = [
      {
       "name": "Grenade",
       "type": "siege",
-      "damage": 12,
+      "damage": 13,
       "speed": 1.625,
       "range": 3.5,
       "burst": false,
@@ -10443,73 +12852,13 @@ export const units = [
    }
   },
   "flags": {
-   "splash": false,
+   "splash": true,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
-  }
- },
- {
-  "id": "gunpowder-contingent",
-  "name": "Gunpowder Contingent",
-  "unique": false,
-  "civs": [
-   "hl"
-  ],
-  "minAge": 4,
-  "icon": "https://data.aoe4world.com/images/units/gunpowder-contingent-4.png",
-  "description": "Produces an army of 2 Ribauldequins and 1 Culverin.",
-  "displayClasses": [
-   "Mixed Force Army"
-  ],
-  "classes": [
-   "archer",
-   "infantry",
-   "military",
-   "ranged"
-  ],
-  "category": "support",
-  "hp": 0,
-  "armor": {
-   "melee": 0,
-   "ranged": 0
-  },
-  "movement": 0,
-  "costs": {
-   "food": 0,
-   "wood": 850,
-   "gold": 1050,
-   "stone": 0,
-   "oliveoil": 0,
-   "total": 1900,
-   "popcap": 9,
-   "time": 65
-  },
-  "weapons": [],
-  "ages": {
-   "4": {
-    "hp": 0,
-    "armor": {
-     "melee": 0,
-     "ranged": 0
-    },
-    "movement": 0,
-    "costs": {
-     "food": 0,
-     "wood": 850,
-     "gold": 1050,
-     "stone": 0,
-     "oliveoil": 0,
-     "total": 1900,
-     "popcap": 9,
-     "time": 65
-    },
-    "weapons": []
-   }
-  },
-  "flags": {
-   "splash": false,
-   "antiInfantryMelee": false,
-   "formation": true
   }
  },
  {
@@ -10522,8 +12871,22 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/handcannon-ashigaru-4.png",
   "description": "Powerful all-purpose ranged infantry.\n+ High damage\n- High cost\n- Slow movement speed\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ High damage",
+    "- High cost",
+    "- Slow movement speed",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Hoher Schaden",
+    "- Hohe Kosten",
+    "- Niedrige Bewegungsgeschwindigkeit",
+    "- Konter: Reiter"
+   ]
+  },
   "displayClasses": [
-   "Ranged Gunpowder Infantry"
+   "Medium Gunpowder Infantry"
   ],
   "classes": [
    "gunpowder",
@@ -10546,6 +12909,7 @@ export const units = [
    "gold": 120,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 240,
    "popcap": 1,
    "time": 35
@@ -10575,6 +12939,7 @@ export const units = [
      "gold": 120,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -10594,7 +12959,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -10616,13 +12985,28 @@ export const units = [
    "je",
    "mac",
    "mo",
-   "tug"
+   "tug",
+   "vik"
   ],
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/handcannoneer-4.png",
   "description": "Powerful all-purpose ranged infantry.\n+ High damage\n- High cost\n- Slow movement speed\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ High damage",
+    "- High cost",
+    "- Slow movement speed",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Hoher Schaden",
+    "- Hohe Kosten",
+    "- Niedrige Bewegungsgeschwindigkeit",
+    "- Konter: Reiter"
+   ]
+  },
   "displayClasses": [
-   "Ranged Gunpowder Infantry"
+   "Medium Gunpowder Infantry"
   ],
   "classes": [
    "gunpowder",
@@ -10645,6 +13029,7 @@ export const units = [
    "gold": 120,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 240,
    "popcap": 1,
    "time": 35
@@ -10674,6 +13059,7 @@ export const units = [
      "gold": 120,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -10703,6 +13089,7 @@ export const units = [
      "gold": 120,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -10722,7 +13109,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -10736,6 +13127,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/healer-elephant-2.png",
   "description": "Support elephant with two mounted Imams that individually heal allied units. Gains additional damage from nearby melee infantry and captures Sacred Sites.\n+ High health and armor\n- Slow movement speed\n- Countered by Spearman & Crossbowmen",
+  "traits": {
+   "en": [
+    "+ High health and armor",
+    "- Slow movement speed",
+    "- Countered by Spearman & Crossbowmen"
+   ],
+   "de": [
+    "+ Hohe Gesundheit und Rüstung",
+    "- Langsame Bewegungsgeschwindigkeit",
+    "- Konter: Speerkämpfer und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry",
    "Elephant"
@@ -10757,12 +13160,13 @@ export const units = [
   },
   "movement": 1,
   "costs": {
-   "food": 150,
+   "food": 120,
    "wood": 0,
    "gold": 220,
    "stone": 0,
    "oliveoil": 0,
-   "total": 370,
+   "silver": 0,
+   "total": 340,
    "popcap": 3,
    "time": 40
   },
@@ -10796,12 +13200,13 @@ export const units = [
     },
     "movement": 1,
     "costs": {
-     "food": 150,
+     "food": 120,
      "wood": 0,
      "gold": 220,
      "stone": 0,
      "oliveoil": 0,
-     "total": 370,
+     "silver": 0,
+     "total": 340,
      "popcap": 3,
      "time": 40
     },
@@ -10828,19 +13233,20 @@ export const units = [
     ]
    },
    "4": {
-    "hp": 400,
+    "hp": 500,
     "armor": {
-     "melee": 3,
-     "ranged": 1
+     "melee": 5,
+     "ranged": 4
     },
     "movement": 1,
     "costs": {
-     "food": 150,
+     "food": 120,
      "wood": 0,
      "gold": 220,
      "stone": 0,
      "oliveoil": 0,
-     "total": 370,
+     "silver": 0,
+     "total": 340,
      "popcap": 3,
      "time": 40
     },
@@ -10869,7 +13275,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -10883,6 +13293,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/heavy-spearman-3.png",
   "description": "Heavy Infantry excellent against mounted units.\n+ Stronger when close to Fortresses\n+ Anti-cavalry specialist\n+ High armor\n+ Has a stronger spearwall\n- Countered by Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Stronger when close to Fortresses",
+    "+ Anti-cavalry specialist",
+    "+ High armor",
+    "+ Has a stronger spearwall"
+   ],
+   "de": [
+    "+ Stärker in der Nähe von Festungen",
+    "+ Spezialisten für den Kampf gegen Kavallerie",
+    "+ Starke Rüstung",
+    "+ Verfügt über einen stärkeren Speerwall"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -10907,6 +13331,7 @@ export const units = [
    "gold": 30,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 110,
    "popcap": 1,
    "time": 19
@@ -10966,6 +13391,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 110,
      "popcap": 1,
      "time": 19
@@ -11025,6 +13451,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 110,
      "popcap": 1,
      "time": 19
@@ -11074,7 +13501,266 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": true,
+   "hpPercentDamage": 0,
+   "formation": false
+  }
+ },
+ {
+  "id": "highland-archer",
+  "name": "Highland Archer",
+  "unique": true,
+  "civs": [
+   "sco"
+  ],
+  "minAge": 2,
+  "icon": "https://data.aoe4world.com/images/units/highland-archer-2.png",
+  "description": "Ranged infantry with reduced weapon range for extra damage. Great vs. unarmored targets.\n+ Damage\n+ High rate of fire\n- Weapon range\n- Weak against high ranged armor targets\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ Damage",
+    "+ High rate of fire",
+    "- Weapon range",
+    "- Weak against high ranged armor targets"
+   ],
+   "de": [
+    "+ Schaden",
+    "+ Hohe Feuerrate",
+    "- Waffenreichweite",
+    "- Schwach gegen Ziele mit hoher Fernkampfrüstung"
+   ]
+  },
+  "displayClasses": [
+   "Light Ranged Infantry",
+   "Highland Warrior"
+  ],
+  "classes": [
+   "archer",
+   "infantry",
+   "infantry_light",
+   "military",
+   "ranged",
+   "ranged_infantry"
+  ],
+  "category": "fernkampf",
+  "hp": 70,
+  "armor": {
+   "melee": 0,
+   "ranged": 0
+  },
+  "movement": 1.25,
+  "costs": {
+   "food": 45,
+   "wood": 35,
+   "gold": 0,
+   "stone": 0,
+   "oliveoil": 0,
+   "silver": 0,
+   "total": 80,
+   "popcap": 1,
+   "time": 15
+  },
+  "weapons": [
+   {
+    "name": "Bow",
+    "type": "ranged",
+    "damage": 6,
+    "speed": 1.625,
+    "range": 4.5,
+    "burst": false,
+    "modifiers": [
+     {
+      "value": 6,
+      "property": "rangedAttack",
+      "groups": [
+       [
+        "light",
+        "melee",
+        "infantry"
+       ]
+      ]
+     },
+     {
+      "value": 6,
+      "property": "rangedAttack",
+      "groups": [
+       [
+        "light",
+        "gunpowder"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "ages": {
+   "2": {
+    "hp": 70,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.25,
+    "costs": {
+     "food": 45,
+     "wood": 35,
+     "gold": 0,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 80,
+     "popcap": 1,
+     "time": 15
+    },
+    "weapons": [
+     {
+      "name": "Bow",
+      "type": "ranged",
+      "damage": 6,
+      "speed": 1.625,
+      "range": 4.5,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 6,
+        "property": "rangedAttack",
+        "groups": [
+         [
+          "light",
+          "melee",
+          "infantry"
+         ]
+        ]
+       },
+       {
+        "value": 6,
+        "property": "rangedAttack",
+        "groups": [
+         [
+          "light",
+          "gunpowder"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "3": {
+    "hp": 80,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.25,
+    "costs": {
+     "food": 45,
+     "wood": 35,
+     "gold": 0,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 80,
+     "popcap": 1,
+     "time": 15
+    },
+    "weapons": [
+     {
+      "name": "Bow",
+      "type": "ranged",
+      "damage": 8,
+      "speed": 1.625,
+      "range": 4.5,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 8,
+        "property": "rangedAttack",
+        "groups": [
+         [
+          "light",
+          "melee",
+          "infantry"
+         ]
+        ]
+       },
+       {
+        "value": 8,
+        "property": "rangedAttack",
+        "groups": [
+         [
+          "light",
+          "gunpowder"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "4": {
+    "hp": 95,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.25,
+    "costs": {
+     "food": 45,
+     "wood": 35,
+     "gold": 0,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 80,
+     "popcap": 1,
+     "time": 15
+    },
+    "weapons": [
+     {
+      "name": "Bow",
+      "type": "ranged",
+      "damage": 9,
+      "speed": 1.625,
+      "range": 4.5,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 9,
+        "property": "rangedAttack",
+        "groups": [
+         [
+          "light",
+          "melee",
+          "infantry"
+         ]
+        ]
+       },
+       {
+        "value": 9,
+        "property": "rangedAttack",
+        "groups": [
+         [
+          "light",
+          "gunpowder"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "flags": {
+   "splash": false,
+   "scatter": false,
+   "kamikaze": false,
+   "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -11088,6 +13774,20 @@ export const units = [
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/hippodrome-horseman-1.png",
   "description": "Fast cavalry that enhances damage of nearby cavalry.\n+ High movement speed\n+ Health regeneration\n- Weak against melee units\n- Countered by Spearmen",
+  "traits": {
+   "en": [
+    "+ High movement speed",
+    "+ Health regeneration",
+    "- Weak against melee units",
+    "- Countered by Spearmen"
+   ],
+   "de": [
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "+ Regeneration der Gesundheit",
+    "- Schwach gegen Nahkampfeinheiten",
+    "- Konter durch Speerkämpfer"
+   ]
+  },
   "displayClasses": [
    "Light Melee Cavalry"
   ],
@@ -11112,6 +13812,7 @@ export const units = [
    "gold": 30,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 190,
    "popcap": 1,
    "time": 20
@@ -11160,6 +13861,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 190,
      "popcap": 1,
      "time": 20
@@ -11198,7 +13900,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -11212,6 +13918,17 @@ export const units = [
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/hippodrome-riddari-1.png",
   "description": "Elite varangian cavalry that can enhance the movement speed of nearby infantry. \n+ Heavy armor\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -11239,6 +13956,7 @@ export const units = [
    "gold": 150,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 300,
    "popcap": 1,
    "time": 30
@@ -11254,21 +13972,12 @@ export const units = [
     "modifiers": []
    },
    {
-    "name": "Rhomphaia",
-    "type": "melee",
-    "damage": 32,
-    "speed": 1.375,
-    "range": 0.2875,
-    "burst": false,
-    "modifiers": []
-   },
-   {
     "name": "Throwing Axe",
     "type": "melee",
     "damage": 18,
     "speed": 1.75,
     "range": 3.25,
-    "burst": false,
+    "burst": true,
     "modifiers": []
    }
   ],
@@ -11286,6 +13995,7 @@ export const units = [
      "gold": 150,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 300,
      "popcap": 1,
      "time": 30
@@ -11301,21 +14011,12 @@ export const units = [
       "modifiers": []
      },
      {
-      "name": "Rhomphaia",
-      "type": "melee",
-      "damage": 32,
-      "speed": 1.375,
-      "range": 0.2875,
-      "burst": false,
-      "modifiers": []
-     },
-     {
       "name": "Throwing Axe",
       "type": "melee",
       "damage": 18,
       "speed": 1.75,
       "range": 3.25,
-      "burst": false,
+      "burst": true,
       "modifiers": []
      }
     ]
@@ -11323,7 +14024,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -11337,6 +14042,20 @@ export const units = [
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/hippodrome-scout-1.png",
   "description": "Lightly armed cavalry with increased vision and damage. Comes with an aura that increases damage of torches.\n+ Able to see into Stealth Forests\n+ Health regeneration\n+ High movement speed\n- Very weak in combat",
+  "traits": {
+   "en": [
+    "+ Able to see into Stealth Forests",
+    "+ Health regeneration",
+    "+ High movement speed",
+    "- Very weak in combat"
+   ],
+   "de": [
+    "+ Sicht bei Waldtarnung",
+    "- Regeneration der Gesundheit",
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "- Sehr schwach im Kampf"
+   ]
+  },
   "displayClasses": [
    "Light Melee Cavalry"
   ],
@@ -11361,6 +14080,7 @@ export const units = [
    "gold": 20,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 120,
    "popcap": 1,
    "time": 20
@@ -11393,15 +14113,6 @@ export const units = [
       ]
      }
     ]
-   },
-   {
-    "name": "Bow",
-    "type": "ranged",
-    "damage": 3,
-    "speed": 1.75,
-    "range": 2.875,
-    "burst": false,
-    "modifiers": []
    }
   ],
   "ages": {
@@ -11418,6 +14129,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 20
@@ -11450,13 +14162,171 @@ export const units = [
         ]
        }
       ]
-     },
+     }
+    ]
+   }
+  },
+  "flags": {
+   "splash": false,
+   "scatter": false,
+   "kamikaze": false,
+   "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
+   "formation": false
+  }
+ },
+ {
+  "id": "hirdman",
+  "name": "Hirdman",
+  "unique": true,
+  "civs": [
+   "vik"
+  ],
+  "minAge": 2,
+  "icon": "https://data.aoe4world.com/images/units/hirdman-2.png",
+  "description": "Tough infantry with increased damage and armor.\n+ High armor\n- More expensive\n- Slow movement\n- Countered by Knights, Lancers, and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ High armor",
+    "- More expensive",
+    "- Slow movement",
+    "- Countered by Knights, Lancers, and Crossbowmen"
+   ],
+   "de": [
+    "+ Starke Rüstung",
+    "- Teurer",
+    "- Langsame Bewegungsgeschwindigkeit",
+    "- Konter: Ritter, Lanzenreiter und Armbrustschützen"
+   ]
+  },
+  "displayClasses": [
+   "Heavy Melee Infantry"
+  ],
+  "classes": [
+   "armored",
+   "heavy",
+   "infantry",
+   "manatarms",
+   "melee",
+   "melee_infantry",
+   "military"
+  ],
+  "category": "infanterie",
+  "hp": 125,
+  "armor": {
+   "melee": 3,
+   "ranged": 3
+  },
+  "movement": 1.175,
+  "costs": {
+   "food": 120,
+   "wood": 0,
+   "gold": 30,
+   "stone": 0,
+   "oliveoil": 0,
+   "silver": 0,
+   "total": 150,
+   "popcap": 1,
+   "time": 26
+  },
+  "weapons": [
+   {
+    "name": "Sword",
+    "type": "melee",
+    "damage": 12,
+    "speed": 1.375,
+    "range": 0.295,
+    "burst": false,
+    "modifiers": []
+   }
+  ],
+  "ages": {
+   "2": {
+    "hp": 125,
+    "armor": {
+     "melee": 3,
+     "ranged": 3
+    },
+    "movement": 1.175,
+    "costs": {
+     "food": 120,
+     "wood": 0,
+     "gold": 30,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 150,
+     "popcap": 1,
+     "time": 26
+    },
+    "weapons": [
      {
-      "name": "Bow",
-      "type": "ranged",
-      "damage": 3,
-      "speed": 1.75,
-      "range": 2.875,
+      "name": "Sword",
+      "type": "melee",
+      "damage": 12,
+      "speed": 1.375,
+      "range": 0.295,
+      "burst": false,
+      "modifiers": []
+     }
+    ]
+   },
+   "3": {
+    "hp": 165,
+    "armor": {
+     "melee": 5,
+     "ranged": 4
+    },
+    "movement": 1.175,
+    "costs": {
+     "food": 120,
+     "wood": 0,
+     "gold": 30,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 150,
+     "popcap": 1,
+     "time": 26
+    },
+    "weapons": [
+     {
+      "name": "Sword",
+      "type": "melee",
+      "damage": 15,
+      "speed": 1.375,
+      "range": 0.295,
+      "burst": false,
+      "modifiers": []
+     }
+    ]
+   },
+   "4": {
+    "hp": 190,
+    "armor": {
+     "melee": 6,
+     "ranged": 6
+    },
+    "movement": 1.175,
+    "costs": {
+     "food": 120,
+     "wood": 0,
+     "gold": 30,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 150,
+     "popcap": 1,
+     "time": 26
+    },
+    "weapons": [
+     {
+      "name": "Sword",
+      "type": "melee",
+      "damage": 16,
+      "speed": 1.375,
+      "range": 0.295,
       "burst": false,
       "modifiers": []
      }
@@ -11465,7 +14335,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -11479,6 +14353,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/hobelar-2.png",
   "description": "Cheap cavalry effective at raiding, flanking, and countering ranged units.\n+ Cheaper than a normal Horseman\n+ High movement speed\n- Weak against melee units\n- Countered by Spearmen",
+  "traits": {
+   "en": [
+    "+ Cheaper than a normal Horseman",
+    "+ High movement speed",
+    "- Weak against melee units",
+    "- Countered by Spearmen"
+   ],
+   "de": [
+    "+ Günstiger als ein normaler Reiter",
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "- Schwach gegen Nahkampfeinheiten",
+    "- Konter: Speerkämpfer"
+   ]
+  },
   "displayClasses": [
    "Light Melee Cavalry"
   ],
@@ -11503,6 +14391,7 @@ export const units = [
    "gold": 20,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 95,
    "popcap": 1,
    "time": 15
@@ -11579,6 +14468,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 95,
      "popcap": 1,
      "time": 15
@@ -11655,6 +14545,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 95,
      "popcap": 1,
      "time": 15
@@ -11731,6 +14622,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 95,
      "popcap": 1,
      "time": 15
@@ -11797,7 +14689,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -11812,6 +14708,16 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/horse-archer-3.png",
   "description": "Highly mobile ranged cavalry effective against slower melee units.\n+ High mobility\n- Weak vs ranged units\n\nMercenary that can be purchased per 3 units for a total of 330 Olive Oil.\n\nThis Mercenary can only be purchased on Mercenary Houses built near a neutral Trade Post that list this unit. The chance of this unit being available on a Trade Post is 20%.",
+  "traits": {
+   "en": [
+    "+ High mobility",
+    "- Weak vs ranged units"
+   ],
+   "de": [
+    "+ Hohe Mobilität",
+    "- Schwach gegen Fernkämpfer"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Cavalry"
   ],
@@ -11821,8 +14727,8 @@ export const units = [
    "cavalry_archer",
    "horse",
    "military",
-   "ranged",
-   "military_cavalry"
+   "military_cavalry",
+   "ranged"
   ],
   "category": "kavallerie",
   "hp": 85,
@@ -11837,6 +14743,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 110,
+   "silver": 0,
    "total": 110,
    "popcap": 1,
    "time": 60
@@ -11866,6 +14773,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 110,
+     "silver": 0,
      "total": 110,
      "popcap": 1,
      "time": 60
@@ -11895,6 +14803,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 110,
+     "silver": 0,
      "total": 110,
      "popcap": 1,
      "time": 60
@@ -11914,7 +14823,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -11938,11 +14851,25 @@ export const units = [
    "mac",
    "mo",
    "ru",
+   "sco",
+   "vik",
    "zx"
   ],
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/horseman-2.png",
   "description": "Fast cavalry effective at raiding, flanking, and countering ranged units.\n+ High movement speed\n- Weak against melee units\n- Countered by Spearmen",
+  "traits": {
+   "en": [
+    "+ High movement speed",
+    "- Weak against melee units",
+    "- Countered by Spearmen"
+   ],
+   "de": [
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "- Schwach gegen Nahkampfeinheiten",
+    "- Konter: Speerkämpfer"
+   ]
+  },
   "displayClasses": [
    "Light Melee Cavalry"
   ],
@@ -11967,6 +14894,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 120,
    "popcap": 1,
    "time": 45
@@ -12015,6 +14943,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 45
@@ -12063,6 +14992,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 22.5
@@ -12111,6 +15041,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 22.5
@@ -12159,6 +15090,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 22.5
@@ -12197,7 +15129,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -12211,6 +15147,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/hospitaller-knight-2.png",
   "description": "Tough infantry with good damage, heals friendly units.\n+ High armor\n- Slow movement\n- Countered by Knights, Lancers, and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ High armor",
+    "- Slow movement",
+    "- Countered by Knights, Lancers, and Crossbowmen"
+   ],
+   "de": [
+    "+ Starke Rüstung",
+    "- Langsame Bewegungsgeschwindigkeit",
+    "- Konter: Ritter, Lanzenreiter und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry",
    "Healer"
@@ -12237,6 +15185,7 @@ export const units = [
    "gold": 60,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 110,
    "popcap": 1,
    "time": 21
@@ -12266,6 +15215,7 @@ export const units = [
      "gold": 60,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 110,
      "popcap": 1,
      "time": 21
@@ -12295,6 +15245,7 @@ export const units = [
      "gold": 60,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 110,
      "popcap": 1,
      "time": 21
@@ -12324,6 +15275,7 @@ export const units = [
      "gold": 60,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 110,
      "popcap": 1,
      "time": 21
@@ -12343,7 +15295,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -12359,6 +15315,15 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/huihui-pao-4.png",
   "description": "Massive siege engine with incredible range, extra effective at destroying buildings and walls.\n+ Extremely long range\n- Must be set up to fire\n\nMercenary that can be purchased for 1000 Olive Oil.",
+  "traits": {
+   "en": [
+    "+ Extremely long range",
+    "- Must be set up to fire"
+   ],
+   "de": [
+    "+ Extrem hohe Reichweite"
+   ]
+  },
   "displayClasses": [
    "Siege",
    "Khaganate Unit"
@@ -12373,6 +15338,10 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 80
+  },
   "movement": 0.625,
   "costs": {
    "food": 0,
@@ -12380,6 +15349,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 1000,
+   "silver": 0,
    "total": 1000,
    "popcap": 2,
    "time": 69
@@ -12429,6 +15399,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 1000,
+     "silver": 0,
      "total": 1000,
      "popcap": 2,
      "time": 69
@@ -12463,12 +15434,20 @@ export const units = [
        }
       ]
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 80
+    }
    }
   },
   "flags": {
    "splash": true,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -12480,13 +15459,25 @@ export const units = [
    "en",
    "hl",
    "hr",
+   "je",
    "kt",
    "od",
-   "ot"
+   "ot",
+   "sco"
   ],
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/hulk-2.png",
   "description": "Ship equipped with broadside ballistae.\n+ Strong against Arrow Ships\n- Lower maneuverability",
+  "traits": {
+   "en": [
+    "+ Strong against Arrow Ships",
+    "- Lower maneuverability"
+   ],
+   "de": [
+    "+ Stark gegen Bogenschützenschiffe",
+    "- Schlechte Manövrierfähigkeit"
+   ]
+  },
   "displayClasses": [
    "Springald Ship"
   ],
@@ -12511,6 +15502,7 @@ export const units = [
    "gold": 30,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 340,
    "popcap": 3,
    "time": 30
@@ -12560,6 +15552,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 340,
      "popcap": 3,
      "time": 30
@@ -12599,7 +15592,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -12613,6 +15610,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/hunting-canoe-2.png",
   "description": "Light war vessel armed with a crew of archers.\n+ Increased maneuverability and speed.\n+ Benefits from ranged damage Blacksmith technology",
+  "traits": {
+   "en": [
+    "+ Increased maneuverability and speed.",
+    "+ Benefits from ranged damage Blacksmith technology"
+   ],
+   "de": [
+    "+ Erhöhte Manövrierfähigkeit und Geschwindigkeit",
+    "+ Profitiert von Fernkampfschaden-Schmiedetechnologie"
+   ]
+  },
   "displayClasses": [
    "Archer Ship"
   ],
@@ -12637,6 +15644,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 230,
    "popcap": 3,
    "time": 25
@@ -12660,7 +15668,8 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 5
    }
   ],
   "ages": {
@@ -12677,6 +15686,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 230,
      "popcap": 3,
      "time": 25
@@ -12700,14 +15710,19 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 5
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -12721,6 +15736,16 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/ikko-ikki-monk-3.png",
   "description": "Warrior Monk with strong combat capabilities that heals nearby units when attacking. Does not have a targeted heal ability.\n+ Can heal themselves\n- Slow move speed",
+  "traits": {
+   "en": [
+    "+ Can heal themselves",
+    "- Slow move speed"
+   ],
+   "de": [
+    "+ Kann sich selbst heilen",
+    "- Langsame Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
    "Religious Melee Infantry"
   ],
@@ -12744,9 +15769,10 @@ export const units = [
    "gold": 100,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 200,
    "popcap": 1,
-   "time": 35
+   "time": 25
   },
   "weapons": [
    {
@@ -12773,9 +15799,10 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 200,
      "popcap": 1,
-     "time": 35
+     "time": 25
     },
     "weapons": [
      {
@@ -12792,7 +15819,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -12809,6 +15840,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/imam-3.png",
   "description": "Support unit with no combat capability. Can pick up Relics, convert enemy units, and capture Sacred Sites.\n+ Heals friendly units\n- Slow movement speed",
+  "traits": {
+   "en": [
+    "+ Heals friendly units",
+    "- Slow movement speed"
+   ],
+   "de": [
+    "+ Heilt verbündete Einheiten",
+    "- Niedrige Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
    "Religious"
   ],
@@ -12829,6 +15870,7 @@ export const units = [
    "gold": 150,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 150,
    "popcap": 1,
    "time": 30
@@ -12848,6 +15890,7 @@ export const units = [
      "gold": 150,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 150,
      "popcap": 1,
      "time": 30
@@ -12867,6 +15910,7 @@ export const units = [
      "gold": 150,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 150,
      "popcap": 1,
      "time": 30
@@ -12876,7 +15920,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -12890,6 +15938,18 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/imperial-guard-4.png",
   "description": "Expensive cavalry with high damage and melee armor. Effective against melee units.\n+ Heavy armor\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen\n\nRequires Dynastic Protectors researched at Zhu Xi's Library.",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "- Wird von Speerkämpfern und Armbrustschützen gekontert."
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -12917,6 +15977,7 @@ export const units = [
    "gold": 140,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 280,
    "popcap": 1,
    "time": 35
@@ -12955,6 +16016,7 @@ export const units = [
      "gold": 140,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 280,
      "popcap": 1,
      "time": 35
@@ -12983,7 +16045,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -12997,6 +16063,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/iron-pagoda-2.png",
   "description": "Expensive cavalry with moderate area splash damage and high melee armor. Effective against melee units.\n+ Heavy armor\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "- Wird von Speerkämpfern und Armbrustschützen gekontert"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -13012,7 +16090,7 @@ export const units = [
    "military_cavalry"
   ],
   "category": "kavallerie",
-  "hp": 200,
+  "hp": 210,
   "armor": {
    "melee": 4,
    "ranged": 3
@@ -13024,6 +16102,7 @@ export const units = [
    "gold": 125,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 240,
    "popcap": 1,
    "time": 0
@@ -13032,7 +16111,7 @@ export const units = [
    {
     "name": "Podao",
     "type": "melee",
-    "damage": 16,
+    "damage": 17,
     "speed": 1.5,
     "range": 0.2875,
     "burst": false,
@@ -13041,7 +16120,7 @@ export const units = [
    {
     "name": "Lance",
     "type": "melee",
-    "damage": 24,
+    "damage": 25,
     "speed": 0.525,
     "range": 1.0375,
     "burst": true,
@@ -13050,7 +16129,7 @@ export const units = [
   ],
   "ages": {
    "2": {
-    "hp": 200,
+    "hp": 210,
     "armor": {
      "melee": 4,
      "ranged": 3
@@ -13062,6 +16141,7 @@ export const units = [
      "gold": 125,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 0
@@ -13070,7 +16150,7 @@ export const units = [
      {
       "name": "Podao",
       "type": "melee",
-      "damage": 16,
+      "damage": 17,
       "speed": 1.5,
       "range": 0.2875,
       "burst": false,
@@ -13079,7 +16159,7 @@ export const units = [
      {
       "name": "Lance",
       "type": "melee",
-      "damage": 24,
+      "damage": 25,
       "speed": 0.525,
       "range": 1.0375,
       "burst": true,
@@ -13088,7 +16168,7 @@ export const units = [
     ]
    },
    "3": {
-    "hp": 250,
+    "hp": 255,
     "armor": {
      "melee": 6,
      "ranged": 4
@@ -13100,6 +16180,7 @@ export const units = [
      "gold": 125,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 0
@@ -13108,7 +16189,7 @@ export const units = [
      {
       "name": "Podao",
       "type": "melee",
-      "damage": 20,
+      "damage": 21,
       "speed": 1.5,
       "range": 0.2875,
       "burst": false,
@@ -13117,7 +16198,7 @@ export const units = [
      {
       "name": "Lance",
       "type": "melee",
-      "damage": 30,
+      "damage": 31,
       "speed": 0.525,
       "range": 1.0375,
       "burst": true,
@@ -13126,7 +16207,7 @@ export const units = [
     ]
    },
    "4": {
-    "hp": 290,
+    "hp": 295,
     "armor": {
      "melee": 7,
      "ranged": 5
@@ -13138,6 +16219,7 @@ export const units = [
      "gold": 125,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 0
@@ -13146,7 +16228,7 @@ export const units = [
      {
       "name": "Podao",
       "type": "melee",
-      "damage": 23,
+      "damage": 24,
       "speed": 1.5,
       "range": 0.2875,
       "burst": false,
@@ -13155,7 +16237,7 @@ export const units = [
      {
       "name": "Lance",
       "type": "melee",
-      "damage": 35,
+      "damage": 36,
       "speed": 0.525,
       "range": 1.0375,
       "burst": true,
@@ -13166,7 +16248,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
-   "antiInfantryMelee": false,
+   "scatter": false,
+   "kamikaze": false,
+   "antiInfantryMelee": true,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -13180,14 +16266,29 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/janissary-3.png",
   "description": "Powerful infantry effective against cavalry and can repair siege engines.\n+ High damage\n+ Bonus damage against cavalry\n- High cost\n- Slow movement speed\n- Receives additional damage from Archers.",
+  "traits": {
+   "en": [
+    "+ High damage",
+    "+ Bonus damage against cavalry",
+    "- High cost",
+    "- Slow movement speed"
+   ],
+   "de": [
+    "+ Hoher Schaden",
+    "+ Bonusschaden gegen Kavallerie",
+    "- Hohe Kosten",
+    "- Langsame Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
-   "Light Ranged Gunpowder Infantry"
+   "Light Gunpowder Infantry"
   ],
   "classes": [
    "gunpowder",
    "handcannon",
    "infantry",
    "infantry_light",
+   "light_gunpowder",
    "light_gunpowder_infantry",
    "military",
    "ranged",
@@ -13206,6 +16307,7 @@ export const units = [
    "gold": 100,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 160,
    "popcap": 1,
    "time": 24
@@ -13220,7 +16322,7 @@ export const units = [
     "burst": false,
     "modifiers": [
      {
-      "value": 11,
+      "value": 10,
       "property": "rangedAttack",
       "groups": [
        [
@@ -13245,6 +16347,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 1,
      "time": 24
@@ -13259,7 +16362,7 @@ export const units = [
       "burst": false,
       "modifiers": [
        {
-        "value": 11,
+        "value": 10,
         "property": "rangedAttack",
         "groups": [
          [
@@ -13284,6 +16387,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 1,
      "time": 24
@@ -13298,7 +16402,7 @@ export const units = [
       "burst": false,
       "modifiers": [
        {
-        "value": 13,
+        "value": 12,
         "property": "rangedAttack",
         "groups": [
          [
@@ -13313,7 +16417,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -13328,6 +16436,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/javelin-thrower-2.png",
   "description": "Ranged infantry effective against other ranged units.\n+ Anti-ranged specialist\n+ Increased weapon range\n+ Comes with ranged armor\n- Low health\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ Anti-ranged specialist",
+    "+ Increased weapon range",
+    "+ Comes with ranged armor",
+    "- Low health"
+   ],
+   "de": [
+    "+ Anti-Fernkampf-Spezialist",
+    "+ Erhöhte Waffenreichweite",
+    "+ Verfügt über Fernkampfrüstung",
+    "- Niedrige Gesundheit"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry"
   ],
@@ -13351,6 +16473,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 115,
+   "silver": 0,
    "total": 115,
    "popcap": 1,
    "time": 80
@@ -13390,6 +16513,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 115,
+     "silver": 0,
      "total": 115,
      "popcap": 1,
      "time": 80
@@ -13429,6 +16553,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 115,
+     "silver": 0,
      "total": 115,
      "popcap": 1,
      "time": 80
@@ -13468,6 +16593,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 115,
+     "silver": 0,
      "total": 115,
      "popcap": 1,
      "time": 80
@@ -13497,7 +16623,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -13511,6 +16641,18 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/jeanne-darc-blast-cannon-4.png",
   "description": "Elite siege cavalry leader with high damage. Exceptionally effective vs buildings. If Jeanne is defeated, she will reappear at a Town Center. \n+ Heavy armor\n+ Good damage vs buildings\n- Countered only by superior numbers",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Good damage vs buildings",
+    "- Countered only by superior numbers"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Guter Schaden gegen Gebäude",
+    "- Nur durch überlegene Zahlen konterbar"
+   ]
+  },
   "displayClasses": [
    "Heavy Siege Cavalry",
    "Hero"
@@ -13541,6 +16683,7 @@ export const units = [
    "gold": 1000,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 1,
    "time": 0
@@ -13580,6 +16723,7 @@ export const units = [
      "gold": 1000,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 0
@@ -13609,7 +16753,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -13623,6 +16771,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/jeanne-darc-hunter-2.png",
   "description": "Strong ranged infantry with good damage vs unarmored targets, and bonus damage vs spearmen. If Jeanne is defeated, she can be brought back at a Town Center.\n+ High rate of fire\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ High rate of fire",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Hohe Feuerrate",
+    "- Konter: Reiter"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry",
    "Hero"
@@ -13650,6 +16808,7 @@ export const units = [
    "gold": 250,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 1,
    "time": 0
@@ -13701,6 +16860,7 @@ export const units = [
      "gold": 250,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 0
@@ -13742,7 +16902,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -13756,6 +16920,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/jeanne-darc-knight-3.png",
   "description": "Powerful heavy cavalry leader with high damage and health. If Jeanne is defeated, she can be brought back at a Town Center.\n+ Heavy armor\n+ Fast movement\n- Countered by Spearmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Fast movement",
+    "- Countered by Spearmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "- Konter: Speerkämpfer"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry",
    "Hero"
@@ -13786,6 +16962,7 @@ export const units = [
    "gold": 500,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 1,
    "time": 0
@@ -13846,6 +17023,7 @@ export const units = [
      "gold": 500,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 0
@@ -13896,7 +17074,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -13910,6 +17092,20 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/jeanne-darc-markswoman-4.png",
   "description": "Elite heavy siege cavalry leader with high damage. Exceptionally effective vs buildings. If Jeanne is defeated, she will reappear at a Town Center.\n+ Heavy armor \n+ Long range \n+ Good damage vs buildings\n- Countered only by superior buildings",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Long range",
+    "+ Good damage vs buildings",
+    "- Countered only by superior buildings"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Hohe Reichweite",
+    "+ Guter Schaden gegen Gebäude",
+    "- Nur durch überlegene Zahlen konterbar"
+   ]
+  },
   "displayClasses": [
    "Siege Cavalry",
    "Hero"
@@ -13940,6 +17136,7 @@ export const units = [
    "gold": 1000,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 1,
    "time": 0
@@ -13988,6 +17185,7 @@ export const units = [
      "gold": 1000,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 0
@@ -14026,7 +17224,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -14040,6 +17242,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/jeanne-darc-mounted-archer-3.png",
   "description": "A powerful cavalry archer with exceptional range and damage. If Jeanne is defeated, she can be brought back at a Town Center.\n+ Long range\n+ Good damage\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ Long range",
+    "+ Good damage",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Hohe Reichweite",
+    "+ Guter Schaden",
+    "- Konter: Reiter"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Cavalry",
    "Hero"
@@ -14072,6 +17286,7 @@ export const units = [
    "gold": 500,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 1,
    "time": 0
@@ -14123,6 +17338,7 @@ export const units = [
      "gold": 500,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 0
@@ -14164,7 +17380,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -14178,6 +17398,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/jeanne-darc-woman-at-arms-2.png",
   "description": "Strong heavy infantry leader with good armor and health. If Jeanne is defeated, she can be brought back at a Town Center.\n+ Heavy armor\n- Countered by Knights, Lancers, and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "- Countered by Knights, Lancers, and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "- Konter: Ritter, Lanzenreiter und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry",
    "Hero"
@@ -14206,6 +17436,7 @@ export const units = [
    "gold": 250,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 1,
    "time": 0
@@ -14246,6 +17477,7 @@ export const units = [
      "gold": 250,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 0
@@ -14276,7 +17508,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -14290,6 +17526,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/jeannes-champion-3.png",
   "description": "Tough infantry that excels at countering Spearmen.\n+ High armor\n+ Bonus damage against Spearmen\n- Slow move speed\n- Countered by Knights, Lancers, and Crossbowmen\n\nUpgrades to Elite when Jeanne reaches level 4.",
+  "traits": {
+   "en": [
+    "+ High armor",
+    "+ Bonus damage against Spearmen",
+    "- Slow move speed",
+    "- Countered by Knights, Lancers, and Crossbowmen"
+   ],
+   "de": [
+    "+ Gute Rüstung",
+    "+ Extraschaden gegen Speerkämpfer",
+    "- Langsame Bewegungsgeschwindigkeit",
+    "- Konter: Ritter, Lanzenreiter und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -14315,6 +17565,7 @@ export const units = [
    "gold": 40,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 190,
    "popcap": 1,
    "time": 28
@@ -14354,6 +17605,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 190,
      "popcap": 1,
      "time": 28
@@ -14393,6 +17645,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 190,
      "popcap": 1,
      "time": 28
@@ -14422,7 +17675,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -14436,6 +17693,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/jeannes-rider-3.png",
   "description": "Fast cavalry effective at raiding, flanking, and countering Crossbowmen.\n+ High movement speed\n+ Bonus damage against Crossbowmen\n- Weak against melee units\n- Countered by Spearmen\n\nUpgrades to Elite when Jeanne reaches level 4.",
+  "traits": {
+   "en": [
+    "+ High movement speed",
+    "+ Bonus damage against Crossbowmen",
+    "- Weak against melee units",
+    "- Countered by Spearmen"
+   ],
+   "de": [
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "+ Bonusschaden gegen Armbrustschützen",
+    "- Schwach gegen Nahkampfeinheiten",
+    "- Wird von Speerkämpfern gekontert"
+   ]
+  },
   "displayClasses": [
    "Light Melee Cavalry"
   ],
@@ -14460,6 +17731,7 @@ export const units = [
    "gold": 20,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 200,
    "popcap": 1,
    "time": 30
@@ -14508,6 +17780,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 200,
      "popcap": 1,
      "time": 30
@@ -14556,6 +17829,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 200,
      "popcap": 1,
      "time": 30
@@ -14594,7 +17868,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -14612,6 +17890,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/junk-2.png",
   "description": "Oared war vessel armed with a crew of archers.\n+ Increased maneuverability\n+ Benefits from ranged damage Blacksmith technology",
+  "traits": {
+   "en": [
+    "+ Increased maneuverability",
+    "+ Benefits from ranged damage Blacksmith technology"
+   ],
+   "de": [
+    "+ Erhöhte Manövrierfähigkeit",
+    "+ Profitiert von Fernkampfschaden-Schmiedetechnologie"
+   ]
+  },
   "displayClasses": [
    "Archer Ship"
   ],
@@ -14636,6 +17924,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 230,
    "popcap": 3,
    "time": 25
@@ -14659,7 +17948,8 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 5
    }
   ],
   "ages": {
@@ -14676,6 +17966,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 230,
      "popcap": 3,
      "time": 25
@@ -14699,14 +17990,185 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 5
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
+   "formation": false
+  }
+ },
+ {
+  "id": "jylland-knight",
+  "name": "Jylland Knight",
+  "unique": true,
+  "civs": [
+   "vik"
+  ],
+  "minAge": 3,
+  "icon": "https://data.aoe4world.com/images/units/jylland-knight-3.png",
+  "description": "Expensive cavalry with high damage and melee armor. Effective against melee units. Lower cost but with reduced damage and health. \n+ Heavy armor\n+ Strong in melee combat\n+ Grants 10 Gold on death\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "+ Grants 10 Gold on death",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "+ Gewährt 10 Gold beim Tod",
+    "- Konter: Speerträger und Armbrustschützen"
+   ]
+  },
+  "displayClasses": [
+   "Heavy Melee Cavalry"
+  ],
+  "classes": [
+   "armored",
+   "cavalry",
+   "cavalry_armored",
+   "heavy",
+   "horse",
+   "knight",
+   "melee",
+   "military",
+   "military_cavalry"
+  ],
+  "category": "kavallerie",
+  "hp": 200,
+  "armor": {
+   "melee": 4,
+   "ranged": 4
+  },
+  "movement": 1.625,
+  "costs": {
+   "food": 120,
+   "wood": 0,
+   "gold": 90,
+   "stone": 0,
+   "oliveoil": 0,
+   "silver": 0,
+   "total": 210,
+   "popcap": 1,
+   "time": 30
+  },
+  "weapons": [
+   {
+    "name": "Sword",
+    "type": "melee",
+    "damage": 22,
+    "speed": 1.5,
+    "range": 0.2875,
+    "burst": false,
+    "modifiers": []
+   },
+   {
+    "name": "Lance",
+    "type": "melee",
+    "damage": 33,
+    "speed": 0.525,
+    "range": 1.0375,
+    "burst": true,
+    "modifiers": []
+   }
+  ],
+  "ages": {
+   "3": {
+    "hp": 200,
+    "armor": {
+     "melee": 4,
+     "ranged": 4
+    },
+    "movement": 1.625,
+    "costs": {
+     "food": 120,
+     "wood": 0,
+     "gold": 90,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 210,
+     "popcap": 1,
+     "time": 30
+    },
+    "weapons": [
+     {
+      "name": "Sword",
+      "type": "melee",
+      "damage": 22,
+      "speed": 1.5,
+      "range": 0.2875,
+      "burst": false,
+      "modifiers": []
+     },
+     {
+      "name": "Lance",
+      "type": "melee",
+      "damage": 33,
+      "speed": 0.525,
+      "range": 1.0375,
+      "burst": true,
+      "modifiers": []
+     }
+    ]
+   },
+   "4": {
+    "hp": 235,
+    "armor": {
+     "melee": 5,
+     "ranged": 5
+    },
+    "movement": 1.625,
+    "costs": {
+     "food": 120,
+     "wood": 0,
+     "gold": 90,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 210,
+     "popcap": 1,
+     "time": 30
+    },
+    "weapons": [
+     {
+      "name": "Sword",
+      "type": "melee",
+      "damage": 26,
+      "speed": 1.5,
+      "range": 0.2875,
+      "burst": false,
+      "modifiers": []
+     },
+     {
+      "name": "Lance",
+      "type": "melee",
+      "damage": 38,
+      "speed": 0.525,
+      "range": 1.0375,
+      "burst": true,
+      "modifiers": []
+     }
+    ]
+   }
+  },
+  "flags": {
+   "splash": false,
+   "scatter": false,
+   "kamikaze": false,
+   "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -14720,6 +18182,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/kanabo-samurai-2.png",
   "description": "Tough infantry with good damage. Deals +6% of enemy max health as bonus damage.\n+ High health\n+ Strong against high health units \n- Slow move speed\n- Countered by Crossbowmen",
+  "traits": {
+   "en": [
+    "+ High health",
+    "+ Strong against high health units",
+    "- Slow move speed",
+    "- Countered by Crossbowmen"
+   ],
+   "de": [
+    "+ Hohe Gesundheit",
+    "+ Wirksam gegen Einheiten mit hoher Gesundheit",
+    "- Niedrige Bewegungsgeschwindigkeit",
+    "- Konter: Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -14744,6 +18220,7 @@ export const units = [
    "gold": 30,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 160,
    "popcap": 1,
    "time": 24
@@ -14773,6 +18250,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 1,
      "time": 24
@@ -14802,6 +18280,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 1,
      "time": 24
@@ -14831,6 +18310,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 1,
      "time": 24
@@ -14850,7 +18330,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0.06,
    "formation": false
   }
  },
@@ -14864,6 +18348,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/katana-bannerman-2.png",
   "description": "Samurai with an aura that increases damage of melee infantry. Comes with the Deflective Armor ability that periodically blocks attacks.\n+ Banner drops on death\n+ Heavy armor\n+ Increased move speed\n- Countered by Knights, Lancers, and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Banner drops on death",
+    "+ Heavy armor",
+    "+ Increased move speed",
+    "- Countered by Knights, Lancers, and Crossbowmen"
+   ],
+   "de": [
+    "+ Banner fällt bei Tod",
+    "+ Schwere Rüstung",
+    "+ Erhöhte Bewegungsgeschwindigkeit",
+    "- Konter: Ritter, Lanzenreiter und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -14888,6 +18386,7 @@ export const units = [
    "gold": 30,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 120,
    "popcap": 1,
    "time": 15
@@ -14917,6 +18416,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 15
@@ -14936,7 +18436,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -14952,6 +18456,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/keshik-2.png",
   "description": "Expensive cavalry with high damage and a powerful charge attack. Effective against most units.\n+ Heavy armor\n+ Strong in melee combat\n+ Restores health after every attack\n- Less health than Lancers\n- Countered by Spearmen and Crossbowmen\n\nMercenary that can be purchased per 2 units for a total of 380 Olive Oil.\n\nRequires the Eastern Mercenary Contract.",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "+ Restores health after every attack",
+    "- Less health than Lancers"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "+ Heilt TP nach jedem Angriff",
+    "- Weniger TP als Lanzenreiter"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -14979,6 +18497,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 190,
+   "silver": 0,
    "total": 190,
    "popcap": 1,
    "time": 66
@@ -15017,6 +18536,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 190,
+     "silver": 0,
      "total": 190,
      "popcap": 1,
      "time": 66
@@ -15055,6 +18575,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 190,
+     "silver": 0,
      "total": 190,
      "popcap": 1,
      "time": 66
@@ -15093,6 +18614,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 190,
+     "silver": 0,
      "total": 190,
      "popcap": 1,
      "time": 66
@@ -15121,7 +18643,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -15135,6 +18661,16 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/horse-archer-4.png",
   "description": "Highly mobile ranged cavalry effective against slower melee units.\n+ High mobility\n- Weak vs ranged units\n\nRandomly spawns 5 at the time from the Khaganate Palace.",
+  "traits": {
+   "en": [
+    "+ High mobility",
+    "- Weak vs ranged units"
+   ],
+   "de": [
+    "+ Hohe Mobilität",
+    "- Schwach gegen Fernkämpfer"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Cavalry",
    "Khaganate Unit"
@@ -15161,6 +18697,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 5,
    "time": 55
@@ -15190,6 +18727,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 5,
      "time": 55
@@ -15209,7 +18747,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -15223,6 +18765,18 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/knight-4.png",
   "description": "Expensive cavalry with high damage and melee armor. Effective against melee units.\n+ Heavy armor\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen\n\nRandomly spawns 3 at the time from the Khaganate Palace.",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "- Wird von Speerkämpfern und Armbrustschützen gekontert."
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry",
    "Khaganate Unit"
@@ -15251,6 +18805,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 3,
    "time": 66
@@ -15280,6 +18835,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 3,
      "time": 66
@@ -15299,7 +18855,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -15313,6 +18873,15 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/mangudai-4.png",
   "description": "Confounding mobile ranged cavalry that can fire at a slower rate while moving.\n+ High rate of fire\n- Low weapon range\n\nRandomly spawns from the Khaganate Palace.",
+  "traits": {
+   "en": [
+    "+ High rate of fire",
+    "- Low weapon range"
+   ],
+   "de": [
+    "+ Hohe Feuerrate"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Cavalry",
    "Khaganate Unit"
@@ -15338,6 +18907,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 1,
    "time": 55
@@ -15367,6 +18937,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 55
@@ -15386,7 +18957,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -15400,6 +18975,16 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/palace-guard-4.png",
   "description": "Tough infantry with good damage. Move faster than Men-At-Arms, but with reduced armor.\n+ Heavy armor\n- Countered by Knights, Lancers, and Crossbowmen.\n\nRandomly spawns 5 at the time from the Khaganate Palace.",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "- Countered by Knights, Lancers, and Crossbowmen."
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "- Konter: Ritter, Lanzenreiter und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry",
    "Khaganate Unit"
@@ -15426,6 +19011,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 5,
    "time": 55
@@ -15455,6 +19041,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 5,
      "time": 55
@@ -15474,7 +19061,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -15488,6 +19079,18 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/nest-of-bees-4.png",
   "description": "Innovative field weapon capable of firing a barrage of rockets to damage defensive positions and clumped enemy troops.\n+ Good area of effect damage against most targets\n- Slowest movement speed\n- Weak if surrounded\n\nRandomly spawns from the Khaganate Palace.",
+  "traits": {
+   "en": [
+    "+ Good area of effect damage against most targets",
+    "- Slowest movement speed",
+    "- Weak if surrounded"
+   ],
+   "de": [
+    "+ Guter Flächenschaden gegen die meisten Ziele",
+    "- Niedrigste Bewegungsgeschwindigkeit",
+    "- Schwach bei Umzingelung"
+   ]
+  },
   "displayClasses": [
    "Siege",
    "Gunpowder",
@@ -15504,6 +19107,10 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 85
+  },
   "movement": 0.8125,
   "costs": {
    "food": 0,
@@ -15511,6 +19118,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 3,
    "time": 55
@@ -15543,7 +19151,8 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 7
    }
   ],
   "ages": {
@@ -15560,6 +19169,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 3,
      "time": 55
@@ -15592,14 +19202,23 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 7
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 85
+    }
    }
   },
   "flags": {
    "splash": true,
+   "scatter": true,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -15613,6 +19232,18 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/warrior-monk-1.png",
   "description": "Military-minded support unit that improves combat capabilities of nearby units after it attacks. Can pick up Relics, convert enemy units, and capture Sacred Sites.\n+ Heals friendly units\n+ High utility in large armies\n- Low damage\n\nRandomly spawns 2 at the time from the Khaganate Palace.",
+  "traits": {
+   "en": [
+    "+ Heals friendly units",
+    "+ High utility in large armies",
+    "- Low damage"
+   ],
+   "de": [
+    "+ Heilt verbündete Einheiten",
+    "+ Hohe Vielseitigkeit in großen Armeen",
+    "- Geringer Schaden"
+   ]
+  },
   "displayClasses": [
    "Religious Cavalry",
    "Khaganate Unit"
@@ -15637,6 +19268,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 2,
    "time": 44
@@ -15666,6 +19298,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 2,
      "time": 44
@@ -15685,7 +19318,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -15699,6 +19336,18 @@ export const units = [
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/khan-1.png",
   "description": "Ranged Cavalry Leader able to use Signal Arrows to enhance nearby military units. Reappears at a Town Center if killed.\n+ Vision and herding of a Scout\n+ Automatically improves with each Age\n- Only one Khan per Mongol player",
+  "traits": {
+   "en": [
+    "+ Vision and herding of a Scout",
+    "+ Automatically improves with each Age",
+    "- Only one Khan per Mongol player"
+   ],
+   "de": [
+    "+ Sicht und Hüten eines Spähers",
+    "+ Wird automatisch mit jedem Zeitalter verbessert",
+    "- Nur ein Khan pro mongolischem Spieler."
+   ]
+  },
   "displayClasses": [
    "Light Ranged Cavalry"
   ],
@@ -15724,6 +19373,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 0,
    "time": 18
@@ -15764,6 +19414,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 0,
      "time": 18
@@ -15804,6 +19455,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 0,
      "time": 18
@@ -15844,6 +19496,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 0,
      "time": 18
@@ -15884,6 +19537,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 0,
      "time": 18
@@ -15914,7 +19568,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -15928,6 +19586,14 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/khans-hunter-2.png",
   "description": "Supporting Cavalry Archer that can fire while moving. Has the Khan's Hunter Aura that improves the range of nearby ranged units.\n+High Mobility\n+Excellent Vision\n-Low Health",
+  "traits": {
+   "en": [],
+   "de": [
+    "+ Hohe Mobilität",
+    "+ Hervorragende Sicht",
+    "- Niedrige Gesundheit"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Cavalry"
   ],
@@ -15952,6 +19618,7 @@ export const units = [
    "gold": 60,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 120,
    "popcap": 1,
    "time": 20
@@ -15981,6 +19648,7 @@ export const units = [
      "gold": 60,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 20
@@ -16010,6 +19678,7 @@ export const units = [
      "gold": 60,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 20
@@ -16039,6 +19708,7 @@ export const units = [
      "gold": 60,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 20
@@ -16058,7 +19728,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -16072,6 +19746,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/kharash-2.png",
   "description": "Low health and damage melee infantry that passively increases the armor of nearby units.\n+ Low cost and large recruitment batch \n- Weak against all types",
+  "traits": {
+   "en": [
+    "+ Low cost and large recruitment batch",
+    "- Weak against all types"
+   ],
+   "de": [
+    "+ Niedrige Kosten und große Rekrutierungszahlen",
+    "- Schwach gegen alle Feindtypen"
+   ]
+  },
   "displayClasses": [
    "Light Melee Infantry"
   ],
@@ -16095,6 +19779,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 50,
    "popcap": 1,
    "time": 20
@@ -16124,6 +19809,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 50,
      "popcap": 1,
      "time": 20
@@ -16143,7 +19829,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -16157,6 +19847,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/king-2.png",
   "description": "A mighty King, a powerful heavy cavalry unit. Heals nearby out of combat units by 2 health every 1 seconds.\n+ Heavy armor\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "- Konter: Speerkämpfer und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -16185,6 +19887,7 @@ export const units = [
    "gold": 100,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 200,
    "popcap": 1,
    "time": 50
@@ -16223,6 +19926,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 200,
      "popcap": 1,
      "time": 50
@@ -16251,7 +19955,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -16265,6 +19973,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/kipchak-archer-3.png",
   "description": "Highly mobile ranged cavalry effective against slower melee units and will cause units hit to bleed. Any healing will remove the bleed.\n+ High mobility\n- Low damage\n- Weak vs ranged units",
+  "traits": {
+   "en": [
+    "+ High mobility",
+    "- Low damage",
+    "- Weak vs ranged units"
+   ],
+   "de": [
+    "+ Hohe Mobilität",
+    "- Geringer Schaden",
+    "- Schwach gegen Fernkampfeinheiten"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Cavalry"
   ],
@@ -16290,6 +20010,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 150,
    "popcap": 1,
    "time": 48
@@ -16319,6 +20040,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 150,
      "popcap": 1,
      "time": 48
@@ -16348,6 +20070,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 150,
      "popcap": 1,
      "time": 48
@@ -16367,7 +20090,89 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
+   "formation": false
+  }
+ },
+ {
+  "id": "kirkman",
+  "name": "Kirkman",
+  "unique": false,
+  "civs": [
+   "sco"
+  ],
+  "minAge": 2,
+  "icon": "https://data.aoe4world.com/images/units/kirkman-2.png",
+  "description": "Support unit that can establish and gather from Fishponds. Can pick up Relics, convert enemy units, and capture Sacred Sites starting in the Castle Age (III).\n+ Heals friendly units\n- Slow movement speed",
+  "traits": {
+   "en": [
+    "+ Heals friendly units",
+    "- Slow movement speed"
+   ],
+   "de": [
+    "+ Heilt verbündete Einheiten",
+    "- Langsame Bewegungsgeschwindigkeit"
+   ]
+  },
+  "displayClasses": [
+   "Religious"
+  ],
+  "classes": [
+   "military",
+   "monk"
+  ],
+  "category": "support",
+  "hp": 90,
+  "armor": {
+   "melee": 0,
+   "ranged": 0
+  },
+  "movement": 1.125,
+  "costs": {
+   "food": 50,
+   "wood": 0,
+   "gold": 100,
+   "stone": 0,
+   "oliveoil": 0,
+   "silver": 0,
+   "total": 150,
+   "popcap": 1,
+   "time": 30
+  },
+  "weapons": [],
+  "ages": {
+   "2": {
+    "hp": 90,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.125,
+    "costs": {
+     "food": 50,
+     "wood": 0,
+     "gold": 100,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 150,
+     "popcap": 1,
+     "time": 30
+    },
+    "weapons": []
+   }
+  },
+  "flags": {
+   "splash": false,
+   "scatter": false,
+   "kamikaze": false,
+   "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -16379,11 +20184,24 @@ export const units = [
    "en",
    "hl",
    "hr",
-   "ru"
+   "ru",
+   "sco"
   ],
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/knight-3.png",
   "description": "Expensive cavalry with high damage and melee armor. Effective against melee units.\n+ Heavy armor\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "- Wird von Speerkämpfern und Armbrustschützen gekontert."
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -16411,6 +20229,7 @@ export const units = [
    "gold": 100,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 240,
    "popcap": 1,
    "time": 35
@@ -16440,6 +20259,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -16469,6 +20289,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -16498,6 +20319,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -16517,7 +20339,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -16536,6 +20362,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/lancer-3.png",
   "description": "Expensive cavalry with high damage and melee armor. Effective against melee units.\n+ Heavy armor\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "- Wird von Speerkämpfern und Armbrustschützen gekontert."
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -16563,6 +20401,7 @@ export const units = [
    "gold": 100,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 240,
    "popcap": 1,
    "time": 35
@@ -16592,6 +20431,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -16621,6 +20461,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -16640,7 +20481,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -16654,7 +20499,19 @@ export const units = [
   ],
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/landsknecht-3.png",
-  "description": "Brave unarmored infantry with an enormous two-handed sword, effective in mixed armies.\n+ Melee attack deals area damage\n- Low health\n- Countered by Archers\n\nMercenary that can be purchased per 3 units for a total of 480 Olive Oil.\n\nRequires the Western Mercenary Contract.",
+  "description": "Brave unarmored infantry with an enormous two-handed sword, effective in mixed armies.\n+ Melee attack deals area damage\n- Low health\n- Countered by Archers\n\nMercenary that can be purchased per 3 units for a total of 450 Olive Oil.\n\nRequires the Western Mercenary Contract.",
+  "traits": {
+   "en": [
+    "+ Melee attack deals area damage",
+    "- Low health",
+    "- Countered by Archers"
+   ],
+   "de": [
+    "+ Nahkampfangriffe verursachen Flächenschaden",
+    "- Niedrige Gesundheit",
+    "- Konter: Bogenschützen"
+   ]
+  },
   "displayClasses": [
    "Light Melee Infantry"
   ],
@@ -16679,8 +20536,9 @@ export const units = [
    "wood": 0,
    "gold": 0,
    "stone": 0,
-   "oliveoil": 160,
-   "total": 160,
+   "oliveoil": 150,
+   "silver": 0,
+   "total": 150,
    "popcap": 1,
    "time": 80
   },
@@ -16708,8 +20566,9 @@ export const units = [
      "wood": 0,
      "gold": 0,
      "stone": 0,
-     "oliveoil": 160,
-     "total": 160,
+     "oliveoil": 150,
+     "silver": 0,
+     "total": 150,
      "popcap": 1,
      "time": 80
     },
@@ -16737,8 +20596,9 @@ export const units = [
      "wood": 0,
      "gold": 0,
      "stone": 0,
-     "oliveoil": 160,
-     "total": 160,
+     "oliveoil": 150,
+     "silver": 0,
+     "total": 150,
      "popcap": 1,
      "time": 80
     },
@@ -16757,7 +20617,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": true,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -16772,6 +20636,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/light-junk-2.png",
   "description": "Light war vessel armed with a crew of archers.\n+ Increased maneuverability and speed.\n+ Benefits from ranged damage Blacksmith technology",
+  "traits": {
+   "en": [
+    "+ Increased maneuverability and speed.",
+    "+ Benefits from ranged damage Blacksmith technology"
+   ],
+   "de": [
+    "+ Erhöhte Manövrierfähigkeit und Geschwindigkeit",
+    "+ Profitiert von Fernkampfschaden-Schmiedetechnologie"
+   ]
+  },
   "displayClasses": [
    "Archer Ship"
   ],
@@ -16796,6 +20670,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 230,
    "popcap": 3,
    "time": 25
@@ -16819,7 +20694,8 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 5
    }
   ],
   "ages": {
@@ -16836,6 +20712,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 230,
      "popcap": 3,
      "time": 25
@@ -16859,14 +20736,19 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 5
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -16880,6 +20762,20 @@ export const units = [
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/limitanei-1.png",
   "description": "Infantry best used against cavalry. Can enter Shield Wall to take reduced ranged damage.\n+ Anti-cavalry specialist\n+ Additional damage against Elephants\n+ Increased health\n- Shield Wall reduces move speed\n- Weak vs heavy infantry\n- Countered by Archers",
+  "traits": {
+   "en": [
+    "+ Anti-cavalry specialist",
+    "+ Additional damage against Elephants",
+    "+ Increased health",
+    "- Shield Wall reduces move speed"
+   ],
+   "de": [
+    "+ Anti-Kavallerie-Spezialeinheit",
+    "+ Zusätzlicher Schaden gegen Elefanten",
+    "+ Verbesserte Gesundheit",
+    "- Reduzierte Bewegungsgeschwindigkeit durch Schildmauer"
+   ]
+  },
   "displayClasses": [
    "Light Melee Infantry"
   ],
@@ -16904,6 +20800,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 90,
    "popcap": 1,
    "time": 17
@@ -16963,6 +20860,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 17
@@ -17010,7 +20908,7 @@ export const units = [
     ]
    },
    "2": {
-    "hp": 100,
+    "hp": 105,
     "armor": {
      "melee": 0,
      "ranged": 0
@@ -17022,6 +20920,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 17
@@ -17081,6 +20980,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 17
@@ -17140,6 +21040,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 17
@@ -17189,7 +21090,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -17203,6 +21108,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/lodya-attack-ship-2.png",
   "description": "Ship equipped with broadside ballistae.\n+ Strong against Arrow Ships\n- Lower maneuverability",
+  "traits": {
+   "en": [
+    "+ Strong against Arrow Ships",
+    "- Lower maneuverability"
+   ],
+   "de": [
+    "+ Stark gegen Bogenschützenschiffe",
+    "- Schlechte Manövrierfähigkeit"
+   ]
+  },
   "displayClasses": [
    "Springald Ship"
   ],
@@ -17227,6 +21142,7 @@ export const units = [
    "gold": 30,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 340,
    "popcap": 3,
    "time": 30
@@ -17276,6 +21192,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 340,
      "popcap": 3,
      "time": 30
@@ -17315,7 +21232,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -17329,6 +21250,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/lodya-demolition-ship-2.png",
   "description": "Small ship packed with explosives. Detonates when killed, damaging any units in the area.\n+ The Lodya can be converted to any other type of ship\n- Damage is reduced further from the explosion center\n- No weapons other than self-destruction",
+  "traits": {
+   "en": [
+    "+ The Lodya can be converted to any other type of ship",
+    "- Damage is reduced further from the explosion center",
+    "- No weapons other than self-destruction"
+   ],
+   "de": [
+    "+ Die Lodya kann in jeden anderen Schiffstyp umgebaut werden",
+    "- Schaden nimmt mit der Entfernung vom Explosionszentrum ab",
+    "- Keine Waffen außer Selbstzerstörung"
+   ]
+  },
   "displayClasses": [
    "Incendiary Ship"
   ],
@@ -17352,6 +21285,7 @@ export const units = [
    "gold": 80,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 160,
    "popcap": 2,
    "time": 15
@@ -17362,8 +21296,8 @@ export const units = [
     "type": "siege",
     "damage": 95,
     "speed": 0.125,
-    "range": 2,
-    "burst": true,
+    "range": 1,
+    "burst": false,
     "modifiers": [
      {
       "value": 300,
@@ -17400,6 +21334,7 @@ export const units = [
      "gold": 80,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 2,
      "time": 15
@@ -17410,8 +21345,8 @@ export const units = [
       "type": "siege",
       "damage": 95,
       "speed": 0.125,
-      "range": 2,
-      "burst": true,
+      "range": 1,
+      "burst": false,
       "modifiers": [
        {
         "value": 300,
@@ -17437,8 +21372,12 @@ export const units = [
    }
   },
   "flags": {
-   "splash": false,
+   "splash": true,
+   "scatter": false,
+   "kamikaze": true,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -17452,6 +21391,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/lodya-galley-2.png",
   "description": "Oared war vessel armed with a crew of archers.\n+ Increased maneuverability\n+ Benefits from ranged damage Blacksmith technology",
+  "traits": {
+   "en": [
+    "+ Increased maneuverability",
+    "+ Benefits from ranged damage Blacksmith technology"
+   ],
+   "de": [
+    "+ Erhöhte Manövrierfähigkeit",
+    "+ Profitiert von Fernkampfschaden-Schmiedetechnologie"
+   ]
+  },
   "displayClasses": [
    "Archer Ship"
   ],
@@ -17476,6 +21425,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 230,
    "popcap": 3,
    "time": 25
@@ -17499,7 +21449,8 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 5
    }
   ],
   "ages": {
@@ -17516,6 +21467,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 230,
      "popcap": 3,
      "time": 25
@@ -17539,14 +21491,19 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 5
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -17561,6 +21518,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/longbowman-2.png",
   "description": "Cheap long-ranged infantry with good damage vs. unarmored targets.\n+ Long range\n+ Can construct Palings to fend off cavalry charges\n- Slow movement speed\n- Countered by Horsemen\n\nMercenary that can be purchased per 5 units for a total of 525 Olive Oil.\n\nRequires the Western Mercenary Contract.",
+  "traits": {
+   "en": [
+    "+ Long range",
+    "+ Can construct Palings to fend off cavalry charges",
+    "- Slow movement speed",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Hohe Reichweite",
+    "+ Kann Pfähle gegen Kavallerie-Sturmangriffe errichten",
+    "- Niedrige Bewegungsgeschwindigkeit",
+    "- Konter: Reiter"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry"
   ],
@@ -17585,6 +21556,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 105,
+   "silver": 0,
    "total": 105,
    "popcap": 1,
    "time": 75
@@ -17615,8 +21587,7 @@ export const units = [
       "groups": [
        [
         "light",
-        "gunpowder",
-        "infantry"
+        "gunpowder"
        ]
       ]
      }
@@ -17637,6 +21608,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 105,
+     "silver": 0,
      "total": 105,
      "popcap": 1,
      "time": 75
@@ -17667,8 +21639,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -17689,6 +21660,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 105,
+     "silver": 0,
      "total": 105,
      "popcap": 1,
      "time": 75
@@ -17719,8 +21691,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -17741,6 +21712,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 105,
+     "silver": 0,
      "total": 105,
      "popcap": 1,
      "time": 75
@@ -17771,8 +21743,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -17783,7 +21754,137 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
+   "formation": false
+  }
+ },
+ {
+  "id": "longship",
+  "name": "Longship",
+  "unique": true,
+  "civs": [
+   "vik"
+  ],
+  "minAge": 2,
+  "icon": "https://data.aoe4world.com/images/units/longship-2.png",
+  "description": "Oared war vessel armed with archers that is also able to transport land units across water.\n+ Increased maneuverability\n+ Each non-Villager loaded increases health by +30 and +1 arrow fired.",
+  "traits": {
+   "en": [
+    "+ Increased maneuverability",
+    "+ Each non-Villager loaded increases health by +30 and +1 arrow fired."
+   ],
+   "de": [
+    "+ Bessere Wendigkeit",
+    "+ Jeder Nicht-Dorfbewohner an Bord erhöht die Gesundheit um +30 und feuert +1 Pfeile ab."
+   ]
+  },
+  "displayClasses": [
+   "Archer Ship"
+  ],
+  "classes": [
+   "archer_ship",
+   "military",
+   "naval_military",
+   "naval_unit",
+   "ranged",
+   "ship"
+  ],
+  "category": "marine",
+  "hp": 300,
+  "armor": {
+   "melee": 0,
+   "ranged": 1
+  },
+  "movement": 1.85,
+  "costs": {
+   "food": 80,
+   "wood": 150,
+   "gold": 0,
+   "stone": 0,
+   "oliveoil": 0,
+   "silver": 0,
+   "total": 230,
+   "popcap": 3,
+   "time": 25
+  },
+  "weapons": [
+   {
+    "name": "Bow",
+    "type": "ranged",
+    "damage": 6,
+    "speed": 1.5,
+    "range": 6.5,
+    "burst": false,
+    "modifiers": [
+     {
+      "value": 18,
+      "property": "rangedAttack",
+      "groups": [
+       [
+        "naval",
+        "fireship"
+       ]
+      ]
+     }
+    ],
+    "burstCount": 5
+   }
+  ],
+  "ages": {
+   "2": {
+    "hp": 300,
+    "armor": {
+     "melee": 0,
+     "ranged": 1
+    },
+    "movement": 1.85,
+    "costs": {
+     "food": 80,
+     "wood": 150,
+     "gold": 0,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 230,
+     "popcap": 3,
+     "time": 25
+    },
+    "weapons": [
+     {
+      "name": "Bow",
+      "type": "ranged",
+      "damage": 6,
+      "speed": 1.5,
+      "range": 6.5,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 18,
+        "property": "rangedAttack",
+        "groups": [
+         [
+          "naval",
+          "fireship"
+         ]
+        ]
+       }
+      ],
+      "burstCount": 5
+     }
+    ]
+   }
+  },
+  "flags": {
+   "splash": false,
+   "scatter": false,
+   "kamikaze": false,
+   "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -17797,6 +21898,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/lord-of-lancaster-2.png",
   "description": "A powerful Lord of Lancaster, fights effectively and grants nearby military units +5% max health.\n+ High health.\n+ Improves nearby units.\n- Slow movement.\n- Countered by Knights, Lancers, and Crossbowmen.",
+  "traits": {
+   "en": [
+    "+ High health.",
+    "+ Improves nearby units.",
+    "- Slow movement.",
+    "- Countered by Knights, Lancers, and Crossbowmen."
+   ],
+   "de": [
+    "+ Hohe Gesundheit.",
+    "+ Verbessert umstehende Einheiten.",
+    "- Langsame Bewegungsgeschwindigkeit.",
+    "- Konter: Ritter, Lanzenreiter und Armbrustschützen."
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -17824,6 +21939,7 @@ export const units = [
    "gold": 60,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 160,
    "popcap": 1,
    "time": 25
@@ -17862,6 +21978,7 @@ export const units = [
      "gold": 60,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 160,
      "popcap": 1,
      "time": 25
@@ -17890,7 +22007,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -17910,11 +22031,24 @@ export const units = [
    "mo",
    "ot",
    "ru",
+   "sco",
    "tug"
   ],
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/man-at-arms-3.png",
   "description": "Tough infantry with good damage.\n+ High armor\n- Slow movement\n- Countered by Knights, Lancers, and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ High armor",
+    "- Slow movement",
+    "- Countered by Knights, Lancers, and Crossbowmen"
+   ],
+   "de": [
+    "+ Hoher Rüstungswert",
+    "- Langsame Bewegungsgeschwindigkeit",
+    "- Konter: Ritter, Lanzenreiter und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -17940,6 +22074,7 @@ export const units = [
    "gold": 20,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 110,
    "popcap": 1,
    "time": 14.65
@@ -17969,6 +22104,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 110,
      "popcap": 1,
      "time": 14.65
@@ -17998,9 +22134,10 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 110,
      "popcap": 1,
-     "time": 14.65
+     "time": 20.5
     },
     "weapons": [
      {
@@ -18027,6 +22164,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 110,
      "popcap": 1,
      "time": 20.5
@@ -18056,6 +22194,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 110,
      "popcap": 1,
      "time": 20.5
@@ -18075,7 +22214,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -18101,12 +22244,24 @@ export const units = [
    "od",
    "ot",
    "ru",
+   "sco",
    "sen",
-   "tug"
+   "tug",
+   "vik"
   ],
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/mangonel-3.png",
   "description": "Fires multiple projectiles dealing damage in an area.\n+ Effective against massed units\n- Must be set up to fire",
+  "traits": {
+   "en": [
+    "+ Effective against massed units",
+    "- Must be set up to fire"
+   ],
+   "de": [
+    "+ Effektiv gegen Einheitengruppen",
+    "- Muss vor Einsatz aufgebaut werden"
+   ]
+  },
   "displayClasses": [
    "Siege"
   ],
@@ -18120,6 +22275,10 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 85
+  },
   "movement": 0.75,
   "costs": {
    "food": 0,
@@ -18127,6 +22286,7 @@ export const units = [
    "gold": 200,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 600,
    "popcap": 3,
    "time": 40
@@ -18168,7 +22328,8 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 3
    }
   ],
   "ages": {
@@ -18185,6 +22346,7 @@ export const units = [
      "gold": 200,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 600,
      "popcap": 3,
      "time": 40
@@ -18226,14 +22388,23 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 3
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 85
+    }
    }
   },
   "flags": {
    "splash": true,
+   "scatter": true,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -18248,6 +22419,15 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/byzantines/mangudai-2.png",
   "description": "Confounding mobile ranged cavalry that can fire at a slower rate while moving.\n+ High rate of fire\n- Low weapon range\n\nMercenary that can be purchased per 3 units for a total of 435 Olive Oil.\n\nThis Mercenary can only be purchased on Mercenary Houses built near a neutral Trade Post that list this unit. The chance of this unit being available on a Trade Post is 20%.",
+  "traits": {
+   "en": [
+    "+ High rate of fire",
+    "- Low weapon range"
+   ],
+   "de": [
+    "+ Hohe Feuerrate"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Cavalry"
   ],
@@ -18272,6 +22452,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 145,
+   "silver": 0,
    "total": 145,
    "popcap": 1,
    "time": 80
@@ -18301,6 +22482,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 145,
+     "silver": 0,
      "total": 145,
      "popcap": 1,
      "time": 80
@@ -18330,6 +22512,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 145,
+     "silver": 0,
      "total": 145,
      "popcap": 1,
      "time": 80
@@ -18359,6 +22542,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 145,
+     "silver": 0,
      "total": 145,
      "popcap": 1,
      "time": 80
@@ -18378,7 +22562,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -18392,6 +22580,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/manjaniq-3.png",
   "description": "Fires multiple projectiles dealing damage in an area.\n+ Effective against massed units\n+ Can use Incendiary projectiles for devastating area damage\n - Must be set up to fire",
+  "traits": {
+   "en": [
+    "+ Effective against massed units",
+    "+ Can use Incendiary projectiles for devastating area damage",
+    "- Must be set up to fire"
+   ],
+   "de": [
+    "+ Effektiv gegen Einheitengruppen",
+    "+ Kann Brandgeschosse für verheerenden Flächenschaden verwenden",
+    "- Muss vor Einsatz aufgebaut werden"
+   ]
+  },
   "displayClasses": [
    "Siege"
   ],
@@ -18405,6 +22605,10 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 85
+  },
   "movement": 0.75,
   "costs": {
    "food": 0,
@@ -18412,6 +22616,7 @@ export const units = [
    "gold": 200,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 600,
    "popcap": 3,
    "time": 40
@@ -18453,7 +22658,8 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 3
    }
   ],
   "ages": {
@@ -18470,6 +22676,7 @@ export const units = [
      "gold": 200,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 600,
      "popcap": 3,
      "time": 40
@@ -18511,14 +22718,23 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 3
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 85
+    }
    }
   },
   "flags": {
    "splash": true,
+   "scatter": true,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -18532,6 +22748,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/mansa-javelineer-2.png",
   "description": "Ranged infantry effective against other ranged units. Moves faster and deals poison damage.\n+ Anti-ranged specialist\n+ Increased weapon range\n+ Comes with ranged armor\n- Low health\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ Anti-ranged specialist",
+    "+ Increased weapon range",
+    "+ Comes with ranged armor",
+    "- Low health"
+   ],
+   "de": [
+    "+ Anti-Fernkampf-Spezialist",
+    "+ Erhöhte Waffenreichweite",
+    "+ Verfügt über Fernkampfrüstung",
+    "- Niedrige Gesundheit"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry"
   ],
@@ -18555,6 +22785,7 @@ export const units = [
    "gold": 40,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 120,
    "popcap": 1,
    "time": 22.5
@@ -18594,6 +22825,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 22.5
@@ -18633,6 +22865,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 22.5
@@ -18672,6 +22905,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 22.5
@@ -18701,7 +22935,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -18715,6 +22953,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/mansa-musofadi-warrior-2.png",
   "description": "Infantry effective at ambush attacks and countering heavy targets. Has additional melee armor and health.\n+ Can enter stealth\n+ Anti-heavy specialist\n- Low health\n- Countered by Archers\n- Capital Town Centers, Outposts, and Scouts can spot stealth",
+  "traits": {
+   "en": [
+    "+ Can enter stealth",
+    "+ Anti-heavy specialist",
+    "- Low health",
+    "- Countered by Archers"
+   ],
+   "de": [
+    "+ Kann Tarnung nutzen",
+    "+ Spezialeinheit gegen schwere Einheiten",
+    "- Geringe Gesundheit",
+    "- Konter: Bogenschützen"
+   ]
+  },
   "displayClasses": [
    "Light Melee Infantry"
   ],
@@ -18739,6 +22991,7 @@ export const units = [
    "gold": 30,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 75,
    "popcap": 1,
    "time": 15
@@ -18778,6 +23031,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 75,
      "popcap": 1,
      "time": 15
@@ -18817,6 +23071,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 75,
      "popcap": 1,
      "time": 15
@@ -18856,6 +23111,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 75,
      "popcap": 1,
      "time": 15
@@ -18885,7 +23141,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -18899,6 +23159,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/mehter-2.png",
   "description": "War drummer that enhances units in an area, except Villagers and Traders.\n+ War drum military enhancements\n+ High movement speed\n- No weapons",
+  "traits": {
+   "en": [
+    "+ War drum military enhancements",
+    "+ High movement speed",
+    "- No weapons"
+   ],
+   "de": [
+    "+ Militärische Kriegstrommel-Verbesserungen",
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "- Keine Waffen"
+   ]
+  },
   "displayClasses": [
    "Light Cavalry"
   ],
@@ -18908,7 +23180,7 @@ export const units = [
    "military"
   ],
   "category": "support",
-  "hp": 160,
+  "hp": 180,
   "armor": {
    "melee": 0,
    "ranged": 0
@@ -18917,17 +23189,18 @@ export const units = [
   "costs": {
    "food": 100,
    "wood": 0,
-   "gold": 80,
+   "gold": 60,
    "stone": 0,
    "oliveoil": 0,
-   "total": 180,
+   "silver": 0,
+   "total": 160,
    "popcap": 1,
-   "time": 28
+   "time": 25
   },
   "weapons": [],
   "ages": {
    "2": {
-    "hp": 160,
+    "hp": 180,
     "armor": {
      "melee": 0,
      "ranged": 0
@@ -18936,126 +23209,24 @@ export const units = [
     "costs": {
      "food": 100,
      "wood": 0,
-     "gold": 80,
+     "gold": 60,
      "stone": 0,
      "oliveoil": 0,
-     "total": 180,
+     "silver": 0,
+     "total": 160,
      "popcap": 1,
-     "time": 28
+     "time": 25
     },
     "weapons": []
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
-   "formation": false
-  }
- },
- {
-  "id": "militia",
-  "name": "Militia",
-  "unique": false,
-  "civs": [
-   "ru"
-  ],
-  "minAge": 2,
-  "icon": "https://data.aoe4world.com/images/units/militia-2.png",
-  "description": "Light melee infantry equipped with a polearm.\n+ Fast moving\n- Countered by Archers\n- Can't garrison\n- Loses life over time",
-  "displayClasses": [
-   "Light Melee Infantry"
-  ],
-  "classes": [
-   "infantry",
-   "infantry_light",
-   "light_melee_infantry",
-   "melee",
-   "melee_infantry",
-   "military",
-   "spearman"
-  ],
-  "category": "infanterie",
-  "hp": 85,
-  "armor": {
-   "melee": 0,
-   "ranged": 0
-  },
-  "movement": 1.5,
-  "costs": {
-   "food": 20,
-   "wood": 0,
-   "gold": 0,
-   "stone": 0,
-   "oliveoil": 0,
-   "total": 0,
-   "popcap": 0,
-   "time": 0
-  },
-  "weapons": [
-   {
-    "name": "Militia Axe",
-    "type": "melee",
-    "damage": 6,
-    "speed": 1.625,
-    "range": 0.2875,
-    "burst": false,
-    "modifiers": [
-     {
-      "value": 4,
-      "property": "meleeAttack",
-      "groups": [
-       [
-        "cavalry"
-       ]
-      ]
-     }
-    ]
-   }
-  ],
-  "ages": {
-   "2": {
-    "hp": 85,
-    "armor": {
-     "melee": 0,
-     "ranged": 0
-    },
-    "movement": 1.5,
-    "costs": {
-     "food": 20,
-     "wood": 0,
-     "gold": 0,
-     "stone": 0,
-     "oliveoil": 0,
-     "total": 0,
-     "popcap": 0,
-     "time": 0
-    },
-    "weapons": [
-     {
-      "name": "Militia Axe",
-      "type": "melee",
-      "damage": 6,
-      "speed": 1.625,
-      "range": 0.2875,
-      "burst": false,
-      "modifiers": [
-       {
-        "value": 4,
-        "property": "meleeAttack",
-        "groups": [
-         [
-          "cavalry"
-         ]
-        ]
-       }
-      ]
-     }
-    ]
-   }
-  },
-  "flags": {
-   "splash": false,
-   "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -19069,6 +23240,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/militia-halberdier-2.png",
   "description": "Light melee infantry equipped with a polearm.\n+ Fast moving\n- Countered by Archers\n- Can't garrison\n- Loses life over time",
+  "traits": {
+   "en": [
+    "+ Fast moving",
+    "- Countered by Archers",
+    "- Can't garrison",
+    "- Loses life over time"
+   ],
+   "de": [
+    "+ Schnelle Bewegung",
+    "- Konter: Bogenschützen",
+    "- Kann nicht einquartiert werden",
+    "- Verliert kontinuierlich Leben"
+   ]
+  },
   "displayClasses": [
    "Light Melee Infantry"
   ],
@@ -19094,6 +23279,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 1,
    "time": 0
@@ -19133,6 +23319,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 0
@@ -19162,7 +23349,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": true,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -19176,6 +23367,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/mohe-tribesman-2.png",
   "description": "Cheap ranged cavalry excellent versus light melee infantry.\n+ Fast\n+ Cheap and quick to produce\n- Weak in melee",
+  "traits": {
+   "en": [
+    "+ Fast",
+    "+ Cheap and quick to produce",
+    "- Weak in melee"
+   ],
+   "de": [
+    "+ Schnell",
+    "+ Günstig und schnell auszubildend",
+    "- Schwach im Nahkampf"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Cavalry"
   ],
@@ -19200,6 +23403,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 70,
    "popcap": 1,
    "time": 0
@@ -19208,7 +23412,7 @@ export const units = [
    {
     "name": "Bow",
     "type": "ranged",
-    "damage": 4,
+    "damage": 5,
     "speed": 1.625,
     "range": 5,
     "burst": false,
@@ -19230,8 +23434,7 @@ export const units = [
       "groups": [
        [
         "light",
-        "gunpowder",
-        "infantry"
+        "gunpowder"
        ]
       ]
      },
@@ -19261,6 +23464,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 70,
      "popcap": 1,
      "time": 0
@@ -19269,7 +23473,7 @@ export const units = [
      {
       "name": "Bow",
       "type": "ranged",
-      "damage": 4,
+      "damage": 5,
       "speed": 1.625,
       "range": 5,
       "burst": false,
@@ -19291,8 +23495,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        },
@@ -19322,6 +23525,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 70,
      "popcap": 1,
      "time": 0
@@ -19330,7 +23534,7 @@ export const units = [
      {
       "name": "Bow",
       "type": "ranged",
-      "damage": 6,
+      "damage": 7,
       "speed": 1.625,
       "range": 5,
       "burst": false,
@@ -19352,8 +23556,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        },
@@ -19383,6 +23586,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 70,
      "popcap": 1,
      "time": 0
@@ -19391,7 +23595,7 @@ export const units = [
      {
       "name": "Bow",
       "type": "ranged",
-      "damage": 7,
+      "damage": 8,
       "speed": 1.625,
       "range": 5,
       "burst": false,
@@ -19413,8 +23617,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        },
@@ -19434,7 +23637,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -19452,11 +23659,22 @@ export const units = [
    "jin",
    "kt",
    "mac",
+   "vik",
    "zx"
   ],
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/monk-3.png",
   "description": "Support unit with no combat capability. Can pick up Relics, convert enemy units, and capture Sacred Sites starting in the Castle Age (III).\n+ Heals friendly units\n- Slow movement speed",
+  "traits": {
+   "en": [
+    "+ Heals friendly units",
+    "- Slow movement speed"
+   ],
+   "de": [
+    "+ Heilt verbündete Einheiten",
+    "- Bewegt sich langsam"
+   ]
+  },
   "displayClasses": [
    "Religious"
   ],
@@ -19477,6 +23695,7 @@ export const units = [
    "gold": 150,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 150,
    "popcap": 1,
    "time": 30
@@ -19496,6 +23715,7 @@ export const units = [
      "gold": 150,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 150,
      "popcap": 1,
      "time": 30
@@ -19505,7 +23725,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -19520,6 +23744,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/mounted-samurai-3.png",
   "description": "Expensive cavalry with high damage and a powerful charge attack. Comes with the Deflective Armor ability that periodically blocks attacks.\n+ Heavy armor\n+ Deflective Armor recharges out of combat\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Deflective Armor recharges out of combat",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ „Ablenkende Rüstung“ lädt sich außerhalb des Kampfes wieder auf",
+    "+ Effektiv im Nahkampf",
+    "- Konter: Speerkämpfer und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -19547,6 +23785,7 @@ export const units = [
    "gold": 110,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 250,
    "popcap": 1,
    "time": 35
@@ -19585,6 +23824,7 @@ export const units = [
      "gold": 110,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 250,
      "popcap": 1,
      "time": 35
@@ -19623,6 +23863,7 @@ export const units = [
      "gold": 110,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 250,
      "popcap": 1,
      "time": 35
@@ -19651,7 +23892,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -19665,6 +23910,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/mounted-samurai-levy-3.png",
   "description": "Expensive cavalry with high damage and a powerful charge attack.\n+ Heavy armor\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "- Konter durch Speerkämpfer und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -19692,6 +23949,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 1,
    "time": 0
@@ -19714,25 +23972,6 @@ export const units = [
     "range": 1.0375,
     "burst": true,
     "modifiers": []
-   },
-   {
-    "name": "Odachi",
-    "type": "melee",
-    "damage": 24,
-    "speed": 1.5,
-    "range": 0.2875,
-    "burst": false,
-    "modifiers": [
-     {
-      "value": 4,
-      "property": "meleeAttack",
-      "groups": [
-       [
-        "infantry"
-       ]
-      ]
-     }
-    ]
    }
   ],
   "ages": {
@@ -19749,6 +23988,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 0
@@ -19771,32 +24011,17 @@ export const units = [
       "range": 1.0375,
       "burst": true,
       "modifiers": []
-     },
-     {
-      "name": "Odachi",
-      "type": "melee",
-      "damage": 24,
-      "speed": 1.5,
-      "range": 0.2875,
-      "burst": false,
-      "modifiers": [
-       {
-        "value": 4,
-        "property": "meleeAttack",
-        "groups": [
-         [
-          "infantry"
-         ]
-        ]
-       }
-      ]
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -19810,8 +24035,22 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/musofadi-gunner-4.png",
   "description": "Powerful ranged infantry effective at ambush attacks.\n+ Increased movement speed\n+ Can enter stealth\n+ High damage\n- High cost",
+  "traits": {
+   "en": [
+    "+ Increased movement speed",
+    "+ Can enter stealth",
+    "+ High damage",
+    "- High cost"
+   ],
+   "de": [
+    "+ Erhöhte Bewegungsgeschwindigkeit",
+    "+ Kann sich tarnen",
+    "+ Hoher Schaden",
+    "- Hohe Kosten"
+   ]
+  },
   "displayClasses": [
-   "Ranged Gunpowder Infantry"
+   "Medium Gunpowder Infantry"
   ],
   "classes": [
    "gunpowder",
@@ -19834,6 +24073,7 @@ export const units = [
    "gold": 130,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 240,
    "popcap": 1,
    "time": 35
@@ -19863,6 +24103,7 @@ export const units = [
      "gold": 130,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -19882,7 +24123,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -19897,16 +24142,30 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/musofadi-warrior-2.png",
   "description": "Infantry effective at ambush attacks and countering heavy targets.\n+ Can enter stealth\n+ Anti-heavy specialist\n- Low health\n- Countered by Archers\n- Capital Town Centers, Outposts, and Scouts can spot stealth\n\nMercenary that can be purchased per 5 units for a total of 360 Olive Oil.\n\nThis Mercenary can only be purchased on Mercenary Houses built near a neutral Trade Post that list this unit. The chance of this unit being available on a Trade Post is 20%.",
+  "traits": {
+   "en": [
+    "+ Can enter stealth",
+    "+ Anti-heavy specialist",
+    "- Low health",
+    "- Countered by Archers"
+   ],
+   "de": [
+    "+ Kann Tarnung nutzen",
+    "+ Spezialeinheit gegen schwere Einheiten",
+    "- Geringe Gesundheit",
+    "- Konter: Bogenschützen"
+   ]
+  },
   "displayClasses": [
    "Light Melee Infantry"
   ],
   "classes": [
    "infantry",
+   "infantry_light",
    "light_melee_infantry",
    "melee",
    "melee_infantry",
-   "military",
-   "infantry_light"
+   "military"
   ],
   "category": "infanterie",
   "hp": 95,
@@ -19921,6 +24180,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 72,
+   "silver": 0,
    "total": 72,
    "popcap": 1,
    "time": 68
@@ -19960,6 +24220,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 72,
+     "silver": 0,
      "total": 72,
      "popcap": 1,
      "time": 68
@@ -19999,6 +24260,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 72,
+     "silver": 0,
      "total": 72,
      "popcap": 1,
      "time": 68
@@ -20038,6 +24300,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 72,
+     "silver": 0,
      "total": 72,
      "popcap": 1,
      "time": 68
@@ -20067,7 +24330,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -20081,6 +24348,18 @@ export const units = [
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/naginata-samurai-1.png",
   "description": "Heavy infantry with good damage and defense.\n+ Heavy armor\n- Slow move speed\n- Countered by Knights, Lancers, and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "- Slow move speed",
+    "- Countered by Knights, Lancers, and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "- Langsame Bewegungsgeschwindigkeit",
+    "- Konter durch Ritter, Lanzenreiter und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -20105,6 +24384,7 @@ export const units = [
    "gold": 30,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 120,
    "popcap": 1,
    "time": 20.5
@@ -20134,6 +24414,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 20.5
@@ -20163,6 +24444,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 20.5
@@ -20192,6 +24474,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 20.5
@@ -20221,6 +24504,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 20.5
@@ -20240,7 +24524,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -20251,9 +24539,21 @@ export const units = [
   "civs": [
    "sen"
   ],
-  "minAge": 1,
+  "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/naginata-samurai-levy-1.png",
   "description": "Heavy infantry with good damage and defense.\n+ Heavy armor\n- Slow move speed\n- Countered by Knights, Lancers, and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "- Slow move speed",
+    "- Countered by Knights, Lancers, and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "- Langsame Bewegungsgeschwindigkeit",
+    "- Konter durch Ritter, Lanzenreiter und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -20278,6 +24578,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 1,
    "time": 0
@@ -20298,7 +24599,7 @@ export const units = [
     "damage": 8,
     "speed": 0.75,
     "range": 6.5,
-    "burst": false,
+    "burst": true,
     "modifiers": [
      {
       "value": 4,
@@ -20326,7 +24627,7 @@ export const units = [
    }
   ],
   "ages": {
-   "1": {
+   "2": {
     "hp": 100,
     "armor": {
      "melee": 2,
@@ -20339,6 +24640,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 0
@@ -20359,7 +24661,7 @@ export const units = [
       "damage": 8,
       "speed": 0.75,
       "range": 6.5,
-      "burst": false,
+      "burst": true,
       "modifiers": [
        {
         "value": 4,
@@ -20390,7 +24692,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -20408,6 +24714,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/nest-of-bees-4.png",
   "description": "Innovative field weapon capable of firing a barrage of rockets to damage defensive positions and clumped enemy troops.\n+ Good area of effect damage against most targets\n- Slowest movement speed\n- Weak if surrounded\n\nMercenary that can be purchased for 600 Olive Oil.",
+  "traits": {
+   "en": [
+    "+ Good area of effect damage against most targets",
+    "- Slowest movement speed",
+    "- Weak if surrounded"
+   ],
+   "de": [
+    "+ Guter Flächenschaden gegen die meisten Ziele",
+    "- Niedrigste Bewegungsgeschwindigkeit",
+    "- Schwach bei Umzingelung"
+   ]
+  },
   "displayClasses": [
    "Siege",
    "Gunpowder"
@@ -20423,6 +24741,10 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 85
+  },
   "movement": 0.8125,
   "costs": {
    "food": 0,
@@ -20430,6 +24752,7 @@ export const units = [
    "gold": 300,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 600,
    "popcap": 3,
    "time": 40
@@ -20462,7 +24785,8 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 7
    }
   ],
   "ages": {
@@ -20479,6 +24803,7 @@ export const units = [
      "gold": 300,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 600,
      "popcap": 3,
      "time": 40
@@ -20511,14 +24836,23 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 7
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 85
+    }
    }
   },
   "flags": {
    "splash": true,
+   "scatter": true,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -20532,6 +24866,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/onna-bugeisha-2.png",
   "description": "Light melee infantry with fast attack speed and long weapon range.\n+ Fast attack speed\n+ Fast move speed\n+ Long weapon range\n- Weak against heavy targets\n- Countered by Archers, Knights",
+  "traits": {
+   "en": [
+    "+ Fast attack speed",
+    "+ Fast move speed",
+    "+ Long weapon range",
+    "- Weak against heavy targets"
+   ],
+   "de": [
+    "+ Schnelle Angriffsgeschwindigkeit",
+    "+ Schnelle Bewegungsgeschwindigkeit",
+    "+ Waffen mit großer Reichweite",
+    "- Schwach gegen schwere Ziele"
+   ]
+  },
   "displayClasses": [
    "Light Melee Infantry"
   ],
@@ -20555,6 +24903,7 @@ export const units = [
    "gold": 20,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 80,
    "popcap": 1,
    "time": 15
@@ -20584,6 +24933,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 80,
      "popcap": 1,
      "time": 15
@@ -20613,6 +24963,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 80,
      "popcap": 1,
      "time": 15
@@ -20642,6 +24993,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 80,
      "popcap": 1,
      "time": 15
@@ -20661,7 +25013,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -20675,6 +25031,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/onna-musha-3.png",
   "description": "Highly mobile ranged cavalry effective against heavy units.\n+ Fast move speed\n+ Long weapon range\n+ Bonus damage vs. heavy units\n- Weak vs ranged units",
+  "traits": {
+   "en": [
+    "+ Fast move speed",
+    "+ Long weapon range",
+    "+ Bonus damage vs. heavy units",
+    "- Weak vs ranged units"
+   ],
+   "de": [
+    "+ Schnelle Bewegungsgeschwindigkeit",
+    "+ Große Waffenreichweite",
+    "+ Bonusschaden gegen schwere Einheiten",
+    "- Schwach gegen Fernkampfeinheiten"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Cavalry"
   ],
@@ -20699,6 +25069,7 @@ export const units = [
    "gold": 60,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 140,
    "popcap": 1,
    "time": 24
@@ -20738,6 +25109,7 @@ export const units = [
      "gold": 60,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 140,
      "popcap": 1,
      "time": 24
@@ -20777,6 +25149,7 @@ export const units = [
      "gold": 60,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 140,
      "popcap": 1,
      "time": 24
@@ -20806,7 +25179,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -20821,6 +25198,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/ozutsu-4.png",
   "description": "Ranged infantry equipped with a huge gunpowder weapon that has good weapon range, siege, and splash damage.\n+ Anti-building\n+ Area damage\n- Slow move speed\n- Slow attack speed\n- Countered by Horsemen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Anti-building",
+    "+ Area damage",
+    "- Slow move speed",
+    "- Slow attack speed"
+   ],
+   "de": [
+    "+ Anti-Gebäude",
+    "+ Flächenschaden",
+    "- Langsame Bewegungsgeschwindigkeit",
+    "- Langsame Angriffsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
    "Heavy Ranged Gunpowder Infantry"
   ],
@@ -20833,7 +25224,7 @@ export const units = [
    "ranged_infantry"
   ],
   "category": "fernkampf",
-  "hp": 130,
+  "hp": 140,
   "armor": {
    "melee": 0,
    "ranged": 2
@@ -20845,6 +25236,7 @@ export const units = [
    "gold": 155,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 240,
    "popcap": 1,
    "time": 35
@@ -20853,13 +25245,13 @@ export const units = [
    {
     "name": "Ozutsu",
     "type": "ranged",
-    "damage": 22,
+    "damage": 24,
     "speed": 4.75,
     "range": 5.5,
     "burst": false,
     "modifiers": [
      {
-      "value": 70,
+      "value": 80,
       "property": "rangedAttack",
       "groups": [
        [
@@ -20872,7 +25264,7 @@ export const units = [
   ],
   "ages": {
    "3": {
-    "hp": 130,
+    "hp": 140,
     "armor": {
      "melee": 0,
      "ranged": 2
@@ -20884,6 +25276,7 @@ export const units = [
      "gold": 155,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -20892,13 +25285,13 @@ export const units = [
      {
       "name": "Ozutsu",
       "type": "ranged",
-      "damage": 22,
+      "damage": 24,
       "speed": 4.75,
       "range": 5.5,
       "burst": false,
       "modifiers": [
        {
-        "value": 70,
+        "value": 80,
         "property": "rangedAttack",
         "groups": [
          [
@@ -20923,6 +25316,7 @@ export const units = [
      "gold": 155,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -20952,7 +25346,11 @@ export const units = [
   },
   "flags": {
    "splash": true,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -20967,6 +25365,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/palace-guard-3.png",
   "description": "Tough infantry with good damage. Move faster than Men-At-Arms, but with reduced armor.\n+ Heavy armor\n- Countered by Knights, Lancers, and Crossbowmen.",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "- Countered by Knights, Lancers, and Crossbowmen."
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "- Konter: Ritter, Lanzenreiter und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -20992,6 +25400,7 @@ export const units = [
    "gold": 25,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 115,
    "popcap": 1,
    "time": 20.5
@@ -21021,6 +25430,7 @@ export const units = [
      "gold": 25,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 115,
      "popcap": 1,
      "time": 20.5
@@ -21050,6 +25460,7 @@ export const units = [
      "gold": 25,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 115,
      "popcap": 1,
      "time": 20.5
@@ -21079,6 +25490,7 @@ export const units = [
      "gold": 25,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 115,
      "popcap": 1,
      "time": 20.5
@@ -21098,7 +25510,358 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
+   "formation": false
+  }
+ },
+ {
+  "id": "pikeman",
+  "name": "Pikeman",
+  "unique": true,
+  "civs": [
+   "sco"
+  ],
+  "minAge": 1,
+  "icon": "https://data.aoe4world.com/images/units/pikeman-1.png",
+  "description": "Infantry equipped with a long pike, best used against mounted units.\n+ Increased weapon range\n+ Anti-cavalry specialist\n+ Additional damage against Elephants\n- Countered by Archers",
+  "traits": {
+   "en": [
+    "+ Increased weapon range",
+    "+ Anti-cavalry specialist",
+    "+ Additional damage against Elephants",
+    "- Countered by Archers"
+   ],
+   "de": [
+    "+ Erhöhte Waffenreichweite",
+    "+ Anti-Kavallerie-Spezialeinheit",
+    "+ Zusätzlicher Schaden bei Elefanten",
+    "- Konter: Bogenschützen"
+   ]
+  },
+  "displayClasses": [
+   "Light Melee Infantry"
+  ],
+  "classes": [
+   "infantry",
+   "infantry_light",
+   "light_melee_infantry",
+   "melee",
+   "melee_infantry",
+   "military",
+   "spearman"
+  ],
+  "category": "infanterie",
+  "hp": 90,
+  "armor": {
+   "melee": 0,
+   "ranged": 0
+  },
+  "movement": 1.25,
+  "costs": {
+   "food": 60,
+   "wood": 25,
+   "gold": 0,
+   "stone": 0,
+   "oliveoil": 0,
+   "silver": 0,
+   "total": 85,
+   "popcap": 1,
+   "time": 15
+  },
+  "weapons": [
+   {
+    "name": "Spear",
+    "type": "melee",
+    "damage": 7,
+    "speed": 1.875,
+    "range": 0.8,
+    "burst": false,
+    "modifiers": [
+     {
+      "value": 17,
+      "property": "meleeAttack",
+      "groups": [
+       [
+        "cavalry"
+       ]
+      ]
+     },
+     {
+      "value": 3,
+      "property": "meleeAttack",
+      "groups": [
+       [
+        "war",
+        "elephant"
+       ]
+      ]
+     },
+     {
+      "value": 20,
+      "property": "meleeAttack",
+      "groups": [
+       [
+        "worker",
+        "elephant"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "ages": {
+   "1": {
+    "hp": 90,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.25,
+    "costs": {
+     "food": 60,
+     "wood": 25,
+     "gold": 0,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 85,
+     "popcap": 1,
+     "time": 15
+    },
+    "weapons": [
+     {
+      "name": "Spear",
+      "type": "melee",
+      "damage": 7,
+      "speed": 1.875,
+      "range": 0.8,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 17,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "cavalry"
+         ]
+        ]
+       },
+       {
+        "value": 3,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "war",
+          "elephant"
+         ]
+        ]
+       },
+       {
+        "value": 20,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "worker",
+          "elephant"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "2": {
+    "hp": 100,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.25,
+    "costs": {
+     "food": 60,
+     "wood": 25,
+     "gold": 0,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 85,
+     "popcap": 1,
+     "time": 15
+    },
+    "weapons": [
+     {
+      "name": "Spear",
+      "type": "melee",
+      "damage": 8,
+      "speed": 1.875,
+      "range": 0.8,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 20,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "cavalry"
+         ]
+        ]
+       },
+       {
+        "value": 4,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "war",
+          "elephant"
+         ]
+        ]
+       },
+       {
+        "value": 24,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "worker",
+          "elephant"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "3": {
+    "hp": 110,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.25,
+    "costs": {
+     "food": 60,
+     "wood": 25,
+     "gold": 0,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 85,
+     "popcap": 1,
+     "time": 15
+    },
+    "weapons": [
+     {
+      "name": "Spear",
+      "type": "melee",
+      "damage": 9,
+      "speed": 1.875,
+      "range": 0.8,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 23,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "cavalry"
+         ]
+        ]
+       },
+       {
+        "value": 5,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "war",
+          "elephant"
+         ]
+        ]
+       },
+       {
+        "value": 28,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "worker",
+          "elephant"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "4": {
+    "hp": 140,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.3,
+    "costs": {
+     "food": 60,
+     "wood": 25,
+     "gold": 0,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 85,
+     "popcap": 1,
+     "time": 15
+    },
+    "weapons": [
+     {
+      "name": "Spear",
+      "type": "melee",
+      "damage": 11,
+      "speed": 1.875,
+      "range": 0.8,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 28,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "cavalry"
+         ]
+        ]
+       },
+       {
+        "value": 6,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "war",
+          "elephant"
+         ]
+        ]
+       },
+       {
+        "value": 34,
+        "property": "meleeAttack",
+        "groups": [
+         [
+          "worker",
+          "elephant"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "flags": {
+   "splash": false,
+   "scatter": false,
+   "kamikaze": false,
+   "antiInfantryMelee": false,
+   "brace": true,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -21113,6 +25876,16 @@ export const units = [
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/prelate-1.png",
   "description": "Support unit with no combat capability. Automatically inspires Villagers to greatly improve their gather rate. Can pick up Relics, convert enemy units, and capture Sacred Sites starting in the Castle Age (III).\n+ Heals friendly units\n- Low health",
+  "traits": {
+   "en": [
+    "+ Heals friendly units",
+    "- Low health"
+   ],
+   "de": [
+    "+ Heilt verbündete Einheiten",
+    "- Niedrige TP"
+   ]
+  },
   "displayClasses": [
    "Religious"
   ],
@@ -21133,6 +25906,7 @@ export const units = [
    "gold": 100,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 100,
    "popcap": 1,
    "time": 20
@@ -21152,6 +25926,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 100,
      "popcap": 1,
      "time": 20
@@ -21171,6 +25946,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 100,
      "popcap": 1,
      "time": 20
@@ -21180,7 +25956,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -21194,6 +25974,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/raider-elephant-2.png",
   "description": "Fast elephant effective at raiding, flanking, and countering ranged units. Can use the Trample ability to bypass any unit to deal damage in an area.\n+ High health\n+ Fast movement speed\n+ Charges longer distances\n- Countered by Spearmen",
+  "traits": {
+   "en": [
+    "+ High health",
+    "+ Fast movement speed",
+    "+ Charges longer distances",
+    "- Countered by Spearmen"
+   ],
+   "de": [
+    "+ Hohe Gesundheit",
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "+ Lädt über größere Entfernungen auf",
+    "- Konter: Speerkämpfer"
+   ]
+  },
   "displayClasses": [
    "Light Cavalry",
    "Elephant"
@@ -21207,7 +26001,7 @@ export const units = [
    "war_elephant"
   ],
   "category": "kavallerie",
-  "hp": 235,
+  "hp": 225,
   "armor": {
    "melee": 0,
    "ranged": 3
@@ -21219,6 +26013,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 220,
    "popcap": 2,
    "time": 25
@@ -21227,13 +26022,13 @@ export const units = [
    {
     "name": "Tusks",
     "type": "melee",
-    "damage": 18,
+    "damage": 16,
     "speed": 2.375,
     "range": 0.75,
     "burst": false,
     "modifiers": [
      {
-      "value": 18,
+      "value": 16,
       "property": "meleeAttack",
       "groups": [
        [
@@ -21242,7 +26037,7 @@ export const units = [
       ]
      },
      {
-      "value": 18,
+      "value": 16,
       "property": "meleeAttack",
       "groups": [
        [
@@ -21255,7 +26050,7 @@ export const units = [
   ],
   "ages": {
    "2": {
-    "hp": 235,
+    "hp": 225,
     "armor": {
      "melee": 0,
      "ranged": 3
@@ -21267,6 +26062,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 220,
      "popcap": 2,
      "time": 25
@@ -21275,13 +26071,13 @@ export const units = [
      {
       "name": "Tusks",
       "type": "melee",
-      "damage": 18,
+      "damage": 16,
       "speed": 2.375,
       "range": 0.75,
       "burst": false,
       "modifiers": [
        {
-        "value": 18,
+        "value": 16,
         "property": "meleeAttack",
         "groups": [
          [
@@ -21290,7 +26086,7 @@ export const units = [
         ]
        },
        {
-        "value": 18,
+        "value": 16,
         "property": "meleeAttack",
         "groups": [
          [
@@ -21303,7 +26099,7 @@ export const units = [
     ]
    },
    "3": {
-    "hp": 285,
+    "hp": 275,
     "armor": {
      "melee": 1,
      "ranged": 4
@@ -21315,6 +26111,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 220,
      "popcap": 2,
      "time": 25
@@ -21323,13 +26120,13 @@ export const units = [
      {
       "name": "Tusks",
       "type": "melee",
-      "damage": 23,
+      "damage": 21,
       "speed": 2.375,
       "range": 0.75,
       "burst": false,
       "modifiers": [
        {
-        "value": 23,
+        "value": 21,
         "property": "meleeAttack",
         "groups": [
          [
@@ -21338,7 +26135,7 @@ export const units = [
         ]
        },
        {
-        "value": 23,
+        "value": 21,
         "property": "meleeAttack",
         "groups": [
          [
@@ -21351,7 +26148,7 @@ export const units = [
     ]
    },
    "4": {
-    "hp": 410,
+    "hp": 380,
     "armor": {
      "melee": 1,
      "ranged": 5
@@ -21363,6 +26160,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 220,
      "popcap": 2,
      "time": 25
@@ -21371,13 +26169,13 @@ export const units = [
      {
       "name": "Tusks",
       "type": "melee",
-      "damage": 28,
+      "damage": 26,
       "speed": 2.375,
       "range": 0.75,
       "burst": false,
       "modifiers": [
        {
-        "value": 28,
+        "value": 26,
         "property": "meleeAttack",
         "groups": [
          [
@@ -21386,7 +26184,7 @@ export const units = [
         ]
        },
        {
-        "value": 28,
+        "value": 26,
         "property": "meleeAttack",
         "groups": [
          [
@@ -21401,7 +26199,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -21412,13 +26214,27 @@ export const units = [
   "civs": [
    "en",
    "fr",
+   "hl",
    "ja",
    "je",
-   "ot"
+   "ot",
+   "sco"
   ],
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/ribauldequin-4.png",
   "description": "Five-barreled gunpowder weapon effective against massed units. Deals little damage to buildings.\n+ Can hit multiple targets in a single volley\n- Short range\n- Low ranged armor",
+  "traits": {
+   "en": [
+    "+ Can hit multiple targets in a single volley",
+    "- Short range",
+    "- Low ranged armor"
+   ],
+   "de": [
+    "+ Kann mit einer Salve mehrere Ziele treffen",
+    "- Kurze Reichweite",
+    "- Schwache Fernkampfrüstung"
+   ]
+  },
   "displayClasses": [
    "Siege",
    "Gunpowder"
@@ -21434,6 +26250,10 @@ export const units = [
    "melee": 10,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 35
+  },
   "movement": 0.875,
   "costs": {
    "food": 0,
@@ -21441,6 +26261,7 @@ export const units = [
    "gold": 500,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 850,
    "popcap": 3,
    "time": 45
@@ -21453,7 +26274,8 @@ export const units = [
     "speed": 5.25,
     "range": 3.75,
     "burst": false,
-    "modifiers": []
+    "modifiers": [],
+    "burstCount": 12
    }
   ],
   "ages": {
@@ -21470,6 +26292,7 @@ export const units = [
      "gold": 500,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 850,
      "popcap": 3,
      "time": 45
@@ -21482,14 +26305,23 @@ export const units = [
       "speed": 5.25,
       "range": 3.75,
       "burst": false,
-      "modifiers": []
+      "modifiers": [],
+      "burstCount": 12
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 35
+    }
    }
   },
   "flags": {
    "splash": true,
+   "scatter": true,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -21503,6 +26335,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/riddari-3.png",
   "description": "Cavalry with high damage and melee armor. Has an ability to throw axes from range.\n+ Heavy armor\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "- Konter: Speerkämpfer und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Varangian Cavalry"
   ],
@@ -21530,6 +26374,7 @@ export const units = [
    "gold": 110,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 240,
    "popcap": 1,
    "time": 35
@@ -21545,21 +26390,12 @@ export const units = [
     "modifiers": []
    },
    {
-    "name": "Rhomphaia",
-    "type": "melee",
-    "damage": 27,
-    "speed": 1.375,
-    "range": 0.2875,
-    "burst": false,
-    "modifiers": []
-   },
-   {
     "name": "Throwing Axe",
     "type": "melee",
     "damage": 15,
     "speed": 1.75,
     "range": 3.25,
-    "burst": false,
+    "burst": true,
     "modifiers": []
    }
   ],
@@ -21577,6 +26413,7 @@ export const units = [
      "gold": 110,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -21592,21 +26429,12 @@ export const units = [
       "modifiers": []
      },
      {
-      "name": "Rhomphaia",
-      "type": "melee",
-      "damage": 27,
-      "speed": 1.375,
-      "range": 0.2875,
-      "burst": false,
-      "modifiers": []
-     },
-     {
       "name": "Throwing Axe",
       "type": "melee",
       "damage": 15,
       "speed": 1.75,
       "range": 3.25,
-      "burst": false,
+      "burst": true,
       "modifiers": []
      }
     ]
@@ -21624,6 +26452,7 @@ export const units = [
      "gold": 110,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -21639,21 +26468,12 @@ export const units = [
       "modifiers": []
      },
      {
-      "name": "Rhomphaia",
-      "type": "melee",
-      "damage": 32,
-      "speed": 1.375,
-      "range": 0.2875,
-      "burst": false,
-      "modifiers": []
-     },
-     {
       "name": "Throwing Axe",
       "type": "melee",
       "damage": 18,
       "speed": 1.75,
       "range": 3.25,
-      "burst": false,
+      "burst": true,
       "modifiers": []
      }
     ]
@@ -21661,23 +26481,33 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
  {
   "id": "royal-cannon",
   "name": "Royal Cannon",
-  "unique": false,
+  "unique": true,
   "civs": [
-   "by",
    "fr",
-   "je",
-   "mac"
+   "je"
   ],
   "minAge": 3,
-  "icon": "https://data.aoe4world.com/images/units/royal-cannon-4.png",
-  "description": "Most powerful siege cannon. Excellent against buildings or any stubborn targets.\n+ Bonus damage to buildings\n\nMercenary that can be purchased for 900 Olive Oil.",
+  "icon": "https://data.aoe4world.com/images/units/royal-cannon-3.png",
+  "description": "Most powerful siege cannon. Excellent against buildings or any stubborn targets.\n+ Bonus damage to buildings",
+  "traits": {
+   "en": [
+    "+ Bonus damage to buildings"
+   ],
+   "de": [
+    "+ Bonusschaden gegen Gebäude"
+   ]
+  },
   "displayClasses": [
    "Siege",
    "Gunpowder"
@@ -21693,14 +26523,19 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 85
+  },
   "movement": 0.875,
   "costs": {
    "food": 0,
    "wood": 300,
-   "gold": 600,
+   "gold": 450,
    "stone": 0,
    "oliveoil": 0,
-   "total": 900,
+   "silver": 0,
+   "total": 750,
    "popcap": 3,
    "time": 45
   },
@@ -21765,10 +26600,11 @@ export const units = [
     "costs": {
      "food": 0,
      "wood": 300,
-     "gold": 600,
+     "gold": 450,
      "stone": 0,
      "oliveoil": 0,
-     "total": 900,
+     "silver": 0,
+     "total": 750,
      "popcap": 3,
      "time": 45
     },
@@ -21821,243 +26657,20 @@ export const units = [
        }
       ]
      }
-    ]
-   },
-   "4": {
-    "hp": 190,
-    "armor": {
+    ],
+    "resistance": {
      "melee": 0,
-     "ranged": 0
-    },
-    "movement": 0.875,
-    "costs": {
-     "food": 0,
-     "wood": 0,
-     "gold": 0,
-     "stone": 0,
-     "oliveoil": 900,
-     "total": 900,
-     "popcap": 3,
-     "time": 45
-    },
-    "weapons": [
-     {
-      "name": "Cannon",
-      "type": "siege",
-      "damage": 60,
-      "speed": 5.375,
-      "range": 10,
-      "burst": false,
-      "modifiers": [
-       {
-        "value": 500,
-        "property": "siegeAttack",
-        "groups": [
-         [
-          "naval",
-          "unit"
-         ]
-        ]
-       },
-       {
-        "value": 450,
-        "property": "siegeAttack",
-        "groups": [
-         [
-          "building"
-         ]
-        ]
-       },
-       {
-        "value": 55,
-        "property": "siegeAttack",
-        "groups": [
-         [
-          "infantry"
-         ]
-        ]
-       },
-       {
-        "value": 55,
-        "property": "siegeAttack",
-        "groups": [
-         [
-          "war",
-          "elephant"
-         ]
-        ]
-       }
-      ]
-     }
-    ]
+     "ranged": 85
+    }
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
-   "formation": false
-  }
- },
- {
-  "id": "royal-culverin",
-  "name": "Royal Culverin",
-  "unique": false,
-  "civs": [
-   "fr",
-   "je"
-  ],
-  "minAge": 3,
-  "icon": "https://data.aoe4world.com/images/units/royal-culverin-3.png",
-  "description": "Long-range mobile cannon with bonus vs buildings.\n+ Effective against Defenses\n+ Does not require setup to fire",
-  "displayClasses": [
-   "Siege",
-   "Gunpowder"
-  ],
-  "classes": [
-   "gunpowder",
-   "military",
-   "siege"
-  ],
-  "category": "belagerung",
-  "hp": 200,
-  "armor": {
-   "melee": 0,
-   "ranged": 0
-  },
-  "movement": 0.625,
-  "costs": {
-   "food": 0,
-   "wood": 325,
-   "gold": 550,
-   "stone": 0,
-   "oliveoil": 0,
-   "total": 875,
-   "popcap": 3,
-   "time": 45
-  },
-  "weapons": [
-   {
-    "name": "Cannon",
-    "type": "siege",
-    "damage": 40,
-    "speed": 3.625,
-    "range": 10.5,
-    "burst": false,
-    "modifiers": [
-     {
-      "value": 230,
-      "property": "siegeAttack",
-      "groups": [
-       [
-        "naval",
-        "unit"
-       ]
-      ]
-     },
-     {
-      "value": 215,
-      "property": "siegeAttack",
-      "groups": [
-       [
-        "building"
-       ]
-      ]
-     },
-     {
-      "value": 50,
-      "property": "siegeAttack",
-      "groups": [
-       [
-        "infantry"
-       ]
-      ]
-     },
-     {
-      "value": 35,
-      "property": "siegeAttack",
-      "groups": [
-       [
-        "war",
-        "elephant"
-       ]
-      ]
-     }
-    ]
-   }
-  ],
-  "ages": {
-   "3": {
-    "hp": 200,
-    "armor": {
-     "melee": 0,
-     "ranged": 0
-    },
-    "movement": 0.625,
-    "costs": {
-     "food": 0,
-     "wood": 325,
-     "gold": 550,
-     "stone": 0,
-     "oliveoil": 0,
-     "total": 875,
-     "popcap": 3,
-     "time": 45
-    },
-    "weapons": [
-     {
-      "name": "Cannon",
-      "type": "siege",
-      "damage": 40,
-      "speed": 3.625,
-      "range": 10.5,
-      "burst": false,
-      "modifiers": [
-       {
-        "value": 230,
-        "property": "siegeAttack",
-        "groups": [
-         [
-          "naval",
-          "unit"
-         ]
-        ]
-       },
-       {
-        "value": 215,
-        "property": "siegeAttack",
-        "groups": [
-         [
-          "building"
-         ]
-        ]
-       },
-       {
-        "value": 50,
-        "property": "siegeAttack",
-        "groups": [
-         [
-          "infantry"
-         ]
-        ]
-       },
-       {
-        "value": 35,
-        "property": "siegeAttack",
-        "groups": [
-         [
-          "war",
-          "elephant"
-         ]
-        ]
-       }
-      ]
-     }
-    ]
-   }
-  },
-  "flags": {
-   "splash": false,
-   "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -22073,6 +26686,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/royal-knight-2.png",
   "description": "Gain bonus damage for 5 seconds after charging. Effective against most units.\n+ Heavy armor\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen\n\nMercenary that can be purchased per 2 units for a total of 460 Olive Oil.\n\nThis Mercenary can only be purchased on Mercenary Houses built near a neutral Trade Post that list this unit. The chance of this unit being available on a Trade Post is 20%.",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "- Gekontert durch Speerkämpfer und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -22100,6 +26725,7 @@ export const units = [
    "gold": 100,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 240,
    "popcap": 1,
    "time": 35
@@ -22129,6 +26755,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -22158,6 +26785,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -22187,6 +26815,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -22206,21 +26835,37 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
  {
   "id": "royal-ribauldequin",
   "name": "Royal Ribauldequin",
-  "unique": false,
+  "unique": true,
   "civs": [
    "fr",
    "je"
   ],
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/royal-ribauldequin-3.png",
-  "description": "Five-barreled gunpowder weapon effective against massed units. Deals little damage to buildings.\n+ Can hit multiple targets in a single volley\n- Short range\n- Low ranged armor",
+  "description": "Five-barreled gunpowder weapon effective against massed units. Deals little damage to buildings.\n+ Can hit multiple targets in a single volley\n+ Can Fortify to deploy Palings and gain range\n- Short range\n- Low ranged armor",
+  "traits": {
+   "en": [
+    "+ Can hit multiple targets in a single volley",
+    "+ Can Fortify to deploy Palings and gain range",
+    "- Short range",
+    "- Low ranged armor"
+   ],
+   "de": [
+    "+ Kann mit einer Salve mehrere Ziele treffen",
+    "+ Kann befestigt werden, um Pfähle zu errichten und die Reichweite zu erhöhen"
+   ]
+  },
   "displayClasses": [
    "Siege",
    "Gunpowder"
@@ -22236,14 +26881,19 @@ export const units = [
    "melee": 10,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 35
+  },
   "movement": 0.875,
   "costs": {
    "food": 0,
    "wood": 350,
-   "gold": 500,
+   "gold": 375,
    "stone": 0,
    "oliveoil": 0,
-   "total": 850,
+   "silver": 0,
+   "total": 725,
    "popcap": 3,
    "time": 45
   },
@@ -22255,7 +26905,8 @@ export const units = [
     "speed": 5.25,
     "range": 3.75,
     "burst": false,
-    "modifiers": []
+    "modifiers": [],
+    "burstCount": 12
    }
   ],
   "ages": {
@@ -22269,10 +26920,11 @@ export const units = [
     "costs": {
      "food": 0,
      "wood": 350,
-     "gold": 500,
+     "gold": 375,
      "stone": 0,
      "oliveoil": 0,
-     "total": 850,
+     "silver": 0,
+     "total": 725,
      "popcap": 3,
      "time": 45
     },
@@ -22284,14 +26936,23 @@ export const units = [
       "speed": 5.25,
       "range": 3.75,
       "burst": false,
-      "modifiers": []
+      "modifiers": [],
+      "burstCount": 12
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 35
+    }
    }
   },
   "flags": {
    "splash": true,
+   "scatter": true,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -22305,6 +26966,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/rus-tribute-3.png",
   "description": "Rus heavy infantry called into service by the Golden Horde.\n+ Faster than other heavy infantry\n+ Faster attack speed\n+ Additional damage against cavalry\n- Less armored\n- Countered by Knights, Lancers, and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Faster than other heavy infantry",
+    "+ Faster attack speed",
+    "+ Additional damage against cavalry",
+    "- Less armored"
+   ],
+   "de": [
+    "+ Schneller als andere schwere Infanterieeinheiten.",
+    "+ Höhere Angriffsgeschwindigkeit",
+    "+ Zusätzlicher Schaden gegen Kavallerie",
+    "- Weniger stark gepanzert"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -22329,6 +27004,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 1,
    "time": 5
@@ -22368,6 +27044,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 5
@@ -22407,6 +27084,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 20.5
@@ -22436,7 +27114,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -22450,6 +27132,20 @@ export const units = [
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/samurai-1.png",
   "description": "Heavy infantry with good damage and defense. Comes with the Deflective Armor ability that periodically blocks attacks.\n+ Heavy armor\n+ Deflective Armor recharges out of combat\n- Slow move speed\n- Countered by Knights, Lancers, and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Deflective Armor recharges out of combat",
+    "- Slow move speed",
+    "- Countered by Knights, Lancers, and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ „Ablenkende Rüstung“ lädt sich außerhalb des Kampfes auf",
+    "- Langsame Bewegungsgeschwindigkeit",
+    "- Konter: Ritter, Lanzenreiter und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -22474,6 +27170,7 @@ export const units = [
    "gold": 30,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 120,
    "popcap": 1,
    "time": 20
@@ -22487,25 +27184,6 @@ export const units = [
     "range": 0.295,
     "burst": false,
     "modifiers": []
-   },
-   {
-    "name": "Odachi",
-    "type": "melee",
-    "damage": 8,
-    "speed": 1.375,
-    "range": 0.295,
-    "burst": false,
-    "modifiers": [
-     {
-      "value": 4,
-      "property": "meleeAttack",
-      "groups": [
-       [
-        "infantry"
-       ]
-      ]
-     }
-    ]
    }
   ],
   "ages": {
@@ -22522,6 +27200,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 20
@@ -22535,25 +27214,6 @@ export const units = [
       "range": 0.295,
       "burst": false,
       "modifiers": []
-     },
-     {
-      "name": "Odachi",
-      "type": "melee",
-      "damage": 8,
-      "speed": 1.375,
-      "range": 0.295,
-      "burst": false,
-      "modifiers": [
-       {
-        "value": 4,
-        "property": "meleeAttack",
-        "groups": [
-         [
-          "infantry"
-         ]
-        ]
-       }
-      ]
      }
     ]
    },
@@ -22570,6 +27230,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 20
@@ -22583,25 +27244,6 @@ export const units = [
       "range": 0.295,
       "burst": false,
       "modifiers": []
-     },
-     {
-      "name": "Odachi",
-      "type": "melee",
-      "damage": 10,
-      "speed": 1.375,
-      "range": 0.295,
-      "burst": false,
-      "modifiers": [
-       {
-        "value": 4,
-        "property": "meleeAttack",
-        "groups": [
-         [
-          "infantry"
-         ]
-        ]
-       }
-      ]
      }
     ]
    },
@@ -22618,6 +27260,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 20
@@ -22631,25 +27274,6 @@ export const units = [
       "range": 0.295,
       "burst": false,
       "modifiers": []
-     },
-     {
-      "name": "Odachi",
-      "type": "melee",
-      "damage": 12,
-      "speed": 1.375,
-      "range": 0.295,
-      "burst": false,
-      "modifiers": [
-       {
-        "value": 4,
-        "property": "meleeAttack",
-        "groups": [
-         [
-          "infantry"
-         ]
-        ]
-       }
-      ]
      }
     ]
    },
@@ -22666,6 +27290,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 20
@@ -22679,32 +27304,17 @@ export const units = [
       "range": 0.295,
       "burst": false,
       "modifiers": []
-     },
-     {
-      "name": "Odachi",
-      "type": "melee",
-      "damage": 14,
-      "speed": 1.375,
-      "range": 0.295,
-      "burst": false,
-      "modifiers": [
-       {
-        "value": 4,
-        "property": "meleeAttack",
-        "groups": [
-         [
-          "infantry"
-         ]
-        ]
-       }
-      ]
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -22718,6 +27328,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/scholar-2.png",
   "description": "Support unit with no combat capability. Can be garrisoned in a Mosque or Madrasa to research technology more quickly. Can pick up Relics, convert enemy units, and capture Sacred Sites starting in the Castle Age (III).\n+ Heals friendly units\n- Low health",
+  "traits": {
+   "en": [
+    "+ Heals friendly units",
+    "- Low health"
+   ],
+   "de": [
+    "+ Heilt verbündete Einheiten",
+    "- Niedrige TP"
+   ]
+  },
   "displayClasses": [
    "Religious"
   ],
@@ -22738,6 +27358,7 @@ export const units = [
    "gold": 135,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 135,
    "popcap": 1,
    "time": 30
@@ -22757,6 +27378,7 @@ export const units = [
      "gold": 135,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 135,
      "popcap": 1,
      "time": 30
@@ -22766,7 +27388,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -22795,13 +27421,29 @@ export const units = [
    "od",
    "ot",
    "ru",
+   "sco",
    "sen",
    "tug",
+   "vik",
    "zx"
   ],
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/scout-1.png",
   "description": "Lightly armed cavalry effective at exploring the world, hunting wildlife, and herding Sheep.\n+ Able to see into Stealth Forests\n+ Health regeneration\n+ High movement speed\n- Very weak in combat",
+  "traits": {
+   "en": [
+    "+ Able to see into Stealth Forests",
+    "+ Health regeneration",
+    "+ High movement speed",
+    "- Very weak in combat"
+   ],
+   "de": [
+    "+ Kann Waldtarnung sehen",
+    "+ Gesundheitsregeneration",
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "- Sehr schwach im Kampf"
+   ]
+  },
   "displayClasses": [
    "Light Melee Cavalry"
   ],
@@ -22826,6 +27468,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 65,
    "popcap": 1,
    "time": 23
@@ -22874,6 +27517,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 65,
      "popcap": 1,
      "time": 23
@@ -22912,7 +27556,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -22926,6 +27574,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/serjeant-2.png",
   "description": "Sturdy infantry that throws axes which deal melee damage from range.\n+ Strong versus melee units\n- Weak versus ranged units",
+  "traits": {
+   "en": [
+    "+ Strong versus melee units",
+    "- Weak versus ranged units"
+   ],
+   "de": [
+    "+ Stark gegen Nahkampfeinheiten",
+    "- Schwach gegen Fernkampfeinheiten"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -22950,6 +27608,7 @@ export const units = [
    "gold": 50,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 120,
    "popcap": 1,
    "time": 20.5
@@ -22979,6 +27638,7 @@ export const units = [
      "gold": 50,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 20.5
@@ -23008,6 +27668,7 @@ export const units = [
      "gold": 50,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 20.5
@@ -23037,6 +27698,7 @@ export const units = [
      "gold": 50,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 20.5
@@ -23056,7 +27718,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -23071,6 +27737,16 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/shaman-3.png",
   "description": "Support unit with no combat capability. Can pick up Relics, convert enemy units, and capture Sacred Sites.\n+ Heals friendly units\n- Slow movement speed",
+  "traits": {
+   "en": [
+    "+ Heals friendly units",
+    "- Slow movement speed"
+   ],
+   "de": [
+    "+ Heilt verbündete Einheiten",
+    "- Niedrige Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
    "Religious"
   ],
@@ -23091,6 +27767,7 @@ export const units = [
    "gold": 150,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 150,
    "popcap": 1,
    "time": 30
@@ -23110,6 +27787,7 @@ export const units = [
      "gold": 150,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 150,
      "popcap": 1,
      "time": 30
@@ -23119,7 +27797,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -23133,6 +27815,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/shaolin-monk-3.png",
   "description": "Monk with strong combat capabilities.\n+ Strong against ranged units \n+ Can heal themselves\n- Cannot heal others",
+  "traits": {
+   "en": [
+    "+ Strong against ranged units",
+    "+ Can heal themselves",
+    "- Cannot heal others"
+   ],
+   "de": [
+    "+ Effektiv gegen Fernkampfeinheiten",
+    "+ Kann sich selbst heilen",
+    "- Kann andere nicht heilen"
+   ]
+  },
   "displayClasses": [
    "Battle Monk"
   ],
@@ -23155,6 +27849,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 200,
    "popcap": 1,
    "time": 20
@@ -23184,6 +27879,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 200,
      "popcap": 1,
      "time": 20
@@ -23203,7 +27899,116 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
+   "formation": false
+  }
+ },
+ {
+  "id": "shield-maiden",
+  "name": "Shield Maiden",
+  "unique": true,
+  "civs": [
+   "vik"
+  ],
+  "minAge": 2,
+  "icon": "https://data.aoe4world.com/images/units/shield-maiden-2.png",
+  "description": "Heavy ranged unit that has +2 damage and +25% move speed when near allied buildings. \n+ High armor\n+ High health\n+ Provides +2 armor to nearby Villagers\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ High armor",
+    "+ High health",
+    "+ Provides +2 armor to nearby Villagers",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Starke Gesundheit",
+    "+ Gewährt Dorfbewohnern in der Nähe +2 Rüstung",
+    "- Konter: Reiter"
+   ]
+  },
+  "displayClasses": [
+   "Heavy Ranged Infantry"
+  ],
+  "classes": [
+   "heavy",
+   "infantry",
+   "infantry_light",
+   "military",
+   "ranged",
+   "ranged_infantry"
+  ],
+  "category": "fernkampf",
+  "hp": 100,
+  "armor": {
+   "melee": 2,
+   "ranged": 3
+  },
+  "movement": 1,
+  "costs": {
+   "food": 90,
+   "wood": 0,
+   "gold": 40,
+   "stone": 0,
+   "oliveoil": 0,
+   "silver": 0,
+   "total": 130,
+   "popcap": 1,
+   "time": 13
+  },
+  "weapons": [
+   {
+    "name": "Javelin",
+    "type": "ranged",
+    "damage": 8,
+    "speed": 2.125,
+    "range": 5,
+    "burst": false,
+    "modifiers": []
+   }
+  ],
+  "ages": {
+   "2": {
+    "hp": 100,
+    "armor": {
+     "melee": 2,
+     "ranged": 3
+    },
+    "movement": 1,
+    "costs": {
+     "food": 90,
+     "wood": 0,
+     "gold": 40,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 130,
+     "popcap": 1,
+     "time": 13
+    },
+    "weapons": [
+     {
+      "name": "Javelin",
+      "type": "ranged",
+      "damage": 8,
+      "speed": 2.125,
+      "range": 5,
+      "burst": false,
+      "modifiers": []
+     }
+    ]
+   }
+  },
+  "flags": {
+   "splash": false,
+   "scatter": false,
+   "kamikaze": false,
+   "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -23217,6 +28022,19 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/shinobi-2.png",
   "description": "Melee infantry that specializes in scouting, sabotage, and assassination.\n+ Disguise as enemy Villagers\n+ Bonus damage vs. melee\n+ Health regeneration\n- Capital Town Centers, Outposts, and Scouts can spot disguises\n\nHeals passively.",
+  "traits": {
+   "en": [
+    "+ Disguise as enemy Villagers",
+    "+ Bonus damage vs. melee",
+    "+ Health regeneration",
+    "- Capital Town Centers, Outposts, and Scouts can spot disguises"
+   ],
+   "de": [
+    "+ Kann sich als feindliche Dorfbewohner verkleiden",
+    "+ Bonusschaden gegen Nahkampf",
+    "+ Gesundheitsregeneration"
+   ]
+  },
   "displayClasses": [
    "Light Melee Infantry"
   ],
@@ -23240,6 +28058,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 1,
    "time": 20
@@ -23279,6 +28098,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 20
@@ -23308,7 +28128,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -23322,6 +28146,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/shinto-priest-3.png",
   "description": "Support unit with unique privileges to hold and deposit Yorishiro into buildings. Can pick up Relics, convert enemy units, and capture Sacred Sites.\n+ Yorishiro provide unique bonuses\n+ Heals friendly units\n- Slow move speed",
+  "traits": {
+   "en": [
+    "+ Yorishiro provide unique bonuses",
+    "+ Heals friendly units",
+    "- Slow move speed"
+   ],
+   "de": [
+    "+ Yorishiro bieten einzigartige Boni",
+    "+ Heilt befreundete Einheiten",
+    "- Bewegt sich langsam"
+   ]
+  },
   "displayClasses": [
    "Religious"
   ],
@@ -23342,6 +28178,7 @@ export const units = [
    "gold": 150,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 150,
    "popcap": 1,
    "time": 30
@@ -23361,6 +28198,7 @@ export const units = [
      "gold": 150,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 150,
      "popcap": 1,
      "time": 30
@@ -23370,7 +28208,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -23397,6 +28239,7 @@ export const units = [
    "od",
    "ot",
    "ru",
+   "sco",
    "sen",
    "tug",
    "zx"
@@ -23404,6 +28247,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/siege-tower-3.png",
   "description": "Tall infantry transport with no combat capability. Allows garrisoned infantry to be unloaded directly onto Stone Walls.\n+ High ranged armor\n- Cannot attack\n- Slow movement speed",
+  "traits": {
+   "en": [
+    "+ High ranged armor",
+    "- Cannot attack",
+    "- Slow movement speed"
+   ],
+   "de": [
+    "+ Starke Fernkampfrüstung",
+    "- Kann nicht angreifen",
+    "- Niedrige Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
    "Siege"
   ],
@@ -23417,6 +28272,10 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 95
+  },
   "movement": 0.8125,
   "costs": {
    "food": 0,
@@ -23424,6 +28283,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 125,
    "popcap": 1,
    "time": 30
@@ -23443,16 +28303,25 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 125,
      "popcap": 1,
      "time": 30
     },
-    "weapons": []
+    "weapons": [],
+    "resistance": {
+     "melee": 0,
+     "ranged": 95
+    }
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -23466,7 +28335,21 @@ export const units = [
   ],
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/sipahi-2.png",
-  "description": "Fast cavalry effective at raiding, flanking, and countering ranged units. Can gain attack speed at the cost of melee defense.\n+ High movement speed\n+ Strong against ranged units\n- Weak against melee units\n- Countered by Spearmen\n\nMercenary that can be purchased per 3 units for a total of 450 Olive Oil.\n\nThis Mercenary can only be purchased on Mercenary Houses built near a neutral Trade Post that list this unit. The chance of this unit being available on a Trade Post is 20%.",
+  "description": "Fast cavalry effective at raiding, flanking, and countering ranged units. Can gain attack speed at the cost of melee defense.\n+ High movement speed\n+ Strong against ranged units\n- Weak against melee units\n- Countered by Spearmen\n\nMercenary that can be purchased per 3 units for a total of 465 Olive Oil.\n\nThis Mercenary can only be purchased on Mercenary Houses built near a neutral Trade Post that list this unit. The chance of this unit being available on a Trade Post is 20%.",
+  "traits": {
+   "en": [
+    "+ High movement speed",
+    "+ Strong against ranged units",
+    "- Weak against melee units",
+    "- Countered by Spearmen"
+   ],
+   "de": [
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "+ Stark gegen Fernkampfeinheiten",
+    "- Schwach gegen Nahkampfeinheiten",
+    "- Konter: Speerkämpfer"
+   ]
+  },
   "displayClasses": [
    "Light Melee Cavalry"
   ],
@@ -23489,8 +28372,9 @@ export const units = [
    "wood": 0,
    "gold": 0,
    "stone": 0,
-   "oliveoil": 150,
-   "total": 150,
+   "oliveoil": 155,
+   "silver": 0,
+   "total": 155,
    "popcap": 1,
    "time": 80
   },
@@ -23500,7 +28384,7 @@ export const units = [
     "type": "melee",
     "damage": 12,
     "speed": 1.75,
-    "range": 0.75,
+    "range": 0.6,
     "burst": false,
     "modifiers": [
      {
@@ -23537,8 +28421,9 @@ export const units = [
      "wood": 0,
      "gold": 0,
      "stone": 0,
-     "oliveoil": 150,
-     "total": 150,
+     "oliveoil": 155,
+     "silver": 0,
+     "total": 155,
      "popcap": 1,
      "time": 80
     },
@@ -23548,7 +28433,7 @@ export const units = [
       "type": "melee",
       "damage": 12,
       "speed": 1.75,
-      "range": 0.75,
+      "range": 0.6,
       "burst": false,
       "modifiers": [
        {
@@ -23585,8 +28470,9 @@ export const units = [
      "wood": 0,
      "gold": 0,
      "stone": 0,
-     "oliveoil": 150,
-     "total": 150,
+     "oliveoil": 155,
+     "silver": 0,
+     "total": 155,
      "popcap": 1,
      "time": 80
     },
@@ -23596,7 +28482,7 @@ export const units = [
       "type": "melee",
       "damage": 15,
       "speed": 1.75,
-      "range": 0.75,
+      "range": 0.6,
       "burst": false,
       "modifiers": [
        {
@@ -23633,8 +28519,9 @@ export const units = [
      "wood": 0,
      "gold": 0,
      "stone": 0,
-     "oliveoil": 150,
-     "total": 150,
+     "oliveoil": 155,
+     "silver": 0,
+     "total": 155,
      "popcap": 1,
      "time": 80
     },
@@ -23644,7 +28531,7 @@ export const units = [
       "type": "melee",
       "damage": 18,
       "speed": 1.75,
-      "range": 0.75,
+      "range": 0.6,
       "burst": false,
       "modifiers": [
        {
@@ -23672,7 +28559,175 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
+   "formation": false
+  }
+ },
+ {
+  "id": "sk-ne-crossbowmen",
+  "name": "Skåne Crossbowmen",
+  "unique": true,
+  "civs": [
+   "vik"
+  ],
+  "minAge": 3,
+  "icon": "https://data.aoe4world.com/images/units/sk-ne-crossbowmen-1.png",
+  "description": "High damage ranged unit best against heavy targets. Lower cost but with reduced damage and health. \n+ Anti-heavy specialist\n- Low health\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ Anti-heavy specialist",
+    "- Low health",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Spezialeinheit gegen schwere Einheiten",
+    "- Niedrige Gesundheit",
+    "- Konter: Reiter"
+   ]
+  },
+  "displayClasses": [
+   "Light Ranged Infantry"
+  ],
+  "classes": [
+   "crossbowman",
+   "infantry",
+   "infantry_light",
+   "military",
+   "ranged",
+   "ranged_infantry"
+  ],
+  "category": "fernkampf",
+  "hp": 75,
+  "armor": {
+   "melee": 0,
+   "ranged": 0
+  },
+  "movement": 1.125,
+  "costs": {
+   "food": 75,
+   "wood": 0,
+   "gold": 30,
+   "stone": 0,
+   "oliveoil": 0,
+   "silver": 0,
+   "total": 105,
+   "popcap": 1,
+   "time": 2
+  },
+  "weapons": [
+   {
+    "name": "Crossbow",
+    "type": "ranged",
+    "damage": 9,
+    "speed": 2.125,
+    "range": 5,
+    "burst": false,
+    "modifiers": [
+     {
+      "value": 9,
+      "property": "rangedAttack",
+      "groups": [
+       [
+        "heavy"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "ages": {
+   "3": {
+    "hp": 75,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.125,
+    "costs": {
+     "food": 75,
+     "wood": 0,
+     "gold": 30,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 105,
+     "popcap": 1,
+     "time": 2
+    },
+    "weapons": [
+     {
+      "name": "Crossbow",
+      "type": "ranged",
+      "damage": 9,
+      "speed": 2.125,
+      "range": 5,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 9,
+        "property": "rangedAttack",
+        "groups": [
+         [
+          "heavy"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "4": {
+    "hp": 85,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.125,
+    "costs": {
+     "food": 75,
+     "wood": 0,
+     "gold": 30,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 105,
+     "popcap": 1,
+     "time": 19.5
+    },
+    "weapons": [
+     {
+      "name": "Crossbow",
+      "type": "ranged",
+      "damage": 12,
+      "speed": 2.125,
+      "range": 5,
+      "burst": false,
+      "modifiers": [
+       {
+        "value": 11,
+        "property": "rangedAttack",
+        "groups": [
+         [
+          "heavy"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "flags": {
+   "splash": false,
+   "scatter": false,
+   "kamikaze": false,
+   "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -23686,6 +28741,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/sofa-2.png",
   "description": "Cheaper heavy cavalry for reduced health and armor.\n+ High movement speed\n+ Cheaper cost\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ High movement speed",
+    "+ Cheaper cost",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "+ Günstigere Kosten",
+    "+ Stark im Nahkampf",
+    "- Konter: Speerkämpfer und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -23710,6 +28779,7 @@ export const units = [
    "gold": 60,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 180,
    "popcap": 1,
    "time": 26
@@ -23749,6 +28819,7 @@ export const units = [
      "gold": 60,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 180,
      "popcap": 1,
      "time": 26
@@ -23788,6 +28859,7 @@ export const units = [
      "gold": 60,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 180,
      "popcap": 1,
      "time": 26
@@ -23827,6 +28899,7 @@ export const units = [
      "gold": 60,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 180,
      "popcap": 1,
      "time": 26
@@ -23856,7 +28929,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -23888,6 +28965,20 @@ export const units = [
   "minAge": 1,
   "icon": "https://data.aoe4world.com/images/units/spearman-1.png",
   "description": "Infantry best used against mounted units.\n+ Anti-cavalry specialist\n+ Additional damage against Elephants\n- Weak against heavy infantry\n- Countered by Archers",
+  "traits": {
+   "en": [
+    "+ Anti-cavalry specialist",
+    "+ Additional damage against Elephants",
+    "- Weak against heavy infantry",
+    "- Countered by Archers"
+   ],
+   "de": [
+    "+ Anti-Kavallerie-Spezialeinheit",
+    "+ Zusätzlicher Schaden bei Elefanten",
+    "- Schwach gegen schwere Infanterie",
+    "- Konter: Bogenschützen"
+   ]
+  },
   "displayClasses": [
    "Light Melee Infantry"
   ],
@@ -23913,6 +29004,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 80,
    "popcap": 1,
    "time": 15
@@ -23972,6 +29064,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 80,
      "popcap": 1,
      "time": 15
@@ -24031,6 +29124,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 80,
      "popcap": 1,
      "time": 15
@@ -24090,6 +29184,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 80,
      "popcap": 1,
      "time": 15
@@ -24149,6 +29244,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 80,
      "popcap": 1,
      "time": 15
@@ -24198,7 +29294,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": true,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -24209,9 +29309,23 @@ export const units = [
   "civs": [
    "sen"
   ],
-  "minAge": 1,
+  "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/spearman-levy-1.png",
   "description": "Infantry best used against mounted units.\n+ Anti-cavalry specialist\n+ Additional damage against Elephants\n- Weak against heavy infantry\n- Countered by Archers",
+  "traits": {
+   "en": [
+    "+ Anti-cavalry specialist",
+    "+ Additional damage against Elephants",
+    "- Weak against heavy infantry",
+    "- Countered by Archers"
+   ],
+   "de": [
+    "+ Anti-Kavallerie-Spezialeinheit",
+    "+ Zusätzlicher Schaden bei Elefanten",
+    "- Schwach gegen schwere Infanterie",
+    "- Konter: Bogenschützen"
+   ]
+  },
   "displayClasses": [
    "Light Melee Infantry"
   ],
@@ -24237,6 +29351,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 1,
    "time": 0
@@ -24283,7 +29398,7 @@ export const units = [
    }
   ],
   "ages": {
-   "1": {
+   "2": {
     "hp": 80,
     "armor": {
      "melee": 0,
@@ -24296,6 +29411,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 0
@@ -24345,7 +29461,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": true,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -24373,12 +29493,26 @@ export const units = [
    "od",
    "ot",
    "ru",
+   "sco",
    "sen",
+   "vik",
    "zx"
   ],
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/springald-3.png",
   "description": "Anti-unit siege weapon. Fires bolts that pierce multiple units.\n+ Does not require setup to fire\n+ Bonus damage vs. melee infantry\n- Trivial damage vs. buildings",
+  "traits": {
+   "en": [
+    "+ Does not require setup to fire",
+    "+ Bonus damage vs. melee infantry",
+    "- Trivial damage vs. buildings"
+   ],
+   "de": [
+    "+ Muss zum Abfeuern nicht erst aufgebaut werden",
+    "+ Bonusschaden gegen Nahkampfinfanterie",
+    "- Minimaler Schaden gegen Gebäude"
+   ]
+  },
   "displayClasses": [
    "Siege"
   ],
@@ -24392,6 +29526,10 @@ export const units = [
    "melee": 3,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 55
+  },
   "movement": 0.875,
   "costs": {
    "food": 0,
@@ -24399,6 +29537,7 @@ export const units = [
    "gold": 100,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 250,
    "popcap": 2,
    "time": 20
@@ -24449,6 +29588,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 250,
      "popcap": 2,
      "time": 20
@@ -24484,12 +29624,20 @@ export const units = [
        }
       ]
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 55
+    }
    }
   },
   "flags": {
-   "splash": false,
+   "splash": true,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -24504,8 +29652,20 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/streltsy-4.png",
   "description": "Most powerful ranged infantry with reasonable melee capabilities. Increased attack speed while stationary.\n+ High damage\n+ Lower cost than Handcannoneer\n- Slow movement speed\n\nMercenary that can be purchased per 3 units for a total of 720 Olive Oil.\n\nRequires the Western Mercenary Contract.",
+  "traits": {
+   "en": [
+    "+ High damage",
+    "+ Lower cost than Handcannoneer",
+    "- Slow movement speed"
+   ],
+   "de": [
+    "+ Hoher Schaden",
+    "+ Kostengünstiger als Handrohrschütze",
+    "- Niedrige Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
-   "Ranged Gunpowder Infantry"
+   "Medium Gunpowder Infantry"
   ],
   "classes": [
    "gunpowder",
@@ -24528,6 +29688,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 240,
+   "silver": 0,
    "total": 240,
    "popcap": 1,
    "time": 90
@@ -24557,6 +29718,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 240,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 90
@@ -24576,7 +29738,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -24590,6 +29756,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/sultans-elite-tower-elephant-3.png",
   "description": "Powerful ranged cavalry that can fire while moving.\n+ High health\n+ Mounted with Handcannoneers\n+ Capable of attacking Stone Walls\n- Slow movement speed",
+  "traits": {
+   "en": [
+    "+ High health",
+    "+ Mounted with Handcannoneers",
+    "+ Capable of attacking Stone Walls",
+    "- Slow movement speed"
+   ],
+   "de": [
+    "+ Hohe TP",
+    "+ Von starken Bogenschützen geritten",
+    "+ Kann Steinwälle angreifen",
+    "- Niedrige Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
    "Ranged Cavalry",
    "Elephant"
@@ -24617,6 +29797,7 @@ export const units = [
    "gold": 600,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 1000,
    "popcap": 3,
    "time": 200
@@ -24648,7 +29829,8 @@ export const units = [
     "speed": 1.625,
     "range": 5,
     "burst": false,
-    "modifiers": []
+    "modifiers": [],
+    "burstCount": 2
    }
   ],
   "ages": {
@@ -24665,6 +29847,7 @@ export const units = [
      "gold": 600,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 1000,
      "popcap": 3,
      "time": 200
@@ -24696,14 +29879,19 @@ export const units = [
       "speed": 1.625,
       "range": 5,
       "burst": false,
-      "modifiers": []
+      "modifiers": [],
+      "burstCount": 2
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -24717,6 +29905,18 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/szlachta-cavalry-4.png",
   "description": "Expensive cavalry with high damage and ranged armor. Slows enemy's attack speed when attacking.\n+ Heavy armor\n+ Strong versus Light Infantry\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong versus Light Infantry",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark gegen leichte Infanterie",
+    "- Konter: Speerkämpfer und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -24744,6 +29944,7 @@ export const units = [
    "gold": 120,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 300,
    "popcap": 1,
    "time": 40
@@ -24804,6 +30005,7 @@ export const units = [
      "gold": 120,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 300,
      "popcap": 1,
      "time": 40
@@ -24854,7 +30056,118 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
+   "formation": false
+  }
+ },
+ {
+  "id": "tacksman",
+  "name": "Tacksman",
+  "unique": true,
+  "civs": [
+   "sco"
+  ],
+  "minAge": 4,
+  "icon": "https://data.aoe4world.com/images/units/tacksman-4.png",
+  "description": "Powerful all-purpose ranged infantry that enhances nearby Highland Warrior damage.\n+ High damage\n- High cost\n- Slow movement speed\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ High damage",
+    "- High cost",
+    "- Slow movement speed",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Hoher Schaden",
+    "- Hohe Kosten",
+    "- Langsame Bewegungsgeschwindigkeit",
+    "- Konter: Reiter"
+   ]
+  },
+  "displayClasses": [
+   "Medium Gunpowder Infantry",
+   "Highland Warrior"
+  ],
+  "classes": [
+   "gunpowder",
+   "handcannon",
+   "infantry",
+   "military",
+   "ranged",
+   "ranged_infantry"
+  ],
+  "category": "fernkampf",
+  "hp": 130,
+  "armor": {
+   "melee": 0,
+   "ranged": 0
+  },
+  "movement": 1.125,
+  "costs": {
+   "food": 160,
+   "wood": 0,
+   "gold": 90,
+   "stone": 0,
+   "oliveoil": 0,
+   "silver": 0,
+   "total": 250,
+   "popcap": 1,
+   "time": 35
+  },
+  "weapons": [
+   {
+    "name": "Heron Butt Musket",
+    "type": "ranged",
+    "damage": 38,
+    "speed": 2.125,
+    "range": 4,
+    "burst": false,
+    "modifiers": []
+   }
+  ],
+  "ages": {
+   "4": {
+    "hp": 130,
+    "armor": {
+     "melee": 0,
+     "ranged": 0
+    },
+    "movement": 1.125,
+    "costs": {
+     "food": 160,
+     "wood": 0,
+     "gold": 90,
+     "stone": 0,
+     "oliveoil": 0,
+     "silver": 0,
+     "total": 250,
+     "popcap": 1,
+     "time": 35
+    },
+    "weapons": [
+     {
+      "name": "Heron Butt Musket",
+      "type": "ranged",
+      "damage": 38,
+      "speed": 2.125,
+      "range": 4,
+      "burst": false,
+      "modifiers": []
+     }
+    ]
+   }
+  },
+  "flags": {
+   "splash": false,
+   "scatter": false,
+   "kamikaze": false,
+   "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -24868,8 +30181,22 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/tanegashima-ashigaru-3.png",
   "description": "Powerful ranged infantry that is effective against armored units.\n+ High damage\n- High cost\n- Slow movement speed\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ High damage",
+    "- High cost",
+    "- Slow movement speed",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Hoher Schaden",
+    "- Hohe Kosten",
+    "- Langsame Bewegungsgeschwindigkeit",
+    "- Konter durch Reiter"
+   ]
+  },
   "displayClasses": [
-   "Ranged Gunpowder Infantry"
+   "Medium Gunpowder Infantry"
   ],
   "classes": [
    "gunpowder",
@@ -24892,6 +30219,7 @@ export const units = [
    "gold": 70,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 140,
    "popcap": 1,
    "time": 24
@@ -24931,6 +30259,7 @@ export const units = [
      "gold": 70,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 140,
      "popcap": 1,
      "time": 24
@@ -24970,6 +30299,7 @@ export const units = [
      "gold": 70,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 140,
      "popcap": 1,
      "time": 24
@@ -24999,7 +30329,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -25013,8 +30347,22 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/tanegashima-ashigaru-levy-3.png",
   "description": "Powerful ranged infantry that is effective against armored units.\n+ High damage\n- High cost\n- Slow movement speed\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ High damage",
+    "- High cost",
+    "- Slow movement speed",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Hoher Schaden",
+    "- Hohe Kosten",
+    "- Langsame Bewegungsgeschwindigkeit",
+    "- Konter durch Reiter"
+   ]
+  },
   "displayClasses": [
-   "Ranged Gunpowder Infantry"
+   "Medium Gunpowder Infantry"
   ],
   "classes": [
    "gunpowder",
@@ -25037,6 +30385,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 1,
    "time": 0
@@ -25076,6 +30425,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 0
@@ -25105,7 +30455,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -25119,6 +30473,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/templar-brother-3.png",
   "description": "Expensive cavalry with high damage and melee armor. Effective against melee units.\n+ Heavy armor\n+ Strong in melee combat\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Strong in melee combat",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Stark im Nahkampf",
+    "- Wird von Speerkämpfern und Armbrustschützen gekontert."
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -25146,6 +30512,7 @@ export const units = [
    "gold": 140,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 260,
    "popcap": 1,
    "time": 38
@@ -25184,6 +30551,7 @@ export const units = [
      "gold": 140,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 260,
      "popcap": 1,
      "time": 38
@@ -25222,6 +30590,7 @@ export const units = [
      "gold": 140,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 260,
      "popcap": 1,
      "time": 38
@@ -25250,7 +30619,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -25264,6 +30637,18 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/teutonic-knight-4.png",
   "description": "Extremely powerful and Expensive Heavy Infantry. Lowers the armor of nearby enemy units. Becomes more powerful after defeating an enemy.\n+ Excellent in melee combat\n- Weak to Crossbowmen\n- Low Mobility",
+  "traits": {
+   "en": [
+    "+ Excellent in melee combat",
+    "- Weak to Crossbowmen",
+    "- Low Mobility"
+   ],
+   "de": [
+    "+ Hervorragend im Nahkampf",
+    "- Schwach gegen Armbrustschützen",
+    "- Geringe Mobilität"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -25289,6 +30674,7 @@ export const units = [
    "gold": 100,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 180,
    "popcap": 1,
    "time": 28
@@ -25318,6 +30704,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 180,
      "popcap": 1,
      "time": 28
@@ -25337,7 +30724,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -25351,6 +30742,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/torguud-2.png",
   "description": "Expensive cavalry with high health and melee armor. Effective against melee units. Protects the Khan when nearby by redirecting damage to themselves and can heal the Khan while out of combat. \n+ Heavy armor\n+ High Health\n+ Automatically improves with each Age\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ High Health",
+    "+ Automatically improves with each Age",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Hohe Gesundheit",
+    "+ Verbessert sich automatisch mit jedem Zeitalter",
+    "- Konter: Speerkämpfer und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -25366,7 +30771,7 @@ export const units = [
    "military_cavalry"
   ],
   "category": "kavallerie",
-  "hp": 220,
+  "hp": 200,
   "armor": {
    "melee": 3,
    "ranged": 3
@@ -25378,6 +30783,7 @@ export const units = [
    "gold": 0,
    "stone": 100,
    "oliveoil": 0,
+   "silver": 0,
    "total": 175,
    "popcap": 1,
    "time": 60
@@ -25404,7 +30810,7 @@ export const units = [
   ],
   "ages": {
    "2": {
-    "hp": 220,
+    "hp": 200,
     "armor": {
      "melee": 3,
      "ranged": 3
@@ -25416,6 +30822,7 @@ export const units = [
      "gold": 0,
      "stone": 100,
      "oliveoil": 0,
+     "silver": 0,
      "total": 175,
      "popcap": 1,
      "time": 60
@@ -25442,7 +30849,7 @@ export const units = [
     ]
    },
    "3": {
-    "hp": 260,
+    "hp": 240,
     "armor": {
      "melee": 4,
      "ranged": 4
@@ -25454,6 +30861,7 @@ export const units = [
      "gold": 0,
      "stone": 100,
      "oliveoil": 0,
+     "silver": 0,
      "total": 175,
      "popcap": 1,
      "time": 45
@@ -25480,7 +30888,7 @@ export const units = [
     ]
    },
    "4": {
-    "hp": 300,
+    "hp": 280,
     "armor": {
      "melee": 5,
      "ranged": 5
@@ -25492,6 +30900,7 @@ export const units = [
      "gold": 0,
      "stone": 100,
      "oliveoil": 0,
+     "silver": 0,
      "total": 175,
      "popcap": 1,
      "time": 35
@@ -25520,7 +30929,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -25535,6 +30948,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/tower-elephant-4.png",
   "description": "Powerful ranged cavalry that can fire while moving.\n+ High health\n+ Mounted with powerful Archers\n+ Capable of attacking Stone Walls\n- Slow movement speed\n\nMercenary that can be purchased for 1000 Olive Oil.\n\nRequires the Eastern Mercenary Contract.",
+  "traits": {
+   "en": [
+    "+ High health",
+    "+ Mounted with powerful Archers",
+    "+ Capable of attacking Stone Walls",
+    "- Slow movement speed"
+   ],
+   "de": [
+    "+ Hohe TP",
+    "+ Von starken Bogenschützen geritten",
+    "+ Kann Steinmauern angreifen",
+    "- Niedrige Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
    "Ranged Cavalry",
    "Elephant"
@@ -25561,6 +30988,7 @@ export const units = [
    "gold": 600,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 1000,
    "popcap": 3,
    "time": 60
@@ -25593,25 +31021,6 @@ export const units = [
     "range": 5,
     "burst": false,
     "modifiers": []
-   },
-   {
-    "name": "Crossbow",
-    "type": "ranged",
-    "damage": 15,
-    "speed": 1.375,
-    "range": 5,
-    "burst": false,
-    "modifiers": [
-     {
-      "value": 12,
-      "property": "rangedAttack",
-      "groups": [
-       [
-        "heavy"
-       ]
-      ]
-     }
-    ]
    }
   ],
   "ages": {
@@ -25628,6 +31037,7 @@ export const units = [
      "gold": 600,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 1000,
      "popcap": 3,
      "time": 60
@@ -25660,25 +31070,6 @@ export const units = [
       "range": 5,
       "burst": false,
       "modifiers": []
-     },
-     {
-      "name": "Crossbow",
-      "type": "ranged",
-      "damage": 15,
-      "speed": 1.375,
-      "range": 5,
-      "burst": false,
-      "modifiers": [
-       {
-        "value": 12,
-        "property": "rangedAttack",
-        "groups": [
-         [
-          "heavy"
-         ]
-        ]
-       }
-      ]
      }
     ]
    },
@@ -25695,6 +31086,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 1000,
+     "silver": 0,
      "total": 1000,
      "popcap": 3,
      "time": 130
@@ -25727,32 +31119,17 @@ export const units = [
       "range": 5,
       "burst": false,
       "modifiers": []
-     },
-     {
-      "name": "Crossbow",
-      "type": "ranged",
-      "damage": 15,
-      "speed": 1.375,
-      "range": 5,
-      "burst": false,
-      "modifiers": [
-       {
-        "value": 12,
-        "property": "rangedAttack",
-        "groups": [
-         [
-          "heavy"
-         ]
-        ]
-       }
-      ]
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -25766,6 +31143,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/tower-of-the-sultan-3.png",
   "description": "Massive infantry transport effective against buildings and walls. Move speed increases for each unit garrisoned inside.\n+ Fires arrows\n+ High ranged armor\n+ High health\n- Slow move speed when empty",
+  "traits": {
+   "en": [
+    "+ Fires arrows",
+    "+ High ranged armor",
+    "+ High health",
+    "- Slow move speed when empty"
+   ],
+   "de": [
+    "+ Feuert Pfeile",
+    "+ Hohe Fernkampfpanzerung",
+    "+ Hohe Gesundheit",
+    "- Langsam, wenn niemand einquartiert ist"
+   ]
+  },
   "displayClasses": [
    "Siege"
   ],
@@ -25779,6 +31170,10 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 95
+  },
   "movement": 0.5,
   "costs": {
    "food": 0,
@@ -25786,6 +31181,7 @@ export const units = [
    "gold": 350,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 1000,
    "popcap": 3,
    "time": 140
@@ -25805,16 +31201,25 @@ export const units = [
      "gold": 350,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 1000,
      "popcap": 3,
      "time": 140
     },
-    "weapons": []
+    "weapons": [],
+    "resistance": {
+     "melee": 0,
+     "ranged": 95
+    }
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -25830,6 +31235,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/traction-trebuchet-3.png",
   "description": "Powerful siege engine effective at destroying buildings and walls over a long distance.\n+ Bonus damage vs buildings\n+ High mobility\n- Must be set up to fire\n- Inaccurate against units",
+  "traits": {
+   "en": [
+    "+ Bonus damage vs buildings",
+    "+ High mobility",
+    "- Must be set up to fire",
+    "- Inaccurate against units"
+   ],
+   "de": [
+    "+ Bonusschaden gegen Gebäude",
+    "+ Sehr beweglich",
+    "- Muss vor dem Einsatz aufgebaut werden",
+    "- Ungenau gegen Einheiten"
+   ]
+  },
   "displayClasses": [
    "Siege"
   ],
@@ -25843,6 +31262,10 @@ export const units = [
    "melee": 0,
    "ranged": 0
   },
+  "resistance": {
+   "melee": 0,
+   "ranged": 80
+  },
   "movement": 0.875,
   "costs": {
    "food": 0,
@@ -25850,6 +31273,7 @@ export const units = [
    "gold": 100,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 400,
    "popcap": 2,
    "time": 30
@@ -25899,6 +31323,7 @@ export const units = [
      "gold": 100,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 400,
      "popcap": 2,
      "time": 30
@@ -25933,12 +31358,20 @@ export const units = [
        }
       ]
      }
-    ]
+    ],
+    "resistance": {
+     "melee": 0,
+     "ranged": 80
+    }
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -25952,6 +31385,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/uma-bannerman-2.png",
   "description": "Mounted Samurai with an aura that increases damage of cavalry. Comes with the Deflective Armor ability that periodically blocks attacks.\n+ Banner drops on death\n+ Fast move speed\n+ Heavy armor\n- Countered by Spearmen and Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Banner drops on death",
+    "+ Fast move speed",
+    "+ Heavy armor",
+    "- Countered by Spearmen and Crossbowmen"
+   ],
+   "de": [
+    "+ Banner fällt bei Tod",
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "+ Schwere Rüstung",
+    "- Konter: Speerkämpfer und Armbrustschützen"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry"
   ],
@@ -25979,6 +31426,7 @@ export const units = [
    "gold": 110,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 250,
    "popcap": 1,
    "time": 15
@@ -26017,6 +31465,7 @@ export const units = [
      "gold": 110,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 250,
      "popcap": 1,
      "time": 15
@@ -26045,7 +31494,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -26060,6 +31513,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/varangian-guard-3.png",
   "description": "Tough infantry with good damage. Can use Berserking to increase damage for reduced armor.\n+ Heavy armor\n+ Increases armor of Transports\n+ Disembarking from Transport Ships grants move speed\n+ Increased armor near allied Wonders\n- Slow move speed\n- Countered by Crossbowmen",
+  "traits": {
+   "en": [
+    "+ Heavy armor",
+    "+ Increases armor of Transports",
+    "+ Disembarking from Transport Ships grants move speed",
+    "+ Increased armor near allied Wonders"
+   ],
+   "de": [
+    "+ Schwere Rüstung",
+    "+ Erhöht die Rüstung von Transportmitteln",
+    "+ Größere Bewegungsgeschwindigkeit nach Landung mit Transportschiffen",
+    "+ Erhöhte Rüstung in der Nähe von Weltwundern Verbündeter"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry",
    "Heavy Melee Varangian Infantry"
@@ -26074,7 +31541,7 @@ export const units = [
    "military"
   ],
   "category": "infanterie",
-  "hp": 120,
+  "hp": 115,
   "armor": {
    "melee": 4,
    "ranged": 2
@@ -26086,6 +31553,7 @@ export const units = [
    "gold": 40,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 120,
    "popcap": 1,
    "time": 25
@@ -26099,31 +31567,11 @@ export const units = [
     "range": 0.295,
     "burst": false,
     "modifiers": []
-   },
-   {
-    "name": "Rhomphaia",
-    "type": "melee",
-    "damage": 11,
-    "speed": 1.375,
-    "range": 0.295,
-    "burst": false,
-    "modifiers": [
-     {
-      "value": 3,
-      "property": "meleeAttack",
-      "groups": [
-       [
-        "infantry",
-        "light"
-       ]
-      ]
-     }
-    ]
    }
   ],
   "ages": {
    "2": {
-    "hp": 120,
+    "hp": 115,
     "armor": {
      "melee": 4,
      "ranged": 2
@@ -26135,6 +31583,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 25
@@ -26148,26 +31597,6 @@ export const units = [
       "range": 0.295,
       "burst": false,
       "modifiers": []
-     },
-     {
-      "name": "Rhomphaia",
-      "type": "melee",
-      "damage": 11,
-      "speed": 1.375,
-      "range": 0.295,
-      "burst": false,
-      "modifiers": [
-       {
-        "value": 3,
-        "property": "meleeAttack",
-        "groups": [
-         [
-          "infantry",
-          "light"
-         ]
-        ]
-       }
-      ]
      }
     ]
    },
@@ -26184,6 +31613,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 22.5
@@ -26213,6 +31643,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 22.5
@@ -26232,7 +31663,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": true,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -26246,6 +31681,16 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/venetian-galley-4.png",
   "description": "Large oared vessel with a long range forward mounted Trebuchet.\n+ Long Range\n+ Anti-structure specialist",
+  "traits": {
+   "en": [
+    "+ Long Range",
+    "+ Anti-structure specialist"
+   ],
+   "de": [
+    "+ Hohe Reichweite",
+    "+ Effektiv gegen Gebäude"
+   ]
+  },
   "displayClasses": [
    "Trebuchet Ship"
   ],
@@ -26270,6 +31715,7 @@ export const units = [
    "gold": 300,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 660,
    "popcap": 5,
    "time": 50
@@ -26302,7 +31748,8 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 2
    }
   ],
   "ages": {
@@ -26319,6 +31766,7 @@ export const units = [
      "gold": 300,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 660,
      "popcap": 5,
      "time": 50
@@ -26351,14 +31799,19 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 2
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -26372,6 +31825,16 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/war-canoe-2.png",
   "description": "Ship equipped with broadside ballistae.\n+ Strong against Arrow Ships\n- Lower maneuverability",
+  "traits": {
+   "en": [
+    "+ Strong against Arrow Ships",
+    "- Lower maneuverability"
+   ],
+   "de": [
+    "+ Stark gegen Bogenschützenschiffe",
+    "- Schlechte Manövrierfähigkeit"
+   ]
+  },
   "displayClasses": [
    "Springald Ship"
   ],
@@ -26396,6 +31859,7 @@ export const units = [
    "gold": 30,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 340,
    "popcap": 3,
    "time": 30
@@ -26445,6 +31909,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 340,
      "popcap": 3,
      "time": 30
@@ -26484,7 +31949,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -26493,12 +31962,21 @@ export const units = [
   "name": "War Cog",
   "unique": true,
   "civs": [
-   "fr",
-   "je"
+   "fr"
   ],
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/war-cog-2.png",
   "description": "Ship equipped with broadside ballistae.\n+ Strong against Arrow Ships\n- Lower maneuverability",
+  "traits": {
+   "en": [
+    "+ Strong against Arrow Ships",
+    "- Lower maneuverability"
+   ],
+   "de": [
+    "+ Stark gegen Bogenschützenschiffe",
+    "- Schlechte Manövrierfähigkeit"
+   ]
+  },
   "displayClasses": [
    "Springald Ship"
   ],
@@ -26523,6 +32001,7 @@ export const units = [
    "gold": 30,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 305,
    "popcap": 3,
    "time": 30
@@ -26556,35 +32035,6 @@ export const units = [
       ]
      }
     ]
-   },
-   {
-    "name": "Cannon",
-    "type": "siege",
-    "damage": 40,
-    "speed": 4.125,
-    "range": 8,
-    "burst": false,
-    "modifiers": [
-     {
-      "value": 45,
-      "property": "siegeAttack",
-      "groups": [
-       [
-        "archer",
-        "ship"
-       ]
-      ]
-     },
-     {
-      "value": 80,
-      "property": "siegeAttack",
-      "groups": [
-       [
-        "building"
-       ]
-      ]
-     }
-    ]
    }
   ],
   "ages": {
@@ -26601,6 +32051,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 305,
      "popcap": 3,
      "time": 30
@@ -26634,42 +32085,17 @@ export const units = [
         ]
        }
       ]
-     },
-     {
-      "name": "Cannon",
-      "type": "siege",
-      "damage": 40,
-      "speed": 4.125,
-      "range": 8,
-      "burst": false,
-      "modifiers": [
-       {
-        "value": 45,
-        "property": "siegeAttack",
-        "groups": [
-         [
-          "archer",
-          "ship"
-         ]
-        ]
-       },
-       {
-        "value": 80,
-        "property": "siegeAttack",
-        "groups": [
-         [
-          "building"
-         ]
-        ]
-       }
-      ]
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -26685,6 +32111,20 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/war-elephant-3.png",
   "description": "Heavy cavalry effective against cavalry, siege engines, walls, and buildings.\n+ High health and armor\n+ Mounted with an advanced Spearman\n+ Capable of attacking Stone Walls\n- Slow movement speed\n\nMercenary that can be purchased for 680 Olive Oil.\n\nThis Mercenary can only be purchased on Mercenary Houses built near a neutral Trade Post that list this unit. The chance of this unit being available on a Trade Post is 20%.",
+  "traits": {
+   "en": [
+    "+ High health and armor",
+    "+ Mounted with an advanced Spearman",
+    "+ Capable of attacking Stone Walls",
+    "- Slow movement speed"
+   ],
+   "de": [
+    "+ Hohe TP und Rüstung",
+    "+ Von Speerkämpfern geritten",
+    "+ Kann Steinmauern angreifen",
+    "- Niedrige Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Cavalry",
    "Elephant"
@@ -26711,6 +32151,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 680,
+   "silver": 0,
    "total": 680,
    "popcap": 3,
    "time": 100
@@ -26798,6 +32239,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 680,
+     "silver": 0,
      "total": 680,
      "popcap": 3,
      "time": 100
@@ -26875,7 +32317,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -26895,6 +32341,16 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/war-junk-2.png",
   "description": "Ship equipped with broadside ballistae.\n+ Strong against Arrow Ships\n- Lower maneuverability",
+  "traits": {
+   "en": [
+    "+ Strong against Arrow Ships",
+    "- Lower maneuverability"
+   ],
+   "de": [
+    "+ Stark gegen Bogenschützenschiffe",
+    "- Schlechte Manövrierfähigkeit"
+   ]
+  },
   "displayClasses": [
    "Springald Ship"
   ],
@@ -26919,6 +32375,7 @@ export const units = [
    "gold": 30,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 340,
    "popcap": 3,
    "time": 30
@@ -26968,6 +32425,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 340,
      "popcap": 3,
      "time": 30
@@ -27007,7 +32465,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -27021,6 +32483,18 @@ export const units = [
   "minAge": 3,
   "icon": "https://data.aoe4world.com/images/units/warrior-monk-3.png",
   "description": "Military-minded support unit that improves combat capabilities of nearby units after it attacks. Can pick up Relics, convert enemy units, and capture Sacred Sites.\n+ Heals friendly units\n+ High utility in large armies\n- Low damage",
+  "traits": {
+   "en": [
+    "+ Heals friendly units",
+    "+ High utility in large armies",
+    "- Low damage"
+   ],
+   "de": [
+    "+ Heilt verbündete Einheiten",
+    "+ Hohe Vielseitigkeit in großen Armeen",
+    "- Geringer Schaden"
+   ]
+  },
   "displayClasses": [
    "Religious Cavalry"
   ],
@@ -27044,6 +32518,7 @@ export const units = [
    "gold": 200,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 240,
    "popcap": 1,
    "time": 35
@@ -27073,6 +32548,7 @@ export const units = [
      "gold": 200,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 240,
      "popcap": 1,
      "time": 35
@@ -27092,7 +32568,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -27106,6 +32586,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/warrior-scout-2.png",
   "description": "Fast cavalry effective at raiding, exploring the world, hunting wildlife, and herding Sheep.\n+ Increased health regeneration\n+ Increased move speed\n+ Able to see into Stealth Forests\n- Weak in combat",
+  "traits": {
+   "en": [
+    "+ Increased health regeneration",
+    "+ Increased move speed",
+    "+ Able to see into Stealth Forests",
+    "- Weak in combat"
+   ],
+   "de": [
+    "+ Erhöhte Gesundheitsregeneration",
+    "+ Erhöhte Bewegungsgeschwindigkeit",
+    "+ Kann Waldtarnung sehen",
+    "- Schwach im Kampf"
+   ]
+  },
   "displayClasses": [
    "Light Melee Cavalry"
   ],
@@ -27130,6 +32624,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 90,
    "popcap": 1,
    "time": 14
@@ -27178,6 +32673,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 14
@@ -27226,6 +32722,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 14
@@ -27283,6 +32780,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 14
@@ -27330,7 +32828,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -27339,11 +32841,22 @@ export const units = [
   "name": "Warship",
   "unique": false,
   "civs": [
-   "mac"
+   "mac",
+   "vik"
   ],
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/warship-4.png",
   "description": "Large sailed war vessel armed with broadside cannons.\n+ Anti-structure specialist\n- Low movement speed",
+  "traits": {
+   "en": [
+    "+ Anti-structure specialist",
+    "- Low movement speed"
+   ],
+   "de": [
+    "+ Effektiv gegen Gebäude",
+    "- Geringe Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
    "Warship"
   ],
@@ -27369,6 +32882,7 @@ export const units = [
    "gold": 200,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 600,
    "popcap": 5,
    "time": 45
@@ -27392,25 +32906,6 @@ export const units = [
       ]
      }
     ]
-   },
-   {
-    "name": "Chain Shot",
-    "type": "ranged",
-    "damage": 35,
-    "speed": 5.625,
-    "range": 9,
-    "burst": false,
-    "modifiers": [
-     {
-      "value": 70,
-      "property": "rangedAttack",
-      "groups": [
-       [
-        "building"
-       ]
-      ]
-     }
-    ]
    }
   ],
   "ages": {
@@ -27427,6 +32922,7 @@ export const units = [
      "gold": 200,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 600,
      "popcap": 5,
      "time": 45
@@ -27450,110 +32946,40 @@ export const units = [
         ]
        }
       ]
-     },
-     {
-      "name": "Chain Shot",
-      "type": "ranged",
-      "damage": 35,
-      "speed": 5.625,
-      "range": 9,
-      "burst": false,
-      "modifiers": [
-       {
-        "value": 70,
-        "property": "rangedAttack",
-        "groups": [
-         [
-          "building"
-         ]
-        ]
-       }
-      ]
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
-  }
- },
- {
-  "id": "wynguard-army",
-  "name": "Wynguard Army",
-  "unique": false,
-  "civs": [
-   "en",
-   "hl"
-  ],
-  "minAge": 4,
-  "icon": "https://data.aoe4world.com/images/units/wynguard-army-1.png",
-  "description": "Produces an army of 2 Spearmen, 2 Crossbowmen, and a Trebuchet.",
-  "displayClasses": [
-   "Mixed Force Army"
-  ],
-  "classes": [
-   "archer",
-   "infantry",
-   "military",
-   "ranged"
-  ],
-  "category": "support",
-  "hp": 0,
-  "armor": {
-   "melee": 0,
-   "ranged": 0
-  },
-  "movement": 0,
-  "costs": {
-   "food": 100,
-   "wood": 100,
-   "gold": 200,
-   "stone": 0,
-   "oliveoil": 0,
-   "total": 400,
-   "popcap": 6,
-   "time": 55
-  },
-  "weapons": [],
-  "ages": {
-   "4": {
-    "hp": 0,
-    "armor": {
-     "melee": 0,
-     "ranged": 0
-    },
-    "movement": 0,
-    "costs": {
-     "food": 100,
-     "wood": 100,
-     "gold": 200,
-     "stone": 0,
-     "oliveoil": 0,
-     "total": 400,
-     "popcap": 6,
-     "time": 55
-    },
-    "weapons": []
-   }
-  },
-  "flags": {
-   "splash": false,
-   "antiInfantryMelee": false,
-   "formation": true
   }
  },
  {
   "id": "wynguard-footman",
   "name": "Wynguard Footman",
-  "unique": false,
+  "unique": true,
   "civs": [
    "en"
   ],
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/wynguard-footman-4.png",
   "description": "Specialized man at arms with high health and pierce armor.\n- Slow movement\n- Countered by Crossbowmen",
+  "traits": {
+   "en": [
+    "- Slow movement",
+    "- Countered by Crossbowmen"
+   ],
+   "de": [
+    "- Langsame Bewegung",
+    "- Wird von Armbrustschützen gekontert"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -27579,6 +33005,7 @@ export const units = [
    "gold": 40,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 100,
    "popcap": 1,
    "time": 35
@@ -27618,6 +33045,7 @@ export const units = [
      "gold": 40,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 100,
      "popcap": 1,
      "time": 35
@@ -27647,136 +33075,12 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
-  }
- },
- {
-  "id": "wynguard-footmen",
-  "name": "Wynguard Footmen",
-  "unique": false,
-  "civs": [
-   "en"
-  ],
-  "minAge": 4,
-  "icon": "https://data.aoe4world.com/images/units/wynguard-footmen-1.png",
-  "description": "Produces an army of 6 Wynguard Footmen.",
-  "displayClasses": [
-   "Mixed Force Army"
-  ],
-  "classes": [
-   "archer",
-   "infantry",
-   "military",
-   "ranged"
-  ],
-  "category": "support",
-  "hp": 0,
-  "armor": {
-   "melee": 0,
-   "ranged": 0
-  },
-  "movement": 0,
-  "costs": {
-   "food": 300,
-   "wood": 0,
-   "gold": 400,
-   "stone": 0,
-   "oliveoil": 0,
-   "total": 700,
-   "popcap": 6,
-   "time": 45
-  },
-  "weapons": [],
-  "ages": {
-   "4": {
-    "hp": 0,
-    "armor": {
-     "melee": 0,
-     "ranged": 0
-    },
-    "movement": 0,
-    "costs": {
-     "food": 300,
-     "wood": 0,
-     "gold": 400,
-     "stone": 0,
-     "oliveoil": 0,
-     "total": 700,
-     "popcap": 6,
-     "time": 45
-    },
-    "weapons": []
-   }
-  },
-  "flags": {
-   "splash": false,
-   "antiInfantryMelee": false,
-   "formation": true
-  }
- },
- {
-  "id": "wynguard-raiders",
-  "name": "Wynguard Raiders",
-  "unique": false,
-  "civs": [
-   "en"
-  ],
-  "minAge": 4,
-  "icon": "https://data.aoe4world.com/images/units/wynguard-raiders-1.png",
-  "description": "Produces an army of 3 Horsemen and 3 Knights.",
-  "displayClasses": [
-   "Mixed Force Army"
-  ],
-  "classes": [
-   "archer",
-   "infantry",
-   "military",
-   "ranged"
-  ],
-  "category": "support",
-  "hp": 0,
-  "armor": {
-   "melee": 0,
-   "ranged": 0
-  },
-  "movement": 0,
-  "costs": {
-   "food": 650,
-   "wood": 0,
-   "gold": 200,
-   "stone": 0,
-   "oliveoil": 0,
-   "total": 850,
-   "popcap": 6,
-   "time": 25
-  },
-  "weapons": [],
-  "ages": {
-   "4": {
-    "hp": 0,
-    "armor": {
-     "melee": 0,
-     "ranged": 0
-    },
-    "movement": 0,
-    "costs": {
-     "food": 650,
-     "wood": 0,
-     "gold": 200,
-     "stone": 0,
-     "oliveoil": 0,
-     "total": 850,
-     "popcap": 6,
-     "time": 25
-    },
-    "weapons": []
-   }
-  },
-  "flags": {
-   "splash": false,
-   "antiInfantryMelee": false,
-   "formation": true
   }
  },
  {
@@ -27789,6 +33093,20 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/wynguard-ranger-4.png",
   "description": "Master longbowmen with increased range and damage, good vs. unarmored targets.\n+ Long range\n+ Can construct Palings to fend off cavalry charges\n- Slow movement speed\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ Long range",
+    "+ Can construct Palings to fend off cavalry charges",
+    "- Slow movement speed",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Hohe Reichweite",
+    "+ Kann Pfähle gegen Kavallerie-Sturmangriffe errichten",
+    "- Niedrige Bewegungsgeschwindigkeit",
+    "- Konter: Reiter"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry"
   ],
@@ -27813,6 +33131,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 90,
    "popcap": 1,
    "time": 15
@@ -27843,8 +33162,7 @@ export const units = [
       "groups": [
        [
         "light",
-        "gunpowder",
-        "infantry"
+        "gunpowder"
        ]
       ]
      }
@@ -27865,6 +33183,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 90,
      "popcap": 1,
      "time": 15
@@ -27895,8 +33214,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -27907,72 +33225,12 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
-  }
- },
- {
-  "id": "wynguard-rangers",
-  "name": "Wynguard Rangers",
-  "unique": false,
-  "civs": [
-   "en"
-  ],
-  "minAge": 4,
-  "icon": "https://data.aoe4world.com/images/units/wynguard-rangers-1.png",
-  "description": "Produces an army of 6 Wynguard Rangers.",
-  "displayClasses": [
-   "Mixed Force Army"
-  ],
-  "classes": [
-   "archer",
-   "infantry",
-   "military",
-   "ranged"
-  ],
-  "category": "support",
-  "hp": 0,
-  "armor": {
-   "melee": 0,
-   "ranged": 0
-  },
-  "movement": 0,
-  "costs": {
-   "food": 0,
-   "wood": 450,
-   "gold": 300,
-   "stone": 0,
-   "oliveoil": 0,
-   "total": 750,
-   "popcap": 6,
-   "time": 45
-  },
-  "weapons": [],
-  "ages": {
-   "4": {
-    "hp": 0,
-    "armor": {
-     "melee": 0,
-     "ranged": 0
-    },
-    "movement": 0,
-    "costs": {
-     "food": 0,
-     "wood": 450,
-     "gold": 300,
-     "stone": 0,
-     "oliveoil": 0,
-     "total": 750,
-     "popcap": 6,
-     "time": 45
-    },
-    "weapons": []
-   }
-  },
-  "flags": {
-   "splash": false,
-   "antiInfantryMelee": false,
-   "formation": true
   }
  },
  {
@@ -27988,6 +33246,16 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/xebec-4.png",
   "description": "Large sailed war vessel armed with broadside cannons.\n+ Anti-structure specialist\n- Low movement speed",
+  "traits": {
+   "en": [
+    "+ Anti-structure specialist",
+    "- Low movement speed"
+   ],
+   "de": [
+    "+ Effektiv gegen Gebäude",
+    "- Geringe Bewegungsgeschwindigkeit"
+   ]
+  },
   "displayClasses": [
    "Warship"
   ],
@@ -28013,6 +33281,7 @@ export const units = [
    "gold": 200,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 600,
    "popcap": 5,
    "time": 45
@@ -28035,7 +33304,8 @@ export const units = [
        ]
       ]
      }
-    ]
+    ],
+    "burstCount": 3
    }
   ],
   "ages": {
@@ -28052,6 +33322,7 @@ export const units = [
      "gold": 200,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 600,
      "popcap": 5,
      "time": 45
@@ -28074,14 +33345,19 @@ export const units = [
          ]
         ]
        }
-      ]
+      ],
+      "burstCount": 3
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -28095,6 +33371,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/yari-cavalry-2.png",
   "description": "Fast cavalry effective at raiding, flanking, and countering ranged units. Bonus damage against cavalry.\n+ High movement speed\n- Weak against melee units\n- Countered by Spearmen",
+  "traits": {
+   "en": [
+    "+ High movement speed",
+    "- Weak against melee units",
+    "- Countered by Spearmen"
+   ],
+   "de": [
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "- Schwach gegen Nahkampfeinheiten",
+    "- Konter: Speerkämpfer"
+   ]
+  },
   "displayClasses": [
    "Light Melee Cavalry"
   ],
@@ -28119,6 +33407,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 145,
    "popcap": 1,
    "time": 22.5
@@ -28176,6 +33465,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 145,
      "popcap": 1,
      "time": 22.5
@@ -28233,6 +33523,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 145,
      "popcap": 1,
      "time": 22.5
@@ -28290,6 +33581,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 145,
      "popcap": 1,
      "time": 22.5
@@ -28337,7 +33629,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -28348,9 +33644,21 @@ export const units = [
   "civs": [
    "sen"
   ],
-  "minAge": 1,
+  "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/yari-cavalry-levy-1.png",
   "description": "Fast cavalry effective at raiding, flanking, and countering ranged units. Bonus damage against cavalry.\n+ High movement speed\n- Weak against melee units\n- Countered by Spearmen",
+  "traits": {
+   "en": [
+    "+ High movement speed",
+    "- Weak against melee units",
+    "- Countered by Spearmen"
+   ],
+   "de": [
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "- Schwach gegen Nahkampfeinheiten",
+    "- Konter: Speerkämpfer"
+   ]
+  },
   "displayClasses": [
    "Light Melee Cavalry"
   ],
@@ -28375,6 +33683,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 1,
    "time": 0
@@ -28419,7 +33728,7 @@ export const units = [
    }
   ],
   "ages": {
-   "1": {
+   "2": {
     "hp": 135,
     "armor": {
      "melee": 0,
@@ -28432,6 +33741,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 0
@@ -28479,7 +33789,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -28493,6 +33807,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/yeoman-2.png",
   "description": "Quick and long-ranged infantry with good damage vs. unarmored targets.\n+ Long Range\n+ Fast movement speed\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ Long Range",
+    "+ Fast movement speed",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Große Reichweite",
+    "+ Schnelle Bewegungsgeschwindigkeit",
+    "- Konter: Reiter"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry"
   ],
@@ -28517,6 +33843,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 95,
    "popcap": 1,
    "time": 15
@@ -28547,8 +33874,7 @@ export const units = [
       "groups": [
        [
         "light",
-        "gunpowder",
-        "infantry"
+        "gunpowder"
        ]
       ]
      }
@@ -28569,6 +33895,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 95,
      "popcap": 1,
      "time": 15
@@ -28599,8 +33926,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -28621,6 +33947,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 95,
      "popcap": 1,
      "time": 15
@@ -28651,8 +33978,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -28673,6 +33999,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 95,
      "popcap": 1,
      "time": 15
@@ -28703,8 +34030,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -28715,7 +34041,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -28729,6 +34059,20 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/yuan-raider-4.png",
   "description": "Extremely swift light cavalry which deals bonus damage to economic units.\n+ Fast move speed\n+ Bonus damage vs Villagers\n- Weak in melee combat\n- Countered by Spearmen\n\nRequires Dynastic Protectors researched at Zhu Xi's Library.",
+  "traits": {
+   "en": [
+    "+ Fast move speed",
+    "+ Bonus damage vs Villagers",
+    "- Weak in melee combat",
+    "- Countered by Spearmen"
+   ],
+   "de": [
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "+ Extraschaden gegen Dorfbewohner",
+    "- Schwach im Nahkampf",
+    "- Konter: Speerkämpfer"
+   ]
+  },
   "displayClasses": [
    "Light Melee Cavalry"
   ],
@@ -28752,6 +34096,7 @@ export const units = [
    "gold": 20,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 120,
    "popcap": 1,
    "time": 22.5
@@ -28800,6 +34145,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 22.5
@@ -28838,7 +34184,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -28853,6 +34203,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/yumi-ashigaru-2.png",
   "description": "Quick and cheap ranged infantry with good damage vs. unarmored targets.\n+ Increased move speed\n+ Cheaper than Archers\n- Reduced health\n- Weak against high ranged armor targets\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ Increased move speed",
+    "+ Cheaper than Archers",
+    "- Reduced health",
+    "- Weak against high ranged armor targets"
+   ],
+   "de": [
+    "+ Erhöhte Bewegungsgeschwindigkeit",
+    "+ Günstiger als Bogenschützen",
+    "- Reduzierte Gesundheit",
+    "- Schwach gegen weit entfernte gepanzerte Ziele"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry"
   ],
@@ -28877,6 +34241,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 65,
    "popcap": 1,
    "time": 13
@@ -28907,8 +34272,7 @@ export const units = [
       "groups": [
        [
         "light",
-        "gunpowder",
-        "infantry"
+        "gunpowder"
        ]
       ]
      }
@@ -28929,6 +34293,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 65,
      "popcap": 1,
      "time": 13
@@ -28959,8 +34324,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -28981,6 +34345,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 65,
      "popcap": 1,
      "time": 13
@@ -29011,8 +34376,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -29033,6 +34397,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 65,
      "popcap": 1,
      "time": 13
@@ -29063,8 +34428,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -29075,7 +34439,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -29086,9 +34454,23 @@ export const units = [
   "civs": [
    "sen"
   ],
-  "minAge": 1,
+  "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/yumi-ashigaru-levy-1.png",
   "description": "Quick and cheap ranged infantry with good damage vs. unarmored targets.\n+ Increased move speed\n+ Cheaper than Archers\n- Reduced health\n- Weak against high ranged armor targets\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ Increased move speed",
+    "+ Cheaper than Archers",
+    "- Reduced health",
+    "- Weak against high ranged armor targets"
+   ],
+   "de": [
+    "+ Erhöhte Bewegungsgeschwindigkeit",
+    "+ Günstiger als Bogenschützen",
+    "- Reduzierte Gesundheit",
+    "- Schwach gegen weit entfernte gepanzerte Ziele"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry"
   ],
@@ -29113,6 +34495,7 @@ export const units = [
    "gold": 0,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 0,
    "popcap": 1,
    "time": 0
@@ -29143,8 +34526,7 @@ export const units = [
       "groups": [
        [
         "light",
-        "gunpowder",
-        "infantry"
+        "gunpowder"
        ]
       ]
      }
@@ -29152,7 +34534,7 @@ export const units = [
    }
   ],
   "ages": {
-   "1": {
+   "2": {
     "hp": 65,
     "armor": {
      "melee": 0,
@@ -29165,6 +34547,7 @@ export const units = [
      "gold": 0,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 0,
      "popcap": 1,
      "time": 0
@@ -29195,8 +34578,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -29207,7 +34589,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -29221,6 +34607,20 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/yumi-bannerman-2.png",
   "description": "Ranged Samurai with an aura that increases damage of ranged infantry. Comes with the Deflective Armor ability that periodically blocks attacks.\n+ Banner drops on death\n+ Fast move speed\n- Weak against high ranged armor targets\n- Countered by Horsemen",
+  "traits": {
+   "en": [
+    "+ Banner drops on death",
+    "+ Fast move speed",
+    "- Weak against high ranged armor targets",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Banner fällt bei Tod",
+    "+ Hohe Bewegungsgeschwindigkeit",
+    "- Schwach gegen weit entfernte gepanzerte Ziele",
+    "- Konter: Reiter"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry"
   ],
@@ -29247,6 +34647,7 @@ export const units = [
    "gold": 30,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 120,
    "popcap": 1,
    "time": 15
@@ -29277,8 +34678,7 @@ export const units = [
       "groups": [
        [
         "light",
-        "gunpowder",
-        "infantry"
+        "gunpowder"
        ]
       ]
      }
@@ -29299,6 +34699,7 @@ export const units = [
      "gold": 30,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 120,
      "popcap": 1,
      "time": 15
@@ -29329,8 +34730,7 @@ export const units = [
         "groups": [
          [
           "light",
-          "gunpowder",
-          "infantry"
+          "gunpowder"
          ]
         ]
        }
@@ -29341,7 +34741,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -29355,6 +34759,15 @@ export const units = [
   "minAge": 4,
   "icon": "https://data.aoe4world.com/images/units/zhanma-swordsman-4.png",
   "description": "Elite heavy melee infantry, high damage and durability.\n+ Strong versus cavalry\n- Weak against crossbowmen",
+  "traits": {
+   "en": [
+    "+ Strong versus cavalry",
+    "- Weak against crossbowmen"
+   ],
+   "de": [
+    "+ Wirksam gegen Kavallerie"
+   ]
+  },
   "displayClasses": [
    "Heavy Melee Infantry"
   ],
@@ -29380,6 +34793,7 @@ export const units = [
    "gold": 80,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 170,
    "popcap": 1,
    "time": 28
@@ -29419,6 +34833,7 @@ export const units = [
      "gold": 80,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 170,
      "popcap": 1,
      "time": 28
@@ -29448,7 +34863,11 @@ export const units = [
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": true,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  },
@@ -29464,6 +34883,18 @@ export const units = [
   "minAge": 2,
   "icon": "https://data.aoe4world.com/images/units/zhuge-nu-2.png",
   "description": "Fires bolts with a ferocious damage potential against enemy units.\n+ High rate of fire\n- Ineffective vs high ranged armor targets\n- Countered by Horsemen\n\nMercenary that can be purchased per 5 units for a total of 360 Olive Oil.\n\nThis Mercenary can only be purchased on Mercenary Houses built near a neutral Trade Post that list this unit. The chance of this unit being available on a Trade Post is 20%.",
+  "traits": {
+   "en": [
+    "+ High rate of fire",
+    "- Ineffective vs high ranged armor targets",
+    "- Countered by Horsemen"
+   ],
+   "de": [
+    "+ Hohe Feuerrate",
+    "- Unwirksam gegen weit entfernte gepanzerte Ziele",
+    "- Konter: Reiter"
+   ]
+  },
   "displayClasses": [
    "Light Ranged Infantry"
   ],
@@ -29487,6 +34918,7 @@ export const units = [
    "gold": 20,
    "stone": 0,
    "oliveoil": 0,
+   "silver": 0,
    "total": 80,
    "popcap": 1,
    "time": 15
@@ -29499,7 +34931,8 @@ export const units = [
     "speed": 1.75,
     "range": 4.5,
     "burst": false,
-    "modifiers": []
+    "modifiers": [],
+    "burstCount": 3
    }
   ],
   "ages": {
@@ -29516,6 +34949,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 80,
      "popcap": 1,
      "time": 15
@@ -29528,7 +34962,8 @@ export const units = [
       "speed": 1.75,
       "range": 4.5,
       "burst": false,
-      "modifiers": []
+      "modifiers": [],
+      "burstCount": 3
      }
     ]
    },
@@ -29545,6 +34980,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 80,
      "popcap": 1,
      "time": 15
@@ -29557,7 +34993,8 @@ export const units = [
       "speed": 1.75,
       "range": 4.5,
       "burst": false,
-      "modifiers": []
+      "modifiers": [],
+      "burstCount": 3
      }
     ]
    },
@@ -29574,6 +35011,7 @@ export const units = [
      "gold": 20,
      "stone": 0,
      "oliveoil": 0,
+     "silver": 0,
      "total": 80,
      "popcap": 1,
      "time": 15
@@ -29586,14 +35024,19 @@ export const units = [
       "speed": 1.75,
       "range": 4.5,
       "burst": false,
-      "modifiers": []
+      "modifiers": [],
+      "burstCount": 3
      }
     ]
    }
   },
   "flags": {
    "splash": false,
+   "scatter": false,
+   "kamikaze": false,
    "antiInfantryMelee": false,
+   "brace": false,
+   "hpPercentDamage": 0,
    "formation": false
   }
  }
@@ -29605,160 +35048,524 @@ export const civilizations = [
   "id": "abbasid_dynasty",
   "name": "Abbasid Dynasty",
   "slug": "abbasid",
-  "expansion": "base"
+  "expansion": "base",
+  "classes": "Technology, Camels, City Planning",
+  "classesDe": "Technologie, Kamele, Stadtplanung",
+  "bonuses": [
+   "Research unique technologies that benefit Camels, Military, Religion, Economy, and Trade.",
+   "Camel units reduce damage by -20% to nearby enemy horse cavalry.",
+   "Mills constructed near Berry Bushes create Orchards, increasing Food capacity by +100.",
+   "Gather from Berry Bushes +25% faster but cannot gather from Boar."
+  ],
+  "bonusesDe": [
+   "Erforschen Sie einzigartige Technologien, von denen Kamele, Militär, Religion, Wirtschaft und Handel profitieren.",
+   "Kameleinheiten reduzieren den Schaden gegnerischer Kavalleriepferde in der Nähe um 20 %.",
+   "In der Nähe von Beerensträuchern errichtete Mühlen erschaffen Gärten, wodurch die Nahrungskapazität um 100 erhöht wird.",
+   "Das Sammeln von Beerensträuchern geht 25 % schneller, aber Sie können nichts von Wildschweinen sammeln."
+  ]
  },
  {
   "code": "ay",
   "id": "ayyubids",
   "name": "Ayyubids",
   "slug": "ayyubids",
-  "expansion": "sultans-ascend"
+  "expansion": "sultans-ascend",
+  "classes": "Adaptable, Camels, City Planning",
+  "classesDe": "Anpassungsfähig, Kamele, Stadtplanung",
+  "bonuses": [
+   "Camel units reduce damage from nearby enemy horse cavalry by -20%.",
+   "Mills constructed near Berry Bushes create Orchards, increasing Food capacity by +100.",
+   "Gather from Berry Bushes +25% faster but cannot gather from Boar.",
+   "Berry carry capacity increased +3."
+  ],
+  "bonusesDe": [
+   "Kameleinheiten reduzieren den Schaden von gegnerischen Kavalleriepferden in der Nähe um -20 %.",
+   "In der Nähe von Beerensträuchern errichtete Mühlen erschaffen Gärten, wodurch die Nahrungskapazität um +100 erhöht wird.",
+   "Sammeln Sie +25 % schneller von Beerensträuchern, aber es kann nicht von Wildschweinen gesammelt werde.",
+   "Die Tragfähigkeit von Beeren wird um +3 erhöht."
+  ]
  },
  {
   "code": "by",
   "id": "byzantines",
   "name": "Byzantines",
   "slug": "byzantines",
-  "expansion": "sultans-ascend"
+  "expansion": "sultans-ascend",
+  "classes": "City Planning, Mercenaries, Defense",
+  "classesDe": "Stadtplanung, Söldner, Verteidigung",
+  "bonuses": [
+   "Cisterns can be toggled to improve influence of unit production speed, research speed, or building defense. Bonuses improve when connected with Aqueducts.",
+   "Field units capable of using various forms of Greek Fire.",
+   "Collect bonus Stone from every building constructed.",
+   "Harvest Olive Oil that is used to produce Mercenary units."
+  ],
+  "bonusesDe": [
+   "Zisternen können umgeschaltet werden, um den Einfluss der Einheiten-Produktionsrate, der Forschungsrate oder der Gebäudeverteidigung aufzuwerten. Die Boni verbessern sich, wenn die Gebäude mit Aquädukten verbunden werden.",
+   "Feldeinheiten, die verschiedene Formen des Griechischen Feuers verwenden können.",
+   "Zusätzlicher Stein wird von allen gebauten Gebäuden gesammelt.",
+   "Olivenöl ernten, das zur Produktion von Söldnereinheiten verwendet wird."
+  ]
  },
  {
   "code": "ch",
   "id": "chinese",
   "name": "Chinese",
   "slug": "chinese",
-  "expansion": "base"
+  "expansion": "base",
+  "classes": "Dynasties, Gunpowder, Taxes",
+  "classesDe": "Dynastien, Schießpulver, Steuern",
+  "bonuses": [
+   "Begin in the Tang Dynasty - increasing Scouts line of sight by +30% and provides access to the Village.",
+   "Units trained, technologies researched, and resources dropped off generate tax (Gold) that can be collected by Imperial Officials.",
+   "Enter a new Dynasty by building both Landmarks from an Age to unlock special bonuses, unique units, and buildings.",
+   "Villagers construct defenses +50% faster and all other buildings +100% faster."
+  ],
+  "bonusesDe": [
+   "Beginnen Sie in der Tang-Dynastie – erhöhen Sie die Sichtweite von Spähern um +30 % und erhalten Zugang zum Dorfbewohner.",
+   "Einheiten ausgebildet, Technologien entwickelt und Rohstoffe erzeugen Steuern (Gold), die von Imperialen Beamten gesammelt werden können.",
+   "Geben Sie eine neue Dynastie ein, indem Sie beide Wahrzeichen eines Zeitalters errichten, um spezielle Boni, einzigartige Einheiten und Gebäude freizuschalten.",
+   "Dorfbewohner errichten Verteidigungsanlagen + 50 % schneller und alle anderen Gebäude + 100 % schneller."
+  ]
  },
  {
   "code": "de",
   "id": "delhi_sultanate",
   "name": "Delhi Sultanate",
   "slug": "delhi",
-  "expansion": "base"
+  "expansion": "base",
+  "classes": "Elephants, Research, Religion",
+  "classesDe": "Elefanten, Entwicklung, Religion",
+  "bonuses": [
+   "Mosque, Scholar, and religious technologies available in the Dark Age (I).",
+   "Infantry units are able to construct Palisade Walls.",
+   "All technology is free but completes at a much slower rate. Garrison Scholars in Mosques, Madrasas, or Docks to increase research speed.",
+   "Technologies being researched can be paused and resumed."
+  ],
+  "bonusesDe": [
+   "Die Moschee, der Gelehrte und religiöse Technologien sind im Dunklen Zeitalter (I) verfügbar.",
+   "Infanterieeinheiten sind in der Lage, Palisadenwälle zu bauen.",
+   "Alle Technologien sind kostenlos, werden aber viel langsamer abgeschlossen. Quartieren Sie Gelehrte in Moscheen, Madrasas oder Häfen ein, um die Forschungsgeschwindigkeit zu erhöhen.",
+   "Technologien, die gerade entwickelt werden, können unterbrochen und wieder aufgenommen werden."
+  ]
  },
  {
   "code": "en",
   "id": "english",
   "name": "English",
   "slug": "english",
-  "expansion": "base"
+  "expansion": "base",
+  "classes": "Defense, Longbows, Farming",
+  "classesDe": "Verteidigung, Langbögen, Landwirtschaft",
+  "bonuses": [
+   "Town Centers, Outposts, Towers, and Keeps increase attack speed of nearby units by +20% when enemies are in range.",
+   "Farms are -50% cheaper to construct — Farms near mills gather +20/25/30/30% faster by Age.",
+   "Vanguard Man-at-Arms in the Dark Age (I).",
+   "Produce Man-at-Arms +40% faster than other civilizations."
+  ],
+  "bonusesDe": [
+   "Dorfzentren, Außenposten, Türme und Bergfriede erhöhen die Angriffsgeschwindigkeit von Einheiten in der Nähe um +20 %, wenn Gegner in Reichweite sind.",
+   "Das Anlegen von Feldern ist um 50 % günstiger. Felder in der Nähe von Mühlen haben je nach Zeitalter eine um +20/25/30/30 % schnellere Sammelrate.",
+   "Waffenknecht der Vorhut in der Dunklen Zeit (I).",
+   "Bildet Waffenknechte um +40 % schneller aus als andere Zivilisationen."
+  ]
  },
  {
   "code": "fr",
   "id": "french",
   "name": "French",
   "slug": "french",
-  "expansion": "base"
+  "expansion": "base",
+  "classes": "Trade, Cavalry, Keeps",
+  "classesDe": "Handel, Kavallerie, Bergfriede",
+  "bonuses": [
+   "Royal Knights in the Feudal Age (II).",
+   "Town Centers work rate increased per age up +15%, +15%, +20%, +25%.",
+   "Resource drop off buildings -50% cheaper.",
+   "Economic technologies are -35% cheaper."
+  ],
+  "bonusesDe": [
+   "Königliche Ritter in der Feudalzeit (II).",
+   "Die Arbeitsrate von Dorfzentren erhöht sich pro Zeitalter-Aufstieg um +15 %, +15 %, +20 %, +25 %.",
+   "Rohstoffsammelgebäude um -50 % günstiger.",
+   "Wirtschaftstechnologien sind um -35 % günstiger."
+  ]
  },
  {
   "code": "gol",
   "id": "golden_horde",
   "name": "Golden Horde",
   "slug": "goldenhorde",
-  "expansion": "dynasties-of-the-east"
+  "expansion": "dynasties-of-the-east",
+  "classes": "Aggression, Cavalry, Horde",
+  "classesDe": "Aggressivität, Kavallerie, Horde",
+  "bonuses": [
+   "Start with maximum population limit.",
+   "Units are always recruited in batches.",
+   "Stockyards are a unique building that can be worked by 4 villagers and is a food drop-off.",
+   "Ovoos can be built on multiple Stone deposits increasing Stone income."
+  ],
+  "bonusesDe": [
+   "Beginnen Sie mit dem maximalen Bevölkerungslimit.",
+   "Die Einheiten werden immer in Gruppen rekrutiert.",
+   "Die Koppelhöfe sind einzigartige Gebäude, die von 4 Dorfbewohnern betrieben werden können und als Ablieferungsstellen für Nahrung dienen.",
+   "Obos können auf mehreren Steinvorkommen errichtet werden, wodurch sie die Steinausbeute erhöhen."
+  ]
  },
  {
   "code": "hr",
   "id": "holy_roman_empire",
   "name": "Holy Roman Empire",
   "slug": "hre",
-  "expansion": "base"
+  "expansion": "base",
+  "classes": "Infantry, Religion, Defense",
+  "classesDe": "Infanterie, Religion, Verteidigung",
+  "bonuses": [
+   "Place Relics in Outposts, Stone Towers and Keeps for defensive and economic bonuses.",
+   "Relics placed in Docks increase ship attack speed by +5% per Relic (Max +25%).",
+   "Early Man-at-Arms in the Feudal Age (II).",
+   "Infantry move 5% faster in the Dark Age (I) and 10% faster from the Feudal Age (II)."
+  ],
+  "bonusesDe": [
+   "Platzieren Sie Reliquien in Außenposten, Steintürmen und Bergfrieden, um Verteidigungs- und Wirtschaftsboni zu erhalten.",
+   "In Häfen platzierte Reliquien erhöhen die Angriffsgeschwindigkeit von Schiffen um +5 % pro Reliquie (maximal +25 %).",
+   "Frühe Waffenknechte in der Feudalzeit (II).",
+   "Infanterieeinheiten bewegen sich um 5 % schneller in der Dunklen Zeit (I) und um 10 % schneller ab der Feudalzeit (II)."
+  ]
  },
  {
   "code": "hl",
   "id": "house_of_lancaster",
   "name": "House of Lancaster",
   "slug": "lancaster",
-  "expansion": "knights-of-cross-and-rose"
+  "expansion": "knights-of-cross-and-rose",
+  "classes": "Manors, Defense, Economy",
+  "classesDe": "Landsitze, Verteidigung, Wirtschaft",
+  "bonuses": [
+   "Villagers gather from sheep +20% faster.",
+   "Build Manors to passively generate food and wood.",
+   "Town Centers spawn 4 sheep when built.",
+   "Keeps grant 3 free Earl's Guards when built."
+  ],
+  "bonusesDe": [
+   "Die Dorfbewohner sammeln Ressourcen von Schafen um 20 % schneller.",
+   "Bauen Sie Landsitze, um passiv Nahrung und Holz zu erzeugen.",
+   "Dorfzentren produzieren nach dem Bau 4 Schafe.",
+   "Bergfriede bringen nach dem Bau 3 kostenlose Grafenwächter."
+  ]
  },
  {
   "code": "ja",
   "id": "japanese",
   "name": "Japanese",
   "slug": "japanese",
-  "expansion": "sultans-ascend"
+  "expansion": "sultans-ascend",
+  "classes": "Agriculture, Bannermen, Infantry",
+  "classesDe": "Landwirtschaft, Bannermänner, Infanterie",
+  "bonuses": [
+   "Town Centers can be upgraded to improve defenses, harvest rates of nearby Farms, and the production cap of Samurai Bannermen.",
+   "Samurai Bannermen provide bonuses to nearby infantry and cavalry.",
+   "Samurai have Deflective Armor that can block ranged or melee attacks.",
+   "Barracks are cheaper to build."
+  ],
+  "bonusesDe": [
+   "Dorfzentren können aufgewertet werden, um die Verteidigung und die Ernteraten nahegelegener Felder und die Produktionsobergrenze von Samurai-Bannerträgern zu verbessern.",
+   "Samurai-Bannerträger bieten Boni für nahe gelegene Infanterieeinheiten und Kavallerie.",
+   "Samurai verfügen über Rüstung mit Schussablenkung, die Nahkampf- oder Fernkampfangriffe abblocken kann.",
+   "Baracken sind günstiger im Bau."
+  ]
  },
  {
   "code": "je",
   "id": "jeanne_darc",
   "name": "Jeanne d'Arc",
   "slug": "jeannedarc",
-  "expansion": "sultans-ascend"
+  "expansion": "sultans-ascend",
+  "classes": "Trade, Cavalry, Hero",
+  "classesDe": "Handel, Kavallerie, Held",
+  "bonuses": [
+   "Jeanne d'Arc navigates the Journey of a Hero.",
+   "Royal Knights in the Feudal Age (II).",
+   "Economic technologies are -35% cheaper.",
+   "Trade Posts are revealed on the minimap."
+  ],
+  "bonusesDe": [
+   "Jeanne d’Arc geht auf Heldenreise.",
+   "Königliche Ritter in der Feudalzeit (II).",
+   "Wirtschaftliche Technologien sind -35 % billiger.",
+   "Handelsposten werden auf der Minikarte angezeigt."
+  ]
  },
  {
   "code": "jin",
   "id": "jin_dynasty",
   "name": "Jin Dynasty",
   "slug": "jindynasty",
-  "expansion": "yue-feis-legacy"
+  "expansion": "yue-feis-legacy",
+  "classes": "Cavalry, Mounted Villagers, Tributaries",
+  "classesDe": "Kavallerie, berittene Dorfbewohner, Tributpflichten",
+  "bonuses": [
+   "Train up to 20 Mounted Villagers, which gather and move significantly faster than a standard villager.",
+   "Build Grasslands near War Stables to quickly produce Cavalry with Horses.",
+   "Emissaries can Establish Tributaries and Bribe enemy soldiers.",
+   "Tributaries generate Food, improve Trader income by +15%, and increase Mounted Villager build limit by +3."
+  ],
+  "bonusesDe": [
+   "Bilden Sie bis zu 20 Berittene Dorfbewohner aus, die deutlich schneller sammeln und sich deutlich schneller bewegen als ein normaler Dorfbewohner.",
+   "Bauen Sie Grasländer in der Nähe von Marställen, um mithilfe von Pferden schnell Kavallerie zu erzeugen.",
+   "Abgesandte können die Tributpflicht etablieren und feindliche Soldaten bestechen.",
+   "Tributstaaten generieren Nahrung. Sie verbessern außerdem das Händlereinkommen um +15% und erhöhen das Baulimit für Berittene Dorfbewohner um +3."
+  ]
  },
  {
   "code": "kt",
   "id": "knights_templar",
   "name": "Knights Templar",
   "slug": "templar",
-  "expansion": "knights-of-cross-and-rose"
+  "expansion": "knights-of-cross-and-rose",
+  "classes": "Pilgrims, Commanderies, Knights",
+  "classesDe": "Pilger, Kommende, Ritter",
+  "bonuses": [
+   "Age Up at the Town Center by establishing a Commanderie.",
+   "Commanderies permanently unlock units and bonuses.",
+   "Pilgrims generate gold by traveling to Sacred Sites.",
+   "Build Fortresses in the Feudal Age."
+  ],
+  "bonusesDe": [
+   "Steigen Sie im Dorfzentrum ins nächste Zeitalter auf, indem Sie eine Kommende errichten.",
+   "Kommenden schalten dauerhaft Einheiten und Boni frei.",
+   "Pilger erzeugen Gold, indem sie zu geweihten Stätten reisen.",
+   "Errichten Sie Festungen im Feudalzeitalter."
+  ]
  },
  {
   "code": "mac",
   "id": "macedonian_dynasty",
   "name": "Macedonian Dynasty",
   "slug": "macedonian",
-  "expansion": "dynasties-of-the-east"
+  "expansion": "dynasties-of-the-east",
+  "classes": "Varangians, Silver, Technology",
+  "classesDe": "Waräger, Silber, Technologie",
+  "bonuses": [
+   "Villagers extract Silver from Gold and Stone to research unique technologies.",
+   "Generate Silver passively on Mining Camps and Town Centers with influence of Varangian Arsenals.",
+   "Exceed three tiers of technologies with the Varangian Arsenal by spending Silver.",
+   "Access to Early Varangian Guard in the Feudal Age (II)."
+  ],
+  "bonusesDe": [
+   "Die Dorfbewohner gewinnen Silber aus Gold und Steinen, um spezielle Technologien zu entwickeln.",
+   "Gewinnen Sie in den Bergarbeiterlagern und Dorfzentren durch den Einfluss der Waräger-Arsenale passiv Silber.",
+   "Durchlaufen Sie die drei Technologiestufen mit dem Waräger-Arsenal, indem Sie Silber ausgeben.",
+   "Erhalten Sie in der Feudalzeit (II) Zugriff auf die frühe Waräger-Wache."
+  ]
  },
  {
   "code": "ma",
   "id": "malians",
   "name": "Malians",
   "slug": "malians",
-  "expansion": "base"
+  "expansion": "base",
+  "classes": "Gold Economy, Infantry, Cattle",
+  "classesDe": "Goldwirtschaft, Infanterie, Rinder",
+  "bonuses": [
+   "Construct Pit Mines on Gold Veins to generate Gold without depleting the deposit.",
+   "Produce Cattle from Mills in the Dark Age (I). Malian Villagers harvest Food from Cattle faster than other civilizations or they can be garrisoned in a Cattle Ranch for Food over time.",
+   "Musofadi units can use the Activate Stealth ability to setup ambush attacks.",
+   "Five unique units with a different take on the counter system."
+  ],
+  "bonusesDe": [
+   "Bauen Sie Baugruben auf Goldadern, um Gold zu gewinnen, ohne das Vorkommen zu erschöpfen.",
+   "Züchten Sie Rinder aus Mühlen in der Dunklen Zeit (I). Rinder können schneller von malischen Dorfbewohnern zu Nahrung verarbeitet werden, als von anderen Zivilisationen, oder sie können in einer Rinderfarm als kontinuierliche Nahrungsquelle einquartiert werden.",
+   "Musofadi-Einheiten können die Fähigkeit „Tarnung aktivieren\" nutzen, um Angriffe aus dem Hinterhalt auszuführen.",
+   "Fünf einzigartige Einheiten mit einer anderen Herangehensweise an das Kontersystem."
+  ]
  },
  {
   "code": "mo",
   "id": "mongols",
   "name": "Mongols",
   "slug": "mongols",
-  "expansion": "base"
+  "expansion": "base",
+  "classes": "Aggression, Cavalry, Nomadic",
+  "classesDe": "Aggressivität, Kavallerie, Nomadentum",
+  "bonuses": [
+   "Start with a packed Ger, maximum population limit, and no need for Houses.",
+   "All buildings can be packed up and redeployed to a new location.",
+   "Plunder +25 Food and Gold by igniting or destroying enemy buildings under construction.",
+   "Stables available in the Dark Age (I)."
+  ],
+  "bonusesDe": [
+   "Beginnen Sie mit gepacktem Ger, maximalem Bevölkerungslimit, Häuser sind nicht notwendig.",
+   "Alle Gebäude können eingepackt und an anderer Stelle wiederaufgebaut werden.",
+   "Plündern Sie +25 Nahrung und Gold, wenn Sie ein unfertiges gegnerisches Gebäude in Brand setzen oder zerstören.",
+   "Ställe in der Dunklen Zeit (I) verfügbar."
+  ]
  },
  {
   "code": "od",
   "id": "order_of_the_dragon",
   "name": "Order of the Dragon",
   "slug": "orderofthedragon",
-  "expansion": "sultans-ascend"
+  "expansion": "sultans-ascend",
+  "classes": "Quality, Infantry, Defense",
+  "classesDe": "Qualität, Infanterie, Verteidigung",
+  "bonuses": [
+   "Villagers carry +40% more resources, gather +27% faster, and construct and repair buildings +20% faster.",
+   "Infantry and cavalry units are much stronger, but also more expensive to produce and take twice the population",
+   "Place Relics in Outposts, Stone Towers and Keeps for defensive and economic bonuses.",
+   "Relics placed in Docks increase ship attack speed by +5% per Relic (Max +20%)."
+  ],
+  "bonusesDe": [
+   "Dorfbewohner tragen +40 % mehr Ressourcen, sammeln +27 % schneller und bauen und reparieren Gebäude +20 % schneller.",
+   "Infanterie- und Kavallerieeinheiten sind viel stärker, aber auch teurer in der Produktion und benötigen die doppelte Bevölkerungszahl",
+   "Reliquien können in Außenposten, Steintürmen und Bergfrieden platziert werden, um defensive und wirtschaftliche Boni zu erhalten.",
+   "Reliquien, die in Häfen platziert werden, erhöhen die Angriffsgeschwindigkeit von Schiffen um +5 % pro Reliquie (max. +20 %)."
+  ]
  },
  {
   "code": "ot",
   "id": "ottomans",
   "name": "Ottomans",
   "slug": "ottomans",
-  "expansion": "base"
+  "expansion": "base",
+  "classes": "Imperial Council, Military Schools, Siege",
+  "classesDe": "Reichsrat, Militärschulen, Belagerung",
+  "bonuses": [
+   "Training units and advancing the ages grant experience towards Vizier Points, the higher cost of the action, the more experience is earned. Gain up to five Vizier Points and spend them to unlock powerful unique Ottoman bonuses.",
+   "Military Schools can produce units continuously at no cost.",
+   "Influence from Blacksmiths and Universities provide increased military unit production speeds after each age up.",
+   "Military and technology buildings are cheaper."
+  ],
+  "bonusesDe": [
+   "Die Ausbildung von Einheiten und Fortschritte hinsichtlich der Zeitalter gewähren Erfahrung für Wesir-Punkte. Je höher die Kosten einer Aktion, desto mehr Erfahrung wird gewährt. Sammle bis zu fünf Wesir-Punkte und gib diese aus, um mächtige, einzigartige osmanische Boni freizuschalten.",
+   "Militärschulen können kontinuierlich und kostenlos Einheiten produzieren.",
+   "Der Einfluss von Schmieden und Universitäten sorgt für erhöhte Produktionsraten für militärische Einheiten nach jedem Zeitalter-Fortschritt.",
+   "Militär- und Technologiegebäude sind billiger."
+  ]
  },
  {
   "code": "ru",
   "id": "rus",
   "name": "Rus",
   "slug": "rus",
-  "expansion": "base"
+  "expansion": "base",
+  "classes": "Expansion, Cavalry, Hunting",
+  "classesDe": "Expansion, Kavallerie, Jagd",
+  "bonuses": [
+   "Construct Fortified Palisade Walls with +100% health.",
+   "Construct Wooden Fortresses — improved Outposts with +100% health and +3 garrison slots.",
+   "Construct Hunting Cabins — improved Mills that produce Scouts and generate Gold from nearby forests.",
+   "Gathering from animals earns a bounty of Gold — increased bounty provides economic bonuses to Villagers and Hunting Cabins."
+  ],
+  "bonusesDe": [
+   "Errichten Sie Verstärkte Palisadenwälle mit +100 % Gesundheit.",
+   "Errichten Sie Hölzernen Festungen, verbesserte Außenposten mit +100 % Gesundheit und +3 Einquartierungsplätzen.",
+   "Errichten Sie Jagdhütten – verbesserte Mühlen, die Späher ausbilden und Gold aus nahegelegenen Wäldern generieren.",
+   "Sammeln von Tieren bringt Goldprämien ein – vermehrte Prämien bieten wirtschaftliche Boni für Dorfbewohner und Jagdhütten."
+  ]
+ },
+ {
+  "code": "sco",
+  "id": "scots",
+  "name": "Scots",
+  "slug": "scots",
+  "expansion": "raiders-of-the-north",
+  "classes": "Infantry, Defense, Mustering",
+  "classesDe": "Infanterie, Verteidigung, Mustern",
+  "bonuses": [
+   "Ghillies can stealth in the open.",
+   "Infantry have vision and movement speed bonuses while in Stealth Forests.",
+   "Tower Houses replace Outposts, produce Highland Cattle, and increase population.",
+   "Highland Cattle graze at Berry Bushes to gather Food over time."
+  ],
+  "bonusesDe": [
+   "Ghillies können sich im offenen Gelände tarnen.",
+   "Infanterieeinheiten erhalten Sicht- und Bewegungsgeschwindigkeitsboni in Waldtarnungen.",
+   "Tower Houses ersetzen Außenposten, erzeugen Hochlandrinder und erhöhen die Bevölkerung.",
+   "Hochlandrinder grasen an Beerensträuchern, um mit der Zeit Nahrung zu sammeln."
+  ]
  },
  {
   "code": "sen",
   "id": "sengoku_daimyo",
   "name": "Sengoku Daimyo",
   "slug": "sengoku",
-  "expansion": "dynasties-of-the-east"
+  "expansion": "dynasties-of-the-east",
+  "classes": "Agriculture, Daimyo, City Planning",
+  "classesDe": "Landwirtschaft, Daimyo, Stadtplanung",
+  "bonuses": [
+   "Daimyo Estates can be dedicated to a clan to provide bonuses to melee infantry, cavalry or ranged infantry.",
+   "Farmhouses are Food drop-off sites in addition to providing Population.",
+   "The Matsuri is a unique early Market that can recruit Yatai which can passively gather food from nearby Food sources.",
+   "Forges are Gold and Stone drop-off sites in addition to containing military upgrades."
+  ],
+  "bonusesDe": [
+   "Daimyo-Anwesen können einem Clan gewidmet werden, um Nahkampf-Infanterieeinheiten, Kavallerie oder Fernkampf-Infanterieeinheiten Boni zu gewähren.",
+   "Bauernhäuser sind Ablieferungsstellen und erhöhen die Bevölkerung.",
+   "Der Matsuri ist der Vorläufer eines Marktplatzes, der Yatai rekrutieren kann, die von Nahrungsquellen in der Nähe passiv Nahrung sammeln können.",
+   "Schmieden sind Ablieferungsstellen für Gold und Steine und beinhalten zusätzliche Militär-Weiterentwicklungen."
+  ]
  },
  {
   "code": "tug",
   "id": "tughlaq_dynasty",
   "name": "Tughlaq Dynasty",
   "slug": "tughlaq",
-  "expansion": "dynasties-of-the-east"
+  "expansion": "dynasties-of-the-east",
+  "classes": "Elephants, Forts, Governors",
+  "classesDe": "Elefanten, Forts, Regierungen",
+  "bonuses": [
+   "Town Centers, Worker Elephants, and Docks provide bonus resources when Villagers drop off.",
+   "Worker Elephants move freely and act as universal resource drop-offs.",
+   "All technology is more expensive but research near instantly.",
+   "Tughlaqabad Forts act as Keeps and are available from the Feudal Age (II)."
+  ],
+  "bonusesDe": [
+   "Dorfzentren, Arbeitselefanten und Häfen bringen zusätzliche Rohstoffe, wenn Dorfbewohner dort etwas abliefern.",
+   "Arbeitselefanten können sich frei bewegen und fungieren als universelle Ablieferungsstellen.",
+   "Alle Technologien sind teurer, werden aber praktisch ohne Verzögerung entwickelt.",
+   "Tughlaqabad-Forts fungieren als Bergfriede und sind ab der Feudalzeit (II) verfügbar."
+  ]
+ },
+ {
+  "code": "vik",
+  "id": "vikings",
+  "name": "Vikings",
+  "slug": "vikings",
+  "expansion": "raiders-of-the-north",
+  "classes": "Longhouses, Infantry, Sagas",
+  "classesDe": "Langhäuser, Infanterieeinheiten, Sagas",
+  "bonuses": [
+   "Sagas can grant bonuses by accomplishing various quests.",
+   "Villagers are automatically recruited from Town Centers up to the Villager Capacity which can be increased by building Longhouses.",
+   "Longhouses can be upgraded with various attachments and recruit Bondi.",
+   "The Völur unit can increase the production speed of Longhouses or set up Sacred Groves on Relics."
+  ],
+  "bonusesDe": [
+   "Sagas können Boni gewähren, indem verschiedene Aufgaben erfüllt werden.",
+   "Dorfbewohner werden automatisch aus den Dorfzentren rekrutiert, bis zum Dorfbewohner-Limit, das durch den Bau von Langhäusern erhöht werden kann.",
+   "Langhäuser können mit verschiedenen Anbauten aufgewertet werden und rekrutieren Bondi.",
+   "Die Völur-Einheit kann die Produktionsgeschwindigkeit von Langhäusern erhöhen oder auf Reliquien Heilige Haine errichten."
+  ]
  },
  {
   "code": "zx",
   "id": "zhu_xis_legacy",
   "name": "Zhu Xi's Legacy",
   "slug": "zhuxi",
-  "expansion": "sultans-ascend"
+  "expansion": "sultans-ascend",
+  "classes": "Dynasties, Taxes, Technology",
+  "classesDe": "Dynastien, Steuern, Technologie",
+  "bonuses": [
+   "Begin in the Tang Dynasty - Landmark costs are reduced by -15% and the Village is unlocked.",
+   "Enter a new Dynasty by building both Landmarks from an Age to unlock special bonuses and buildings.",
+   "Units trained, technologies researched, and resources dropped off generate tax (Gold) that can be collected by Imperial Officials.",
+   "Unique technologies massively upgrade Imperial Officials, unlock new units and boost military units."
+  ],
+  "bonusesDe": [
+   "Beginnen Sie in der Tang-Dynastie – die Kosten für Wahrzeichen werden um -15 % reduziert und das Dorf wird freigeschaltet.",
+   "Beginnen Sie eine neue Dynastie, indem Sie beide Wahrzeichen eines Zeitalters bauen, um spezielle Boni und Gebäude freizuschalten.",
+   "Ausgebildete Einheiten, erforschteTechnologien und abgelieferte Rohstoffe generieren Steuern (Gold), die von Reichsbeamten erhoben werden können.",
+   "Einzigartige Technologien werten Reichsbeamte erheblich auf, schalten neue Einheiten frei und verstärken militärische Einheiten."
+  ]
  }
 ];

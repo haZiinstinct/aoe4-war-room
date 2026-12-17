@@ -35,12 +35,14 @@ export const STRINGS = {
     // Einheiten-Picker / Filter
     "picker.civ": "Zivilisation",
     "picker.allCivs": "Alle Zivilisationen",
+    "picker.expansion": "Erweiterung",
     "picker.searchUnit": "Einheit suchen",
     "picker.searchPlaceholder": "Einheit suchen …",
     "picker.categories": "Einheitenkategorien",
     "picker.unitsCount": ({ n }) => `${n} Einheiten`,
     "picker.allRoles": "Alle Rollen",
     "picker.empty": "Keine Einheit passt zu diesen Filtern.",
+    "picker.newDlc": "DLC",
 
     // Counter-Lab
     "lab.change": ({ name }) => `${name} ändern`,
@@ -54,15 +56,18 @@ export const STRINGS = {
     "lab.variables": "Kampf-Variablen",
     "lab.variablesSub": "Das dreht enge Matchups",
     "lab.variablesHelp":
-      "Diese Regler ändern nur die Bewertung, nicht die Einheiten. Sie bilden Upgrades, Gelände und Steuerung nach.",
+      "Diese Regler wirken direkt auf die Berechnung: Schmiede-Upgrades (+1 Angriff/+1 Rüstung je Stufe), Budget, Gelände und Micro.",
     "lab.compare": "Vergleich",
     "lab.compareHelp":
       "Modus Ressourcen vergleicht gleich teure Armeen (faire Masse); Modus 1 : 1 vergleicht Einzelkämpfer.",
     "lab.resources": "Ressourcen",
     "lab.oneVsOne": "1 : 1",
-    "lab.myUpgrade": "Mein Upgrade",
+    "lab.budget": "Budget",
+    "lab.budgetHelp":
+      "Ressourcen-Budget pro Seite im Ressourcenvergleich (480 Scharmützel bis 2400 Großkampf).",
+    "lab.myUpgrade": "Schmiede-Vorsprung",
     "lab.upgradeHelp":
-      "Vorsprung deiner Angriffs-/Rüstungs-Upgrades gegenüber dem Gegner (−2 bis +2).",
+      "Echter Angriffs- und Rüstungsvorsprung (+1/+1 je Stufe, −2 bis +2).",
     "lab.upgradeDown": "Upgrade-Nachteil erhöhen",
     "lab.upgradeUp": "Upgrade-Vorteil erhöhen",
     "lab.terrain": "Gelände",
@@ -71,7 +76,7 @@ export const STRINGS = {
     "lab.terrainForest": "Wald",
     "lab.micro": "Micro",
     "lab.microHelp":
-      "Wie sauber du deine Einheiten steuerst. Gutes Micro belohnt Reichweite und Tempo.",
+      "Wie sauber du deine Einheiten steuerst. Gutes Micro belohnt Reichweite, Fokusfeuer und Tempo.",
     "lab.microAmove": "A-Move",
     "lab.microSolid": "Solide",
     "lab.microStrong": "Stark",
@@ -89,6 +94,8 @@ export const STRINGS = {
     "lab.equalCount": "Gleiche Anzahl",
     "lab.age": "Zeitalter",
     "lab.reset": "Zurücksetzen",
+    "lab.share": "Link kopieren",
+    "lab.copied": "Kopiert",
     "lab.versus": "gegen",
     "lab.swap": "Einheiten tauschen",
     "lab.confidence": ({ value }) => `${value} % Modell-Sicherheit`,
@@ -103,6 +110,29 @@ export const STRINGS = {
     "lab.legendCounter": "Klarer Counter",
     "lab.legendSkill": "Skill-Matchup",
     "lab.legendLoss": "Harter Nachteil",
+    "lab.presetsLabel": "Schnellstart",
+    "lab.modeDuel": "Einzel-Matchup",
+    "lab.modeComp": "Armee-Mix 2v2",
+
+    // Armee-Mix 2v2
+    "comp.myArmy": "Meine Armee",
+    "comp.enemyArmy": "Gegner-Armee",
+    "comp.slot1": "Kern",
+    "comp.slot2": "Partner",
+    "comp.split": "Budget-Split",
+    "comp.matrixTitle": "Kreuz-Matchup-Matrix",
+    "comp.matrixSub":
+      "Jede Paarung direkt im gewählten Zeitalter – Klick öffnet das Einzel-Matchup",
+    "comp.focusTitle": "Fokusfeuer-Plan",
+    "comp.focusArrow": ({ mine, enemy, ratio }) =>
+      `${mine} fokussiert ${enemy} (${ratio})`,
+    "comp.weakLinkTitle": "Größte Schwachstelle",
+    "comp.weakLinkBody": ({ mine, enemy, ratio }) =>
+      `${enemy} bestraft ${mine} (${ratio}) — Kontakt vermeiden oder direkt wegräumen.`,
+    "comp.noWeakLink": "Keine gravierende Schwachstelle in dieser Komposition.",
+    "comp.partnersTitle": "Beste Partner für",
+    "comp.partnersSub": "Ergänzt deine Kerneinheit gegen diese Gegner-Armee.",
+    "comp.pickHint": "Wähle links eine Einheit für den aktiven Slot.",
 
     // Ressourcen & Kennwerte
     "res.food": "Nahrung",
@@ -110,6 +140,7 @@ export const STRINGS = {
     "res.gold": "Gold",
     "res.stone": "Stein",
     "res.oliveoil": "Olivenöl",
+    "res.silver": "Silber",
     "stat.life": "Leben",
     "stat.attack": "Angriff",
     "stat.armor": "Rüstung",
@@ -122,6 +153,13 @@ export const STRINGS = {
     "explorer.category": "Kategorie",
     "explorer.allAges": "Alle Zeitalter",
     "explorer.uniqueOnly": "Nur einzigartig",
+    "explorer.sortBy": "Sortierung",
+    "explorer.sortName": "Name",
+    "explorer.sortCost": "Kosten",
+    "explorer.sortHp": "Trefferpunkte",
+    "explorer.sortDps": "Schaden/s",
+    "explorer.sortSpeed": "Tempo",
+    "explorer.sortAge": "Zeitalter",
     "explorer.colUnit": "Einheit",
     "explorer.colRole": "Rolle",
     "explorer.colAge": "Alter",
@@ -132,6 +170,8 @@ export const STRINGS = {
     "explorer.uniqueUnit": "Einzigartige Einheit",
     "explorer.specialFormation": "Spezialformation",
     "explorer.civsCount": ({ n }) => `${n} Zivilisationen`,
+    "explorer.civBriefing": "Zivilisations-Briefing",
+    "explorer.civUniqueCount": ({ n }) => `${n} einzigartige Einheiten`,
     "explorer.openInLab": "Im Counter-Lab öffnen",
     "explorer.effectLogic": "Effektivitäts-Logik",
     "explorer.strongAgainst": "Stark gegen",
@@ -147,11 +187,13 @@ export const STRINGS = {
     "explorer.hp": "Trefferpunkte",
     "explorer.meleeArmor": "Nahkampfrüstung",
     "explorer.rangedArmor": "Fernkampfrüstung",
+    "explorer.rangedRes": "Fernkampf-Resistenz",
     "explorer.movement": "Bewegung",
     "explorer.tilesPerSec": "Felder/s",
     "explorer.population": "Bevölkerung",
     "explorer.weapons": "Bewaffnung",
     "explorer.damage": ({ d }) => `${d} Schaden`,
+    "explorer.damageBurst": ({ d, count }) => `${count} × ${d} Schaden`,
     "explorer.attackSpeed": "Angriffstempo",
     "explorer.range": "Reichweite",
     "explorer.bonusGroups": "Bonus-Gruppen",
@@ -160,6 +202,14 @@ export const STRINGS = {
       "Keine direkte Angriffswaffe – diese Einheit gewinnt über Support.",
     "explorer.totalValue": "Gesamtwert",
     "explorer.productionTime": "Produktionszeit",
+    "explorer.ageScaling": "Zeitalter-Entwicklung",
+    "explorer.ageCol": "Zeitalter",
+    "explorer.traitsTitle": "Stärken & Schwächen (Spieldaten)",
+    "explorer.flagSplash": "Flächenschaden",
+    "explorer.flagCleave": "Infanterie-Cleave",
+    "explorer.flagBrace": "Fängt Kavallerie-Anritt ab",
+    "explorer.flagHpPct": ({ pct }) => `+${pct} % Gegner-Max-LP`,
+    "explorer.flagRes": ({ pct }) => `${pct} % Fernkampf-Resistenz`,
     "explorer.usageTarget": "Zielpriorität",
     "explorer.usageTargetBody":
       "Greife zuerst Einheiten an, gegen deren Klasse ein echter Bonus hinterlegt ist. Überkill vermeiden, Feuer verteilen.",
@@ -167,9 +217,9 @@ export const STRINGS = {
     "explorer.formRanged":
       "Breite Linie und Abstand. Die Frontlinie muss Kontakt verhindern.",
     "explorer.formCav":
-      "Seitlich ansetzen, nicht frontal in Speere oder Engpässe.",
+      "Seitlich ansetzen, nicht frontal in Speere, Pikeniere, Gallowglass oder Engpässe.",
     "explorer.formSiege":
-      "Hinter der Armee parken, Sicht geben und nie ungeschützt rotieren.",
+      "Hinter der Armee parken, Sicht geben und gegen Kavallerie-Flanken absichern.",
     "explorer.formMelee":
       "Kontaktfläche kontrollieren: nicht alle Einheiten gleichzeitig einkesseln lassen.",
     "explorer.usageBail": "Abbruchregel",
@@ -180,12 +230,19 @@ export const STRINGS = {
     "drill.kicker": "Entscheidungs-Drill",
     "drill.title": "Erkennen. Antworten. Kämpfen.",
     "drill.intro":
-      "Nicht raten, sondern lesen: Klasse, Timing, Budget und Raum. Ein echter Counter ist eine Entscheidungskette.",
+      "Nicht raten, sondern lesen: Klasse, Timing, Budget und Raum. Trainiere universell oder gezielt mit dem Roster deiner Zivilisation.",
     "drill.streak": "Serie",
+    "drill.bestStreak": "Bestserie",
+    "drill.accuracy": "Quote",
     "drill.correct": "Richtig",
     "drill.played": "Gespielt",
     "drill.situation": ({ n }) => `Situation ${n}`,
     "drill.targetTime": "12 Sekunden Zielzeit",
+    "drill.zenLabel": "Ohne Zeitdruck",
+    "drill.modeTimed": "12 s Timer",
+    "drill.modeZen": "Zen-Modus",
+    "drill.ageMix": "Mix II–IV",
+    "drill.civRoster": "Antworten aus",
     "drill.enemyMassing": "Der Gegner massiert",
     "drill.condResources": "720 Ressourcen",
     "drill.condOpen": "Offenes Feld",
@@ -197,12 +254,14 @@ export const STRINGS = {
     "drill.bestHere": ({ name }) => `${name} ist hier die beste Antwort.`,
     "drill.wouldBeBetter": ({ name }) => `${name} wäre zuverlässiger.`,
     "drill.nextSituation": "Nächste Situation",
+    "drill.openInLab": "Im Lab prüfen",
     "drill.keyRule": "Merksatz",
     "drill.keyRuleTitle": "Erst erkennen, dann produzieren.",
     "drill.keyRuleBody":
       "Scoute die Produktionsgebäude, nicht erst die fertige Armee. Ein Counter, der 90 Sekunden zu spät kommt, ist keiner.",
     "drill.retry": "Neu versuchen",
     "drill.start": "Countdown starten",
+    "drill.startZen": "Drill starten",
     "drill.timeUp": "Zeit abgelaufen",
 
     // Fight IQ
@@ -256,7 +315,7 @@ export const STRINGS = {
     "iq.targets.lead":
       "Schieße nicht auf das Nächste, sondern auf das Richtige.",
     "iq.targets.body":
-      "Springalds auf Belagerung, Armbrüste auf schwere Ziele, Reiter in die Fernkampflinie. Überkill kostet Salven und damit Kämpfe.",
+      "Springalds auf Nahkampf-Infanterie, Kavallerie oder Kanonen auf Belagerung, Armbrüste auf schwere Ziele, Reiter in die Fernkampflinie. Überkill kostet Salven und damit Kämpfe.",
     "iq.targets.cue": "Shift-Fokus in kleinen Gruppen, dann neu bewerten.",
     "iq.switch.title": "Wechsle, bevor du musst",
     "iq.switch.lead":
@@ -267,19 +326,23 @@ export const STRINGS = {
       "Eine zweite Einheit behebt meist mehr als ein Upgrade auf der falschen.",
 
     // Methodik-Dialog
-    "meth.badge": "Transparente Methodik",
+    "meth.badge": "Transparente Methodik · Modell v3",
     "meth.close": "Schließen",
     "meth.title": "Was dieser Score kann – und was nicht.",
     "meth.desc":
-      "WAR ROOM ist ein Lernmodell, kein frame-genauer Kampfsimulator. Es erklärt natürliche Vorteile und zwingt die wichtigsten Variablen sichtbar in die Entscheidung.",
+      "WAR ROOM ist ein erklärbares Lernmodell, kein frame-genauer Kampfsimulator. Modell v3 berücksichtigt Mehrfachsalven, Belagerungs-Fernkampfresistenz, echte Schmiede-Upgrades, Kavallerie-Abfangen und 2v2-Armeekompositionen.",
     "meth.entries": "militärische Einträge",
     "meth.civs": "Zivilisationen",
     "meth.pairings": "gerichtete Paarungen",
     "meth.whatIn": "Was einfließt",
-    "meth.in1": "Klassen- und Bonus-Schaden aus den aktuellen Einheitendaten",
-    "meth.in2": "Trefferpunkte, Rüstung, Angriffstempo und Reichweite",
-    "meth.in3": "Kostenvergleich oder gleiche Einheitenzahl",
-    "meth.in4": "Gelände, Micro-Niveau und relativer Upgrade-Vorteil",
+    "meth.in1":
+      "Klassen- und Bonus-Schaden sowie Mehrfachsalven (z. B. Zhuge Nu 3×, Galeere 5×)",
+    "meth.in2":
+      "Trefferpunkte, Rüstung, Belagerungs-Resistenz (bis 95 %), Tempo und Reichweite",
+    "meth.in3":
+      "Ressourcen-Budget (480–2400) oder 1 : 1 sowie 2v2-Kreuzmatrizen",
+    "meth.in4":
+      "Gelände, Micro-Niveau, Kiting und echte Schmiede-Upgrades (+1 Angriff / +1 Rüstung)",
     "meth.limits": "Wichtige Grenzen",
     "meth.limitsBody":
       "Zivilisationsboni, aktivierte Fähigkeiten, Landmark-Effekte, Formationstiefe, echte Pfadfindung und Patch-Sonderfälle können das Resultat drehen. Deshalb zeigt die App zusätzlich eine Modell-Sicherheit und markiert enge Ergebnisse als Skill-Matchup.",
@@ -291,10 +354,11 @@ export const STRINGS = {
     "meth.disclaimer":
       "Einheitenwerte stammen aus den Spieldateien via aoe4world/data. Age of Empires IV und zugehörige Bezeichnungen sind Eigentum ihrer jeweiligen Rechteinhaber. Dieses unabhängige Lernprojekt ist nicht mit Microsoft verbunden.",
     "meth.dataStamp": ({ commit }) => `Datenstand: aoe4world/data @ ${commit}`,
+    "meth.dataPatch": ({ patch }) => `Patch ${patch}`,
     "meth.privacy":
       "Anonyme, cookielose Statistik via GoatCounter – keine Cookies, keine seitenübergreifende Verfolgung.",
 
-    // v2: Vorteilsskala, Rechnung, Zeitalter-Werte
+    // v2/v3: Vorteilsskala, Rechnung, Zeitalter-Werte
     "lab.gaugeTitle": "Vorteilsskala",
     "lab.gaugeHint":
       "Logarithmische Skala: jede Markierung verdoppelt die Kampfkraft. Der mittlere Bereich ist das Skill-Matchup.",
@@ -306,10 +370,24 @@ export const STRINGS = {
     "lab.calcFormula":
       "Kampfkraft = √(Schaden/s × Trefferpunkte) × Einheiten × Taktikfaktoren (Lanchester-Quadratgesetz, Wurzelform).",
     "lab.calc.weapon": "Waffe",
-    "lab.calc.hit": "Schaden je Treffer",
-    "lab.calc.hitDetail": ({ damage, bonus, armor }) =>
-      `${damage}${bonus ? ` + ${bonus} Bonus` : ""}${armor ? ` − ${armor} Rüstung` : ""}`,
-    "lab.calc.siegeArmor": "Belagerung ignoriert Rüstung",
+    "lab.calc.hit": "Schaden je Salve",
+    "lab.calc.hitDetail": ({
+      damage,
+      upgrade,
+      bonus,
+      hpPct,
+      armor,
+      resistance,
+      shots,
+    }) => {
+      const parts = [
+        `${damage}${upgrade ? ` + ${upgrade} Schmiede` : ""}${bonus ? ` + ${bonus} Bonus` : ""}${hpPct ? ` + ${hpPct} %LP` : ""}${armor ? ` − ${armor} Rüstung` : ""}`,
+      ];
+      if (resistance) parts.push(`−${resistance} % Res.`);
+      if (shots && shots > 1) parts.push(`× ${shots} Salve`);
+      return parts.join(" · ");
+    },
+    "lab.calc.siegeArmor": "Belagerung ignoriert Rüstung & Resistenz",
     "lab.calc.dps": "Schaden pro Sekunde",
     "lab.calc.dpsDetail": ({ hit, speed }) => `${hit} ÷ ${speed} s`,
     "lab.calc.hp": "Trefferpunkte",
@@ -319,10 +397,10 @@ export const STRINGS = {
     "lab.calc.unitStrength": "Stärke je Einheit",
     "lab.calc.unitStrengthDetail": "√(Schaden/s × LP)",
     "lab.calc.opening": "Eröffnung",
-    "lab.calc.openingDetail": ({ free, burst }) =>
+    "lab.calc.openingDetail": ({ free, burst, braced }) =>
       [
         free ? `${free} frei beim Anlaufen` : null,
-        burst ? `${burst} Sturmangriff` : null,
+        braced ? "Anritt abgefangen" : burst ? `${burst} Sturmangriff` : null,
       ]
         .filter(Boolean)
         .join(" + ") || "–",
@@ -334,7 +412,7 @@ export const STRINGS = {
     "lab.factor.micro": "Micro",
     "lab.factor.kite": "Kiting",
     "lab.factor.splash": "Fläche",
-    "lab.factor.upgrade": "Upgrade",
+    "lab.factor.upgrade": "Tech",
     "lab.showCalc": "Rechnung anzeigen",
     "lab.hideCalc": "Rechnung ausblenden",
     "lab.answersFrom": "Antworten aus",
@@ -342,7 +420,7 @@ export const STRINGS = {
       "Keine baubare Antwort in dieser Zivilisation und diesem Zeitalter.",
     "explorer.valuesFor": "Werte für",
     "explorer.dps": "Schaden/s",
-    "explorer.burstWeapon": "Sturmangriff – einmalig beim Kontakt",
+    "explorer.burstWeapon": "Sturmangriff / periodischer Wurf",
     "explorer.siegeDamage": "Belagerungsschaden – ignoriert Rüstung",
     "explorer.bonusVs": ({ value, target }) => `+${value} gegen ${target}`,
     "explorer.ratioLabel": ({ value }) => `Kampfkraft ${value}`,
@@ -355,10 +433,10 @@ export const STRINGS = {
       "Fortschritt: +4 % je richtiger Drill-Antwort, +6 % je angewendeter Kampfregel.",
     "shell.progressShort": "Fortschritt",
     "meth.in5":
-      "Zeitalter-Werte, Anlaufzeit (Reichweite ÷ Tempo), Sturmangriffe und Belagerungsschaden ohne Rüstung",
+      "Zeitalter-Werte, Anlaufzeit (Reichweite ÷ Tempo), Sturmangriffe, Kavallerie-Brace und Belagerungsschaden ohne Rüstung",
     "meth.formula":
       "Kampfkraft = √(Schaden/s × LP) × Einheiten × Taktikfaktoren. Das Verhältnis beider Seiten wird auf einer log₂-Skala bewertet: ab ±0,3 leichter Vorteil, ab ±0,78 klarer Counter.",
-    "meth.dataDate": ({ date }) => `Patch-Stand ${date}`,
+    "meth.dataDate": ({ date }) => `Stand ${date}`,
   },
   en: {
     "lang.switch": "Switch language",
@@ -387,12 +465,14 @@ export const STRINGS = {
 
     "picker.civ": "Civilization",
     "picker.allCivs": "All civilizations",
+    "picker.expansion": "Expansion",
     "picker.searchUnit": "Search unit",
     "picker.searchPlaceholder": "Search unit …",
     "picker.categories": "Unit categories",
     "picker.unitsCount": ({ n }) => `${n} units`,
     "picker.allRoles": "All roles",
     "picker.empty": "No unit matches these filters.",
+    "picker.newDlc": "DLC",
 
     "lab.change": ({ name }) => `Change ${name}`,
     "lab.mine": "My unit",
@@ -405,15 +485,18 @@ export const STRINGS = {
     "lab.variables": "Combat variables",
     "lab.variablesSub": "This swings close matchups",
     "lab.variablesHelp":
-      "These sliders only change the rating, not the units. They model upgrades, terrain and control.",
+      "These controls feed directly into the maths: Blacksmith upgrades (+1 attack/+1 armour per tier), budget, terrain and micro.",
     "lab.compare": "Compare",
     "lab.compareHelp":
       "“Resources” compares equally priced armies (fair mass). “1 : 1” compares single units.",
     "lab.resources": "Resources",
     "lab.oneVsOne": "1 : 1",
-    "lab.myUpgrade": "My upgrade",
+    "lab.budget": "Budget",
+    "lab.budgetHelp":
+      "Resource budget per side in equal-resource mode (480 skirmish up to 2400 late-game clash).",
+    "lab.myUpgrade": "Blacksmith lead",
     "lab.upgradeHelp":
-      "Lead of your attack/armour upgrades over the enemy (−2 to +2).",
+      "Real attack and armour upgrade lead (+1/+1 per tier, −2 to +2).",
     "lab.upgradeDown": "Increase upgrade disadvantage",
     "lab.upgradeUp": "Increase upgrade advantage",
     "lab.terrain": "Terrain",
@@ -422,7 +505,7 @@ export const STRINGS = {
     "lab.terrainForest": "Forest",
     "lab.micro": "Micro",
     "lab.microHelp":
-      "How cleanly you control your units. Good micro rewards range and speed.",
+      "How cleanly you control your units. Good micro rewards range, focus fire and speed.",
     "lab.microAmove": "A-move",
     "lab.microSolid": "Solid",
     "lab.microStrong": "Strong",
@@ -440,6 +523,8 @@ export const STRINGS = {
     "lab.equalCount": "Equal count",
     "lab.age": "Age",
     "lab.reset": "Reset",
+    "lab.share": "Copy link",
+    "lab.copied": "Copied",
     "lab.versus": "vs",
     "lab.swap": "Swap units",
     "lab.confidence": ({ value }) => `${value}% model confidence`,
@@ -454,12 +539,36 @@ export const STRINGS = {
     "lab.legendCounter": "Clear counter",
     "lab.legendSkill": "Skill matchup",
     "lab.legendLoss": "Hard loss",
+    "lab.presetsLabel": "Quick presets",
+    "lab.modeDuel": "1v1 Matchup",
+    "lab.modeComp": "Army Comp 2v2",
+
+    // Army Comp 2v2
+    "comp.myArmy": "My army",
+    "comp.enemyArmy": "Enemy army",
+    "comp.slot1": "Core",
+    "comp.slot2": "Partner",
+    "comp.split": "Budget split",
+    "comp.matrixTitle": "Cross-matchup matrix",
+    "comp.matrixSub":
+      "Every pairing at the selected age – click any cell to inspect in 1v1",
+    "comp.focusTitle": "Focus-fire plan",
+    "comp.focusArrow": ({ mine, enemy, ratio }) =>
+      `${mine} focuses ${enemy} (${ratio})`,
+    "comp.weakLinkTitle": "Biggest weak link",
+    "comp.weakLinkBody": ({ mine, enemy, ratio }) =>
+      `${enemy} punishes ${mine} (${ratio}) — deny contact or eliminate first.`,
+    "comp.noWeakLink": "No severe weak link detected in this composition.",
+    "comp.partnersTitle": "Best partner for",
+    "comp.partnersSub": "Complements your core unit against this enemy comp.",
+    "comp.pickHint": "Pick a unit on the left to fill the active slot.",
 
     "res.food": "Food",
     "res.wood": "Wood",
     "res.gold": "Gold",
     "res.stone": "Stone",
     "res.oliveoil": "Olive oil",
+    "res.silver": "Silver",
     "stat.life": "Life",
     "stat.attack": "Attack",
     "stat.armor": "Armour",
@@ -471,6 +580,13 @@ export const STRINGS = {
     "explorer.category": "Category",
     "explorer.allAges": "All ages",
     "explorer.uniqueOnly": "Unique only",
+    "explorer.sortBy": "Sort by",
+    "explorer.sortName": "Name",
+    "explorer.sortCost": "Cost",
+    "explorer.sortHp": "Hit points",
+    "explorer.sortDps": "Damage/s",
+    "explorer.sortSpeed": "Speed",
+    "explorer.sortAge": "Age",
     "explorer.colUnit": "Unit",
     "explorer.colRole": "Role",
     "explorer.colAge": "Age",
@@ -481,6 +597,8 @@ export const STRINGS = {
     "explorer.uniqueUnit": "Unique unit",
     "explorer.specialFormation": "Special formation",
     "explorer.civsCount": ({ n }) => `${n} civilizations`,
+    "explorer.civBriefing": "Civilization briefing",
+    "explorer.civUniqueCount": ({ n }) => `${n} unique units`,
     "explorer.openInLab": "Open in counter lab",
     "explorer.effectLogic": "Effectiveness logic",
     "explorer.strongAgainst": "Strong against",
@@ -496,11 +614,13 @@ export const STRINGS = {
     "explorer.hp": "Hit points",
     "explorer.meleeArmor": "Melee armour",
     "explorer.rangedArmor": "Ranged armour",
+    "explorer.rangedRes": "Ranged resistance",
     "explorer.movement": "Movement",
     "explorer.tilesPerSec": "tiles/s",
     "explorer.population": "Population",
     "explorer.weapons": "Weapons",
     "explorer.damage": ({ d }) => `${d} damage`,
+    "explorer.damageBurst": ({ d, count }) => `${count} × ${d} damage`,
     "explorer.attackSpeed": "Attack speed",
     "explorer.range": "Range",
     "explorer.bonusGroups": "Bonus groups",
@@ -509,6 +629,14 @@ export const STRINGS = {
       "No direct attack weapon – this unit wins through support.",
     "explorer.totalValue": "Total value",
     "explorer.productionTime": "Production time",
+    "explorer.ageScaling": "Age progression",
+    "explorer.ageCol": "Age",
+    "explorer.traitsTitle": "Strengths & weaknesses (game data)",
+    "explorer.flagSplash": "Area splash",
+    "explorer.flagCleave": "Infantry cleave",
+    "explorer.flagBrace": "Braces cavalry charges",
+    "explorer.flagHpPct": ({ pct }) => `+${pct}% enemy max HP`,
+    "explorer.flagRes": ({ pct }) => `${pct}% ranged resistance`,
     "explorer.usageTarget": "Target priority",
     "explorer.usageTargetBody":
       "Attack units your weapon has a real class bonus against first. Avoid overkill, spread your fire.",
@@ -516,9 +644,9 @@ export const STRINGS = {
     "explorer.formRanged":
       "Wide line and distance. The front line has to prevent contact.",
     "explorer.formCav":
-      "Engage from the side, not head-on into spears or chokes.",
+      "Engage from the side, not head-on into spears, pikemen, gallowglass or chokes.",
     "explorer.formSiege":
-      "Park behind the army, give vision and never rotate unescorted.",
+      "Park behind the army, give vision and screen against cavalry flanks.",
     "explorer.formMelee":
       "Control the contact area: don't let all units get surrounded at once.",
     "explorer.usageBail": "Bail-out rule",
@@ -528,12 +656,19 @@ export const STRINGS = {
     "drill.kicker": "Decision drill",
     "drill.title": "Read. Answer. Fight.",
     "drill.intro":
-      "Don't guess, read: class, timing, budget and space. A real counter is a chain of decisions.",
+      "Don't guess, read: class, timing, budget and space. Practice universally or lock answers to your main civilization's roster.",
     "drill.streak": "Streak",
+    "drill.bestStreak": "Best",
+    "drill.accuracy": "Accuracy",
     "drill.correct": "Correct",
     "drill.played": "Played",
     "drill.situation": ({ n }) => `Situation ${n}`,
     "drill.targetTime": "12 second target time",
+    "drill.zenLabel": "Untimed practice",
+    "drill.modeTimed": "12s timer",
+    "drill.modeZen": "Zen mode",
+    "drill.ageMix": "Mix II–IV",
+    "drill.civRoster": "Answers from",
     "drill.enemyMassing": "The enemy is massing",
     "drill.condResources": "720 resources",
     "drill.condOpen": "Open field",
@@ -545,12 +680,14 @@ export const STRINGS = {
     "drill.bestHere": ({ name }) => `${name} is the best answer here.`,
     "drill.wouldBeBetter": ({ name }) => `${name} would be more reliable.`,
     "drill.nextSituation": "Next situation",
+    "drill.openInLab": "Inspect in Lab",
     "drill.keyRule": "Key rule",
     "drill.keyRuleTitle": "Scout first, then produce.",
     "drill.keyRuleBody":
       "Scout the production buildings, not the finished army. A counter that arrives 90 seconds too late isn't one.",
     "drill.retry": "Try again",
     "drill.start": "Start countdown",
+    "drill.startZen": "Start drill",
     "drill.timeUp": "Time's up",
 
     "iq.heroTitle": "The counter is only the beginning.",
@@ -601,7 +738,7 @@ export const STRINGS = {
     "iq.targets.title": "Target by value",
     "iq.targets.lead": "Don't shoot the nearest, shoot the right one.",
     "iq.targets.body":
-      "Springalds on siege, crossbows on heavy targets, riders into the ranged line. Overkill costs volleys and therefore fights.",
+      "Springalds on melee infantry, cavalry or cannons on siege, crossbows on heavy targets, riders into the ranged line. Overkill costs volleys and therefore fights.",
     "iq.targets.cue": "Shift-focus in small groups, then reassess.",
     "iq.switch.title": "Switch before you must",
     "iq.switch.lead":
@@ -611,19 +748,23 @@ export const STRINGS = {
     "iq.switch.cue":
       "A second unit usually fixes more than an upgrade on the wrong one.",
 
-    "meth.badge": "Transparent methodology",
+    "meth.badge": "Transparent methodology · Model v3",
     "meth.close": "Close",
     "meth.title": "What this score can do – and what it can't.",
     "meth.desc":
-      "WAR ROOM is a learning model, not a frame-exact combat simulator. It explains natural advantages and forces the key variables visibly into the decision.",
+      "WAR ROOM is an explainable learning model, not a frame-exact combat simulator. Model v3 accounts for multi-shot volleys, siege ranged resistance, real Blacksmith upgrades, cavalry bracing and 2v2 army compositions.",
     "meth.entries": "military entries",
     "meth.civs": "civilizations",
     "meth.pairings": "directed pairings",
     "meth.whatIn": "What goes in",
-    "meth.in1": "Class and bonus damage from the current unit data",
-    "meth.in2": "Hit points, armour, attack speed and range",
-    "meth.in3": "Cost comparison or equal unit count",
-    "meth.in4": "Terrain, micro level and relative upgrade advantage",
+    "meth.in1":
+      "Class and bonus damage plus multi-shot volleys (e.g. Zhuge Nu 3×, Galley 5×)",
+    "meth.in2":
+      "Hit points, armour, siege ranged resistance (up to 95%), speed and range",
+    "meth.in3":
+      "Resource budget (480–2400) or 1 : 1 plus 2v2 cross-matchup matrices",
+    "meth.in4":
+      "Terrain, micro level, kiting and real Blacksmith upgrades (+1 attack / +1 armour)",
     "meth.limits": "Important limits",
     "meth.limitsBody":
       "Civilization bonuses, activated abilities, landmark effects, formation depth, real pathfinding and patch special cases can flip the result. That is why the app also shows a model confidence and marks close results as a skill matchup.",
@@ -636,6 +777,7 @@ export const STRINGS = {
       "Unit values come from the game files via aoe4world/data. Age of Empires IV and related marks are property of their respective owners. This independent learning project is not affiliated with Microsoft.",
     "meth.dataStamp": ({ commit }) =>
       `Data snapshot: aoe4world/data @ ${commit}`,
+    "meth.dataPatch": ({ patch }) => `Patch ${patch}`,
     "meth.privacy":
       "Anonymous, cookieless stats via GoatCounter – no cookies, no cross-site tracking.",
 
@@ -650,10 +792,24 @@ export const STRINGS = {
     "lab.calcFormula":
       "Combat power = √(damage/s × hit points) × units × tactical factors (Lanchester square law, root form).",
     "lab.calc.weapon": "Weapon",
-    "lab.calc.hit": "Damage per hit",
-    "lab.calc.hitDetail": ({ damage, bonus, armor }) =>
-      `${damage}${bonus ? ` + ${bonus} bonus` : ""}${armor ? ` − ${armor} armour` : ""}`,
-    "lab.calc.siegeArmor": "siege ignores armour",
+    "lab.calc.hit": "Damage per volley",
+    "lab.calc.hitDetail": ({
+      damage,
+      upgrade,
+      bonus,
+      hpPct,
+      armor,
+      resistance,
+      shots,
+    }) => {
+      const parts = [
+        `${damage}${upgrade ? ` + ${upgrade} smith` : ""}${bonus ? ` + ${bonus} bonus` : ""}${hpPct ? ` + ${hpPct} %HP` : ""}${armor ? ` − ${armor} armour` : ""}`,
+      ];
+      if (resistance) parts.push(`−${resistance}% res.`);
+      if (shots && shots > 1) parts.push(`× ${shots} volley`);
+      return parts.join(" · ");
+    },
+    "lab.calc.siegeArmor": "siege ignores armour & resistance",
     "lab.calc.dps": "Damage per second",
     "lab.calc.dpsDetail": ({ hit, speed }) => `${hit} ÷ ${speed} s`,
     "lab.calc.hp": "Hit points",
@@ -663,10 +819,10 @@ export const STRINGS = {
     "lab.calc.unitStrength": "Strength per unit",
     "lab.calc.unitStrengthDetail": "√(damage/s × HP)",
     "lab.calc.opening": "Opening",
-    "lab.calc.openingDetail": ({ free, burst }) =>
+    "lab.calc.openingDetail": ({ free, burst, braced }) =>
       [
         free ? `${free} free on approach` : null,
-        burst ? `${burst} charge` : null,
+        braced ? "charge braced" : burst ? `${burst} charge` : null,
       ]
         .filter(Boolean)
         .join(" + ") || "–",
@@ -678,14 +834,14 @@ export const STRINGS = {
     "lab.factor.micro": "Micro",
     "lab.factor.kite": "Kiting",
     "lab.factor.splash": "Area",
-    "lab.factor.upgrade": "Upgrade",
+    "lab.factor.upgrade": "Tech",
     "lab.showCalc": "Show the maths",
     "lab.hideCalc": "Hide the maths",
     "lab.answersFrom": "Answers from",
     "lab.railEmpty": "No trainable answer in this civilization and age.",
     "explorer.valuesFor": "Values for",
     "explorer.dps": "Damage/s",
-    "explorer.burstWeapon": "Charge – once on contact",
+    "explorer.burstWeapon": "Charge / periodic throw",
     "explorer.siegeDamage": "Siege damage – ignores armour",
     "explorer.bonusVs": ({ value, target }) => `+${value} vs ${target}`,
     "explorer.ratioLabel": ({ value }) => `Combat power ${value}`,
@@ -698,9 +854,9 @@ export const STRINGS = {
       "Progress: +4% per correct drill answer, +6% per applied combat rule.",
     "shell.progressShort": "Progress",
     "meth.in5":
-      "Age-specific values, approach time (range ÷ speed), charges and siege damage that ignores armour",
+      "Age-specific values, approach time (range ÷ speed), charges, cavalry bracing and armour-ignoring siege damage",
     "meth.formula":
       "Combat power = √(damage/s × HP) × units × tactical factors. The ratio of both sides is rated on a log₂ scale: ±0.3 is a slight edge, ±0.78 a clear counter.",
-    "meth.dataDate": ({ date }) => `Patch snapshot ${date}`,
+    "meth.dataDate": ({ date }) => `Snapshot ${date}`,
   },
 };

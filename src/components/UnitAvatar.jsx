@@ -32,8 +32,9 @@ const CATEGORY_GLYPHS = {
 };
 
 // memo: das Avatar wird über Lab, Explorer, Picker und Drills dutzendfach
-// gerendert; bei stabilen Props sparen wir unnötige Re-Renders (inkl. Bild-
-// Ladezustand), wenn Elternkomponenten sich aktualisieren.
+// gerendert; bei stabilen Props sparen wir unnötige Re-Renders.
+// failedSrc statt boolean stellt sicher, dass ein Einheitenwechsel bei gleicher
+// Komponenteninstanz automatisch wieder das neue Bild lädt.
 function UnitAvatar({
   unit,
   size = "medium",
@@ -41,7 +42,10 @@ function UnitAvatar({
   decorative = false,
 }) {
   const { unitName } = useI18n();
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState(
+    /** @type {string | null} */ (null),
+  );
+  const failed = !unit.icon || failedSrc === unit.icon;
   const name = unitName(unit);
   const [width, height] = SIZE_DIMENSIONS[size] ?? SIZE_DIMENSIONS.medium;
   const Glyph = CATEGORY_GLYPHS[unit.category] ?? Sparkles;
@@ -52,7 +56,7 @@ function UnitAvatar({
       className={`unit-avatar unit-avatar--${size} ${className}`}
       data-category={unit.category}
     >
-      {failed || !unit.icon ? (
+      {failed ? (
         <span
           className="unit-avatar__fallback"
           aria-hidden="true"
@@ -73,7 +77,7 @@ function UnitAvatar({
           decoding="async"
           width={width}
           height={height}
-          onError={() => setFailed(true)}
+          onError={() => setFailedSrc(unit.icon ?? "")}
         />
       )}
     </span>

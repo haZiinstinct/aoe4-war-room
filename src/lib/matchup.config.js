@@ -1,12 +1,14 @@
-// Tuning-Konstanten des Matchup-Lernmodells (v2).
+// Tuning-Konstanten des Matchup-Lernmodells (v3).
 //
 // Das Modell ist ein erklärbares Lernwerkzeug, kein frame-genauer Kampf-
 // simulator. Grundlage ist Lanchesters Quadratgesetz: Die Kampfkraft einer
 // Gruppe wächst mit der Anzahl N und mit √(Schaden/s · Trefferpunkte) je
 // Einheit. Das Ergebnis-Ratio (Angreifer / Verteidiger) ist damit linear in der
-// Einheitenzahl und in der Wurzel aus DPS × LP. Darauf sitzen wenige, benannte
-// und physikalisch begründete Faktoren: freier Schaden beim Anlaufen,
-// Sturmangriff beim Kontakt, Gelände, Micro, Flächenschaden und Upgrades.
+// Einheitenzahl und in der Wurzel aus DPS × LP. Darauf sitzen benannte,
+// physikalisch begründete Spielmechaniken: Mehrfachsalven (burstCount),
+// Belagerungs-Fernkampfresistenz (Season 9+), echte Schmiede-Upgrades (+1/+1),
+// Kavallerie-Abfangen (Brace), freier Schaden beim Anlaufen, Gelände, Micro
+// und Flächenschaden.
 
 /** Grenzwerte auf log2(Ratio) — symmetrisch um 0. */
 export const EDGE_THRESHOLDS = {
@@ -43,8 +45,9 @@ export const MICRO_RANGE_SCALE = { stark: 1.15, solide: 0.85, amove: 0.4 };
 
 /** Flächenschaden-/Spezialfaktoren (nur im Ressourcen-Vergleich: Gruppen). */
 export const SPLASH = {
-  siegeVsSoft: 2.1, // Mangonel & Co. treffen mehrere gruppierte Ziele je Schuss
-  antiInfantryMelee: 1.45, // Cleave-Nahkämpfer gegen Infanterie-Blöcke
+  siegeVsSoft: 2.25, // Mangonel, Bienennest, Ribauldequin, Springald-Durchschlag
+  kamikazeVsShip: 1.35, // Sprengschiffe treffen im Pulk mehrere Schiffe
+  antiInfantryMelee: 1.45, // Cleave-Nahkämpfer (Landsknecht, Gallowglass …) gegen Infanterie
 };
 
 export const TUNING = {
@@ -52,6 +55,8 @@ export const TUNING = {
   fallbackHp: 75, // LP-Ersatz, falls Datensatz keine liefert
   dpsFloor: 0.05, // Mindest-DPS im geometrischen Mittel
   speedFloor: 0.5, // langsamste anrechenbare Angriffszeit (s)
+  scatterExponent: 0.75, // effektiver Trefferanteil bei Streusalven (Mangonel 3×, Bienennest 7×, Ribauldequin 12×)
+  kamikazeCycle: 3.4, // effektiver Zyklus (s) einer Einmal-Explosion (Sprengschiff)
   emptyWeaponDps: 0.05, // Ersatz-DPS für waffenlose Einheiten
   countFloor: 0.35, // min. Einheitenzahl im Ressourcenvergleich (teure Units)
   costFallback: 180, // Ersatzkosten, falls costs.total = 0
@@ -59,12 +64,15 @@ export const TUNING = {
   approachSpeedFloor: 0.4, // langsamste anrechenbare Laufgeschwindigkeit
   approachWeight: 1, // 1 = freier Schaden zählt 1:1 relativ zu den Gegner-LP
   approachCap: 0.9, // Deckel: mehr als ~90 % der Gegner-LP vorab zählt nicht
-  burstWeight: 0.6, // Sturmangriff trifft nicht jede Einheit sauber
+  burstWeight: 0.6, // Sturmangriff/Wurf trifft nicht jede Einheit sauber
   // Klassenbonus wirkt über die reine DPS hinaus: Er definiert die
   // Produktionsantwort und skaliert mit Fokusfeuer auf das richtige Ziel.
   bonusWeight: 0.7, // Gewicht von Bonus / Grundschaden
   bonusCap: 0.75, // Deckel des Fokus-Faktors
-  upgradeStep: 0.08, // Taktikbonus je Upgrade-Stufe Vorsprung
+  // Schmiede-Upgrades wirken primär direkt als +1 Angriff & +1/+1 Rüstung;
+  // zusätzlich bildet ein kleiner Tech-Faktor (3 %/Stufe) Uni-/Belagerungs-
+  // Techs ab, damit der Regler auch bei reinen Belagerungsduellen wirkt.
+  upgradeStep: 0.03,
   ratioFloor: 0.01, // Divisions-Schutz beim Ratio
   confidenceBase: 52, // Basis-Konfidenz in %
   confidenceScale: 20, // Konfidenz-Zuwachs je |log2(ratio)|

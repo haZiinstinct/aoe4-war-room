@@ -1,14 +1,18 @@
 import {
+  AlertTriangle,
   ArrowDown,
   ArrowLeftRight,
   Calculator,
+  Check,
   ChevronDown,
   ChevronRight,
   Coins,
   Crosshair,
   Footprints,
   Info,
-  Map,
+  Layers,
+  Link2,
+  Map as MapIcon,
   Minus,
   Mountain,
   Plus,
@@ -16,6 +20,7 @@ import {
   Shield,
   Sparkles,
   Swords,
+  Target,
   Trees,
   Trophy,
   Users,
@@ -26,9 +31,11 @@ import { romanAge } from "../data/localization";
 import { useI18n } from "../i18n/LanguageProvider.jsx";
 import { EDGE_DISPLAY_LIMIT, EDGE_THRESHOLDS } from "../lib/matchup.config";
 import {
+  calculateCompMatchup,
   calculateMatchup,
   DEFAULT_SETTINGS,
   formatRatio,
+  getBestCompPartners,
   getCounterCandidates,
   statsAt,
 } from "../lib/matchup";
@@ -37,6 +44,9 @@ import UnitPicker from "./UnitPicker";
 
 // Wie viele direkte Counter-Vorschläge das Lab anzeigt.
 const COUNTER_SUGGESTIONS_LIMIT = 5;
+const AGES = [2, 3, 4];
+const BUDGETS = [480, 720, 1440, 2400];
+const SPLITS = [0.7, 0.5, 0.3];
 const FACTOR_KEYS = [
   "focus",
   "approach",
@@ -45,6 +55,16 @@ const FACTOR_KEYS = [
   "kite",
   "splash",
   "upgrade",
+];
+
+// Kuratierte Schnellstart-Matchups inkl. Raiders of the North (Vikings & Scots).
+const PRESET_MATCHUPS = [
+  { mine: "gallowglass", enemy: "jylland-knight", age: 3, dlc: true },
+  { mine: "sk-ne-crossbowmen", enemy: "hirdman", age: 3, dlc: true },
+  { mine: "longship", enemy: "drakkar", age: 2, dlc: true },
+  { mine: "zhuge-nu", enemy: "spearman", age: 2, dlc: false },
+  { mine: "mangonel", enemy: "archer", age: 3, dlc: false },
+  { mine: "pikeman", enemy: "knight", age: 3, dlc: true },
 ];
 
 const SettingButton = memo(
@@ -65,14 +85,14 @@ const SettingButton = memo(
   },
 );
 
-function MatchupUnit({ unit, side, age, onChoose }) {
+function MatchupUnit({ unit, side, age, onChoose, active }) {
   const { t, unitName, roleLabel, civName, ageLabel, formatNumber } = useI18n();
   const stats = statsAt(unit, age);
   const locked = unit.minAge > age;
   return (
     <button
       type="button"
-      className={`matchup-unit matchup-unit--${side}`}
+      className={`matchup-unit matchup-unit--${side} ${active ? "is-picking" : ""}`}
       onClick={onChoose}
       aria-label={t("lab.change", { name: unitName(unit) })}
     >
@@ -120,9 +140,9 @@ function MatchupUnit({ unit, side, age, onChoose }) {
   );
 }
 
-/** Logarithmische Vorteilsskala zwischen beiden Einheiten. */
-function EdgeGauge({ result, mine, enemy }) {
-  const { t, unitName, lang } = useI18n();
+/** Logarithmische Vorteilsskala zwischen beiden Seiten. */
+function EdgeGauge({ result, leftLabel, rightLabel }) {
+  const { t, lang } = useI18n();
   if (!result.comparable) return null;
   const limit = EDGE_DISPLAY_LIMIT;
   const edge = result.edgeClamped ?? 0;
@@ -141,8 +161,8 @@ function EdgeGauge({ result, mine, enemy }) {
         </strong>
       </div>
       <div className="edge-gauge__labels" aria-hidden="true">
-        <span>{unitName(enemy)}</span>
-        <span>{unitName(mine)}</span>
+        <span>{leftLabel}</span>
+        <span>{rightLabel}</span>
       </div>
       <div
         className="edge-gauge__track"
@@ -209,7 +229,10 @@ function CalculationPanel({ result, mine, enemy, settings }) {
       label: t("lab.calc.weapon"),
       render: ({ side }) => (
         <>
-          <strong>{side.weapon.name || "–"}</strong>
+          <strong>
+            {side.weapon.name || "–"}
+            {side.weapon.burstCount > 1 ? ` (×${side.weapon.burstCount})` : ""}
+          </strong>
           <small>
             {side.weapon.type === "siege"
               ? t("lab.calc.siegeArmor")
@@ -223,12 +246,21 @@ function CalculationPanel({ result, mine, enemy, settings }) {
       label: t("lab.calc.hit"),
       render: ({ side }) => (
         <>
-          <strong>{fmt(side.weapon.hit, 0)}</strong>
+          <strong>{fmt(side.weapon.hit, 1)}</strong>
           <small>
             {t("lab.calc.hitDetail", {
               damage: side.weapon.damage,
+              upgrade: side.weapon.upgradeAttack || 0,
               bonus: side.weapon.bonus ? Math.round(side.weapon.bonus) : 0,
+              hpPct: side.weapon.hpPercentBonus
+                ? Math.round(side.weapon.hpPercentBonus)
+                : 0,
               armor: side.weapon.armor,
+              resistance: side.weapon.resistance || 0,
+              shots:
+                side.weapon.shots > 1
+                  ? Number(side.weapon.shots.toFixed(1))
+                  : 1,
             })}
           </small>
         </>
@@ -242,7 +274,7 @@ function CalculationPanel({ result, mine, enemy, settings }) {
           <strong>{fmt(side.weapon.dps, 2)}</strong>
           <small>
             {t("lab.calc.dpsDetail", {
-              hit: fmt(side.weapon.hit, 0),
+              hit: fmt(side.weapon.hit, 1),
               speed: fmt(side.weapon.speed, 2),
             })}
           </small>
@@ -258,6 +290,9 @@ function CalculationPanel({ result, mine, enemy, settings }) {
           <small>
             {side.stats.armor.melee}/{side.stats.armor.ranged}{" "}
             {t("stat.armor").toLowerCase()}
+            {(side.stats.resistance?.ranged ?? 0) > 0
+              ? ` · ${side.stats.resistance.ranged}% res.`
+              : ""}
           </small>
         </>
       ),
@@ -303,6 +338,7 @@ function CalculationPanel({ result, mine, enemy, settings }) {
             {t("lab.calc.openingDetail", {
               free: Math.round(side.opening.freeDamage),
               burst: Math.round(side.weapon.burstHit),
+              braced: side.opening.braced,
             })}
           </small>
         </>
@@ -404,11 +440,13 @@ function CalculationPanel({ result, mine, enemy, settings }) {
 
 const Alternatives = memo(
   /**
-   * @param {{ candidates: import("../types.js").CounterCandidate[], target: import("../types.js").Unit, civilizations: import("../types.js").Civilization[], civ: string, onCivChange: (civ: string) => void, onSelect: (unit: import("../types.js").Unit) => void }} props
+   * @param {{ candidates: { unit: import("../types.js").Unit, result: any }[], headingKicker: string, headingTitle: string, note: string, civilizations: import("../types.js").Civilization[], civ: string, onCivChange: (civ: string) => void, onSelect: (unit: import("../types.js").Unit) => void }} props
    */
   function Alternatives({
     candidates,
-    target,
+    headingKicker,
+    headingTitle,
+    note,
     civilizations,
     civ,
     onCivChange,
@@ -419,8 +457,8 @@ const Alternatives = memo(
       <aside className="alternative-rail">
         <div className="rail-heading">
           <div>
-            <span>{t("lab.answersTo")}</span>
-            <strong>{unitName(target)}</strong>
+            <span>{headingKicker}</span>
+            <strong>{headingTitle}</strong>
           </div>
           <Crosshair size={19} aria-hidden="true" />
         </div>
@@ -482,7 +520,7 @@ const Alternatives = memo(
         </div>
         <p className="rail-note">
           <Info size={14} aria-hidden="true" />
-          {t("lab.railNote")}
+          {note}
         </p>
       </aside>
     );
@@ -526,6 +564,25 @@ function Variables({ settings, onChange }) {
         </div>
       </div>
 
+      {settings.mode === "resources" ? (
+        <div className="variable-group">
+          <span title={t("lab.budgetHelp")}>
+            <Coins size={15} aria-hidden="true" /> {t("lab.budget")}
+          </span>
+          <div className="segmented">
+            {BUDGETS.map((b) => (
+              <SettingButton
+                key={b}
+                active={settings.budget === b}
+                onClick={() => patch({ budget: b })}
+              >
+                {b}
+              </SettingButton>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
       <div className="variable-group variable-group--stepper">
         <span title={t("lab.upgradeHelp")}>
           <Zap size={15} aria-hidden="true" /> {t("lab.myUpgrade")}
@@ -558,7 +615,7 @@ function Variables({ settings, onChange }) {
 
       <div className="variable-group">
         <span>
-          <Map size={15} aria-hidden="true" /> {t("lab.terrain")}
+          <MapIcon size={15} aria-hidden="true" /> {t("lab.terrain")}
         </span>
         <div className="segmented">
           <SettingButton
@@ -642,18 +699,32 @@ function DrillTeaser({ target, onOpenDrills }) {
 export default function CounterLab({
   units,
   civilizations,
-  initialMine,
-  initialEnemy,
+  mine,
+  enemy,
+  onPairChange,
+  settings,
+  onSettingsChange,
+  initialSubMode = "duel",
+  initialPartners,
   answerCiv,
   onAnswerCivChange,
   onOpenDrills,
   onOpenUnit,
 }) {
-  const { t, lang, unitName, shortDescription } = useI18n();
-  const [mine, setMine] = useState(initialMine);
-  const [enemy, setEnemy] = useState(initialEnemy);
-  const [pickerSide, setPickerSide] = useState("mine");
-  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+  const { t, lang, unitName, roleLabel, shortDescription } = useI18n();
+  const [subMode, setSubMode] = useState(initialSubMode);
+  const [pickerSlot, setPickerSlot] = useState("mine");
+  const [minePartner, setMinePartner] = useState(
+    () => initialPartners?.mine2 ?? units[0],
+  );
+  const [enemyPartner, setEnemyPartner] = useState(
+    () => initialPartners?.enemy2 ?? units[1] ?? units[0],
+  );
+  const [mySplit, setMySplit] = useState(0.5);
+  const [enemySplit, setEnemySplit] = useState(0.5);
+  const [copied, setCopied] = useState(false);
+
+  const unitById = useMemo(() => new Map(units.map((u) => [u.id, u])), [units]);
 
   const result = useMemo(
     () => calculateMatchup(mine, enemy, settings, lang),
@@ -671,26 +742,177 @@ export default function CounterLab({
     [enemy, settings, units, lang, answerCiv],
   );
 
+  const compResult = useMemo(
+    () =>
+      subMode === "comp"
+        ? calculateCompMatchup(
+            [mine, minePartner],
+            [enemy, enemyPartner],
+            mySplit,
+            enemySplit,
+            settings,
+            lang,
+          )
+        : null,
+    [
+      subMode,
+      mine,
+      minePartner,
+      enemy,
+      enemyPartner,
+      mySplit,
+      enemySplit,
+      settings,
+      lang,
+    ],
+  );
+
+  const compPartners = useMemo(
+    () =>
+      subMode === "comp"
+        ? getBestCompPartners(
+            units,
+            mine,
+            [enemy, enemyPartner],
+            mySplit,
+            enemySplit,
+            { ...settings, civ: answerCiv },
+            COUNTER_SUGGESTIONS_LIMIT,
+            lang,
+          )
+        : [],
+    [
+      subMode,
+      units,
+      mine,
+      enemy,
+      enemyPartner,
+      mySplit,
+      enemySplit,
+      settings,
+      answerCiv,
+      lang,
+    ],
+  );
+
+  const activePickerUnit =
+    pickerSlot === "mine"
+      ? mine
+      : pickerSlot === "enemy"
+        ? enemy
+        : pickerSlot === "mine2"
+          ? minePartner
+          : enemyPartner;
+
   function selectFromPicker(unit) {
-    if (pickerSide === "mine") setMine(unit);
-    else setEnemy(unit);
+    if (pickerSlot === "mine") onPairChange({ mine: unit, enemy });
+    else if (pickerSlot === "enemy") onPairChange({ mine, enemy: unit });
+    else if (pickerSlot === "mine2") setMinePartner(unit);
+    else setEnemyPartner(unit);
   }
 
   function swap() {
-    setMine(enemy);
-    setEnemy(mine);
+    if (subMode === "comp") {
+      onPairChange({ mine: enemy, enemy: mine });
+      setMinePartner(enemyPartner);
+      setEnemyPartner(minePartner);
+      setMySplit(enemySplit);
+      setEnemySplit(mySplit);
+    } else {
+      onPairChange({ mine: enemy, enemy: mine });
+    }
   }
+
+  function applyPreset(preset) {
+    const a = unitById.get(preset.mine);
+    const b = unitById.get(preset.enemy);
+    if (!a || !b) return;
+    setSubMode("duel");
+    onPairChange({ mine: a, enemy: b });
+    onSettingsChange({ ...settings, age: preset.age });
+  }
+
+  function copyShareLink() {
+    const params = new URLSearchParams({
+      mine: mine.id,
+      enemy: enemy.id,
+      age: String(settings.age),
+      mode: settings.mode,
+      budget: String(settings.budget),
+      terrain: settings.terrain,
+      micro: settings.micro,
+      up: String(settings.upgrades),
+    });
+    if (answerCiv && answerCiv !== "all") params.set("civ", answerCiv);
+    if (subMode === "comp") {
+      params.set("sub", "comp");
+      params.set("mine2", minePartner.id);
+      params.set("enemy2", enemyPartner.id);
+    }
+    const url = `${window.location.origin}${window.location.pathname}#lab?${params.toString()}`;
+    window.history.replaceState(null, "", `#lab?${params.toString()}`);
+    navigator.clipboard?.writeText(url).catch(() => {});
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
+  }
+
+  const activeModeResult = subMode === "comp" ? compResult : result;
 
   return (
     <div className="counter-layout">
       <UnitPicker
         units={units}
         civilizations={civilizations}
-        selected={pickerSide === "mine" ? mine : enemy}
+        selected={activePickerUnit}
         onSelect={selectFromPicker}
+        hint={subMode === "comp" ? t("comp.pickHint") : undefined}
       />
 
       <div className="counter-workspace">
+        <div className="lab-modebar">
+          <div className="segmented" role="group" aria-label={t("nav.lab")}>
+            <SettingButton
+              active={subMode === "duel"}
+              onClick={() => {
+                setSubMode("duel");
+                if (pickerSlot === "mine2") setPickerSlot("mine");
+                if (pickerSlot === "enemy2") setPickerSlot("enemy");
+              }}
+            >
+              <Swords size={14} aria-hidden="true" /> {t("lab.modeDuel")}
+            </SettingButton>
+            <SettingButton
+              active={subMode === "comp"}
+              onClick={() => setSubMode("comp")}
+            >
+              <Layers size={14} aria-hidden="true" /> {t("lab.modeComp")}
+            </SettingButton>
+          </div>
+
+          <div className="preset-strip" aria-label={t("lab.presetsLabel")}>
+            <span>{t("lab.presetsLabel")}</span>
+            {PRESET_MATCHUPS.map((preset) => {
+              const uA = unitById.get(preset.mine);
+              const uB = unitById.get(preset.enemy);
+              if (!uA || !uB) return null;
+              const isActive =
+                subMode === "duel" &&
+                mine.id === preset.mine &&
+                enemy.id === preset.enemy;
+              return (
+                <button
+                  type="button"
+                  key={`${preset.mine}-${preset.enemy}`}
+                  className={`preset-chip ${isActive ? "is-active" : ""} ${preset.dlc ? "is-dlc" : ""}`}
+                  onClick={() => applyPreset(preset)}
+                >
+                  {unitName(uA)} vs {unitName(uB)}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         <section className="matchup-arena">
           <div className="matchup-arena__topline">
             <div>
@@ -706,169 +928,450 @@ export default function CounterLab({
               role="group"
               aria-label={t("lab.age")}
             >
-              {[2, 3, 4].map((age) => (
+              {AGES.map((age) => (
                 <button
                   type="button"
                   key={age}
                   className={settings.age === age ? "is-active" : ""}
                   aria-pressed={settings.age === age}
-                  onClick={() => setSettings({ ...settings, age })}
+                  onClick={() => onSettingsChange({ ...settings, age })}
                 >
                   {romanAge(age)}
                 </button>
               ))}
             </div>
-            <button
-              type="button"
-              className="text-button"
-              onClick={() => setSettings(DEFAULT_SETTINGS)}
-            >
-              <RotateCcw size={14} aria-hidden="true" /> {t("lab.reset")}
-            </button>
+            <div className="topline-actions">
+              <button
+                type="button"
+                className={`text-button ${copied ? "is-copied" : ""}`}
+                onClick={copyShareLink}
+              >
+                {copied ? (
+                  <>
+                    <Check size={14} aria-hidden="true" /> {t("lab.copied")}
+                  </>
+                ) : (
+                  <>
+                    <Link2 size={14} aria-hidden="true" /> {t("lab.share")}
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                className="text-button"
+                onClick={() => onSettingsChange(DEFAULT_SETTINGS)}
+              >
+                <RotateCcw size={14} aria-hidden="true" /> {t("lab.reset")}
+              </button>
+            </div>
           </div>
 
-          <div className="matchup-stage">
-            <MatchupUnit
-              unit={mine}
-              side="mine"
-              age={settings.age}
-              onChoose={() => setPickerSide("mine")}
-            />
+          {subMode === "duel" ? (
+            <>
+              <div className="matchup-stage">
+                <MatchupUnit
+                  unit={mine}
+                  side="mine"
+                  age={settings.age}
+                  active={pickerSlot === "mine"}
+                  onChoose={() => setPickerSlot("mine")}
+                />
 
-            <div className={`verdict verdict--${result.verdict.tone}`}>
-              <button type="button" onClick={swap} aria-label={t("lab.swap")}>
-                <ArrowLeftRight size={18} aria-hidden="true" />
-              </button>
-              <span>{t("lab.versus")}</span>
-              <div className="verdict__arrow" aria-hidden="true">
-                <i />
-                <b />
+                <div className={`verdict verdict--${result.verdict.tone}`}>
+                  <button
+                    type="button"
+                    onClick={swap}
+                    aria-label={t("lab.swap")}
+                  >
+                    <ArrowLeftRight size={18} aria-hidden="true" />
+                  </button>
+                  <span>{t("lab.versus")}</span>
+                  <div className="verdict__arrow" aria-hidden="true">
+                    <i />
+                    <b />
+                  </div>
+                  <strong>{result.verdict.label}</strong>
+                  {result.comparable ? (
+                    <em>{formatRatio(result.ratio, lang)}</em>
+                  ) : null}
+                  <p
+                    title={
+                      result.comparable ? t("lab.confidenceHint") : undefined
+                    }
+                  >
+                    {result.comparable
+                      ? t("lab.confidence", { value: result.confidence })
+                      : t("lab.noSim")}
+                  </p>
+                </div>
+
+                <MatchupUnit
+                  unit={enemy}
+                  side="enemy"
+                  age={settings.age}
+                  active={pickerSlot === "enemy"}
+                  onChoose={() => setPickerSlot("enemy")}
+                />
               </div>
-              <strong>{result.verdict.label}</strong>
-              {result.comparable ? (
-                <em>{formatRatio(result.ratio, lang)}</em>
-              ) : null}
-              <p
-                title={result.comparable ? t("lab.confidenceHint") : undefined}
-              >
-                {result.comparable
-                  ? t("lab.confidence", { value: result.confidence })
-                  : t("lab.noSim")}
-              </p>
+
+              <EdgeGauge
+                result={result}
+                leftLabel={unitName(enemy)}
+                rightLabel={unitName(mine)}
+              />
+
+              <div className="selection-steps">
+                <button
+                  type="button"
+                  className={pickerSlot === "mine" ? "is-active" : ""}
+                  aria-pressed={pickerSlot === "mine"}
+                  onClick={() => setPickerSlot("mine")}
+                >
+                  <span>1</span>
+                  <div>
+                    <small>{t("lab.step1")}</small>
+                    <strong>{unitName(mine)}</strong>
+                  </div>
+                  <ChevronRight size={16} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className={pickerSlot === "enemy" ? "is-active" : ""}
+                  aria-pressed={pickerSlot === "enemy"}
+                  onClick={() => setPickerSlot("enemy")}
+                >
+                  <span>2</span>
+                  <div>
+                    <small>{t("lab.step2")}</small>
+                    <strong>{unitName(enemy)}</strong>
+                  </div>
+                  <ChevronRight size={16} aria-hidden="true" />
+                </button>
+                <button
+                  className="primary-button"
+                  type="button"
+                  onClick={() => onOpenUnit(mine)}
+                >
+                  {t("lab.openDossier")}{" "}
+                  <ChevronRight size={16} aria-hidden="true" />
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="comp-stage">
+                <div className="comp-side comp-side--mine">
+                  <span className="comp-side__title">{t("comp.myArmy")}</span>
+                  <div className="comp-slots">
+                    {[
+                      {
+                        slot: "mine",
+                        unit: mine,
+                        label: t("comp.slot1"),
+                        pct: Math.round(mySplit * 100),
+                      },
+                      {
+                        slot: "mine2",
+                        unit: minePartner,
+                        label: t("comp.slot2"),
+                        pct: Math.round((1 - mySplit) * 100),
+                      },
+                    ].map(({ slot, unit, label, pct }) => (
+                      <button
+                        type="button"
+                        key={slot}
+                        className={`comp-slot ${pickerSlot === slot ? "is-picking" : ""}`}
+                        aria-pressed={pickerSlot === slot}
+                        onClick={() => setPickerSlot(slot)}
+                      >
+                        <UnitAvatar unit={unit} size="medium" decorative />
+                        <span>
+                          <small>
+                            {label} · {pct} %
+                          </small>
+                          <strong>{unitName(unit)}</strong>
+                          <em>{roleLabel(unit)}</em>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="comp-split">
+                    <span>{t("comp.split")}</span>
+                    <div className="segmented">
+                      {SPLITS.map((s) => (
+                        <SettingButton
+                          key={s}
+                          active={mySplit === s}
+                          onClick={() => setMySplit(s)}
+                        >
+                          {Math.round(s * 100)}/{Math.round((1 - s) * 100)}
+                        </SettingButton>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  className={`verdict verdict--${activeModeResult.verdict.tone}`}
+                >
+                  <button
+                    type="button"
+                    onClick={swap}
+                    aria-label={t("lab.swap")}
+                  >
+                    <ArrowLeftRight size={18} aria-hidden="true" />
+                  </button>
+                  <span>{t("lab.versus")}</span>
+                  <div className="verdict__arrow" aria-hidden="true">
+                    <i />
+                    <b />
+                  </div>
+                  <strong>{activeModeResult.verdict.label}</strong>
+                  {activeModeResult.comparable ? (
+                    <em>{formatRatio(activeModeResult.ratio, lang)}</em>
+                  ) : null}
+                  <p>
+                    {activeModeResult.comparable
+                      ? t("lab.confidence", {
+                          value: activeModeResult.confidence,
+                        })
+                      : t("lab.noSim")}
+                  </p>
+                </div>
+
+                <div className="comp-side comp-side--enemy">
+                  <span className="comp-side__title">
+                    {t("comp.enemyArmy")}
+                  </span>
+                  <div className="comp-slots">
+                    {[
+                      {
+                        slot: "enemy",
+                        unit: enemy,
+                        label: t("comp.slot1"),
+                        pct: Math.round(enemySplit * 100),
+                      },
+                      {
+                        slot: "enemy2",
+                        unit: enemyPartner,
+                        label: t("comp.slot2"),
+                        pct: Math.round((1 - enemySplit) * 100),
+                      },
+                    ].map(({ slot, unit, label, pct }) => (
+                      <button
+                        type="button"
+                        key={slot}
+                        className={`comp-slot ${pickerSlot === slot ? "is-picking" : ""}`}
+                        aria-pressed={pickerSlot === slot}
+                        onClick={() => setPickerSlot(slot)}
+                      >
+                        <UnitAvatar unit={unit} size="medium" decorative />
+                        <span>
+                          <small>
+                            {label} · {pct} %
+                          </small>
+                          <strong>{unitName(unit)}</strong>
+                          <em>{roleLabel(unit)}</em>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="comp-split">
+                    <span>{t("comp.split")}</span>
+                    <div className="segmented">
+                      {SPLITS.map((s) => (
+                        <SettingButton
+                          key={s}
+                          active={enemySplit === s}
+                          onClick={() => setEnemySplit(s)}
+                        >
+                          {Math.round(s * 100)}/{Math.round((1 - s) * 100)}
+                        </SettingButton>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <EdgeGauge
+                result={activeModeResult}
+                leftLabel={`${unitName(enemy)} + ${unitName(enemyPartner)}`}
+                rightLabel={`${unitName(mine)} + ${unitName(minePartner)}`}
+              />
+            </>
+          )}
+        </section>
+
+        {subMode === "duel" ? (
+          <>
+            <section className="why-panel">
+              <div className="why-panel__intro">
+                <span>{t("lab.whyTitle")}</span>
+                <h2>{result.verdict.label}</h2>
+                <p>
+                  {result.comparable
+                    ? shortDescription(mine)
+                    : t("lab.pickSameEnv")}
+                </p>
+              </div>
+              <div className="reason-grid">
+                {result.reasons.map((reason) => (
+                  <article key={reason.title}>
+                    <span className={reason.good ? "is-good" : "is-bad"}>
+                      {reason.good ? (
+                        <Trophy size={17} aria-hidden="true" />
+                      ) : (
+                        <Zap size={17} aria-hidden="true" />
+                      )}
+                    </span>
+                    <div>
+                      <strong>{reason.title}</strong>
+                      <p>{reason.text}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <div className="matchup-legend">
+                <span>
+                  <i className="legend-dot legend-dot--green" />{" "}
+                  {t("lab.legendCounter")}
+                </span>
+                <span>
+                  <i className="legend-dot legend-dot--gold" />{" "}
+                  {t("lab.legendSkill")}
+                </span>
+                <span>
+                  <i className="legend-dot legend-dot--red" />{" "}
+                  {t("lab.legendLoss")}
+                </span>
+              </div>
+            </section>
+
+            <CalculationPanel
+              result={result}
+              mine={mine}
+              enemy={enemy}
+              settings={settings}
+            />
+          </>
+        ) : compResult?.comparable ? (
+          <section className="comp-analysis">
+            <div className="comp-matrix-wrap">
+              <header>
+                <span>{t("comp.matrixTitle")}</span>
+                <small>{t("comp.matrixSub")}</small>
+              </header>
+              <table className="comp-matrix">
+                <thead>
+                  <tr>
+                    <th scope="col" aria-label={t("lab.versus")} />
+                    <th scope="col">{unitName(enemy)}</th>
+                    <th scope="col">{unitName(enemyPartner)}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {compResult.matrix.map((row, rowIdx) => (
+                    <tr key={`${row[0].mine.id}-${rowIdx}`}>
+                      <th scope="row">{unitName(row[0].mine)}</th>
+                      {row.map((cell, colIdx) => (
+                        <td key={`${cell.enemy.id}-${colIdx}`}>
+                          <button
+                            type="button"
+                            className={`comp-cell comp-cell--${cell.result.verdict.tone}`}
+                            onClick={() => {
+                              onPairChange({
+                                mine: cell.mine,
+                                enemy: cell.enemy,
+                              });
+                              setSubMode("duel");
+                            }}
+                          >
+                            <strong>
+                              {formatRatio(cell.result.ratio, lang)}
+                            </strong>
+                            <small>{cell.result.verdict.short}</small>
+                          </button>
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
 
-            <MatchupUnit
-              unit={enemy}
-              side="enemy"
-              age={settings.age}
-              onChoose={() => setPickerSide("enemy")}
-            />
-          </div>
-
-          <EdgeGauge result={result} mine={mine} enemy={enemy} />
-
-          <div className="selection-steps">
-            <button
-              type="button"
-              className={pickerSide === "mine" ? "is-active" : ""}
-              aria-pressed={pickerSide === "mine"}
-              onClick={() => setPickerSide("mine")}
-            >
-              <span>1</span>
-              <div>
-                <small>{t("lab.step1")}</small>
-                <strong>{unitName(mine)}</strong>
-              </div>
-              <ChevronRight size={16} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className={pickerSide === "enemy" ? "is-active" : ""}
-              aria-pressed={pickerSide === "enemy"}
-              onClick={() => setPickerSide("enemy")}
-            >
-              <span>2</span>
-              <div>
-                <small>{t("lab.step2")}</small>
-                <strong>{unitName(enemy)}</strong>
-              </div>
-              <ChevronRight size={16} aria-hidden="true" />
-            </button>
-            <button
-              className="primary-button"
-              type="button"
-              onClick={() => onOpenUnit(mine)}
-            >
-              {t("lab.openDossier")}{" "}
-              <ChevronRight size={16} aria-hidden="true" />
-            </button>
-          </div>
-        </section>
-
-        <section className="why-panel">
-          <div className="why-panel__intro">
-            <span>{t("lab.whyTitle")}</span>
-            <h2>{result.verdict.label}</h2>
-            <p>
-              {result.comparable
-                ? shortDescription(mine)
-                : t("lab.pickSameEnv")}
-            </p>
-          </div>
-          <div className="reason-grid">
-            {result.reasons.map((reason) => (
-              <article key={reason.title}>
-                <span className={reason.good ? "is-good" : "is-bad"}>
-                  {reason.good ? (
-                    <Trophy size={17} aria-hidden="true" />
-                  ) : (
-                    <Zap size={17} aria-hidden="true" />
-                  )}
-                </span>
-                <div>
-                  <strong>{reason.title}</strong>
-                  <p>{reason.text}</p>
-                </div>
+            <div className="comp-tactics">
+              <article className="comp-tactics__card">
+                <header>
+                  <Target size={16} aria-hidden="true" />
+                  <strong>{t("comp.focusTitle")}</strong>
+                </header>
+                <ul>
+                  {compResult.focusPlan.map((step, i) => (
+                    <li key={`${step.mine.id}-${i}`}>
+                      {t("comp.focusArrow", {
+                        mine: unitName(step.mine),
+                        enemy: unitName(step.enemy),
+                        ratio: formatRatio(step.ratio, lang),
+                      })}
+                    </li>
+                  ))}
+                </ul>
               </article>
-            ))}
-          </div>
-          <div className="matchup-legend">
-            <span>
-              <i className="legend-dot legend-dot--green" />{" "}
-              {t("lab.legendCounter")}
-            </span>
-            <span>
-              <i className="legend-dot legend-dot--gold" />{" "}
-              {t("lab.legendSkill")}
-            </span>
-            <span>
-              <i className="legend-dot legend-dot--red" /> {t("lab.legendLoss")}
-            </span>
-          </div>
-        </section>
 
-        <CalculationPanel
-          result={result}
-          mine={mine}
-          enemy={enemy}
-          settings={settings}
-        />
+              <article
+                className={`comp-tactics__card ${compResult.weakLink ? "is-warn" : "is-safe"}`}
+              >
+                <header>
+                  <AlertTriangle size={16} aria-hidden="true" />
+                  <strong>{t("comp.weakLinkTitle")}</strong>
+                </header>
+                <p>
+                  {compResult.weakLink
+                    ? t("comp.weakLinkBody", {
+                        mine: unitName(compResult.weakLink.mine),
+                        enemy: unitName(compResult.weakLink.enemy),
+                        ratio: formatRatio(compResult.weakLink.ratio, lang),
+                      })
+                    : t("comp.noWeakLink")}
+                </p>
+              </article>
+            </div>
+          </section>
+        ) : null}
 
-        <Variables settings={settings} onChange={setSettings} />
+        <Variables settings={settings} onChange={onSettingsChange} />
         <DrillTeaser target={enemy} onOpenDrills={onOpenDrills} />
       </div>
 
-      <Alternatives
-        candidates={alternatives}
-        target={enemy}
-        civilizations={civilizations}
-        civ={answerCiv}
-        onCivChange={onAnswerCivChange}
-        onSelect={(unit) => {
-          setMine(unit);
-          setPickerSide("mine");
-        }}
-      />
+      {subMode === "comp" ? (
+        <Alternatives
+          candidates={compPartners}
+          headingKicker={t("comp.partnersTitle")}
+          headingTitle={unitName(mine)}
+          note={t("comp.partnersSub")}
+          civilizations={civilizations}
+          civ={answerCiv}
+          onCivChange={onAnswerCivChange}
+          onSelect={(unit) => {
+            setMinePartner(unit);
+            setPickerSlot("mine2");
+          }}
+        />
+      ) : (
+        <Alternatives
+          candidates={alternatives}
+          headingKicker={t("lab.answersTo")}
+          headingTitle={unitName(enemy)}
+          note={t("lab.railNote")}
+          civilizations={civilizations}
+          civ={answerCiv}
+          onCivChange={onAnswerCivChange}
+          onSelect={(unit) => {
+            onPairChange({ mine: unit, enemy });
+            setPickerSlot("mine");
+          }}
+        />
+      )}
     </div>
   );
 }

@@ -21,6 +21,7 @@ import { memo, useDeferredValue, useMemo, useState } from "react";
 import {
   bonusGroupLabel,
   CATEGORY_ORDER,
+  EXPANSION_ORDER,
   romanAge,
 } from "../data/localization";
 import { useI18n } from "../i18n/LanguageProvider.jsx";
@@ -32,8 +33,12 @@ import {
   getThreats,
   primaryWeapon,
   statsAt,
+  weaponBaseDps,
 } from "../lib/matchup";
 import UnitAvatar from "./UnitAvatar";
+
+const AGES = [1, 2, 3, 4];
+const SORT_KEYS = ["name", "cost", "hp", "dps", "speed", "age"];
 
 const Stat = memo(
   /**
@@ -112,21 +117,47 @@ export default function UnitExplorer({
     ageLabel,
     shortDescription,
     categoryLabel,
+    expansionLabel,
     formatNumber,
   } = useI18n();
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
   const [civ, setCiv] = useState("all");
+  const [expansion, setExpansion] = useState("all");
   const [category, setCategory] = useState("alle");
   const [age, setAge] = useState("all");
   const [uniqueOnly, setUniqueOnly] = useState(false);
+  const [sortBy, setSortBy] = useState("name");
   const [tab, setTab] = useState("matchups");
   const [statsAge, setStatsAge] = useState(DEFAULT_SETTINGS.age);
 
+  const expansionCivCodes = useMemo(() => {
+    const map = new Map();
+    for (const c of civilizations) {
+      if (!map.has(c.expansion)) map.set(c.expansion, new Set());
+      map.get(c.expansion).add(c.code);
+    }
+    return map;
+  }, [civilizations]);
+
+  const activeCivObj = useMemo(
+    () => (civ === "all" ? null : civilizations.find((c) => c.code === civ)),
+    [civ, civilizations],
+  );
+
+  const activeCivUniqueCount = useMemo(() => {
+    if (!activeCivObj) return 0;
+    return units.filter((u) => u.unique && u.civs.includes(activeCivObj.code))
+      .length;
+  }, [activeCivObj, units]);
+
   const filtered = useMemo(() => {
     const needle = deferredQuery.toLocaleLowerCase(lang).trim();
-    return units.filter((unit) => {
+    const expSet =
+      expansion === "all" ? null : expansionCivCodes.get(expansion);
+    const list = units.filter((unit) => {
       if (civ !== "all" && !unit.civs.includes(civ)) return false;
+      if (expSet && !unit.civs.some((code) => expSet.has(code))) return false;
       if (category !== "alle" && unit.category !== category) return false;
       if (age !== "all" && unit.minAge !== Number(age)) return false;
       if (uniqueOnly && !unit.unique) return false;
@@ -135,12 +166,36 @@ export default function UnitExplorer({
         .toLocaleLowerCase(lang)
         .includes(needle);
     });
+    if (sortBy === "name") {
+      return [...list].sort((a, b) =>
+        unitName(a).localeCompare(unitName(b), lang),
+      );
+    }
+    const metric = (u) => {
+      const s = statsAt(u, statsAge);
+      if (sortBy === "cost") return s.costs.total || 0;
+      if (sortBy === "hp") return s.hp || 0;
+      if (sortBy === "speed") return s.movement || 0;
+      if (sortBy === "age") return u.minAge;
+      const w = primaryWeapon(s, u);
+      return w ? weaponBaseDps(w, u) : 0;
+    };
+    const asc = sortBy === "age" || sortBy === "cost";
+    return [...list].sort((a, b) => {
+      const delta = metric(a) - metric(b);
+      if (delta !== 0) return asc ? delta : -delta;
+      return unitName(a).localeCompare(unitName(b), lang);
+    });
   }, [
     age,
     category,
     civ,
+    expansion,
+    expansionCivCodes,
     deferredQuery,
     uniqueOnly,
+    sortBy,
+    statsAge,
     units,
     unitName,
     roleLabel,
@@ -161,8 +216,11 @@ export default function UnitExplorer({
   );
 
   const stats = statsAt(selected, statsAge);
-  const mainWeapon = primaryWeapon(stats);
-  const availableAges = Object.keys(selected.ages ?? {}).map(Number);
+  const mainWeapon = primaryWeapon(stats, selected);
+  const mainDps = mainWeapon ? weaponBaseDps(mainWeapon, selected) : 0;
+  const availableAges = Object.keys(selected.ages ?? {})
+    .map(Number)
+    .sort((a, b) => a - b);
   const civsText =
     selected.civs.length > 3
       ? t("explorer.civsCount", { n: selected.civs.length })
@@ -170,6 +228,23 @@ export default function UnitExplorer({
         t("explorer.specialFormation");
   const fmt = (value, digits = 2) =>
     formatNumber(Number(Number(value).toFixed(digits)));
+  const unitTraits = selected.traits?.[lang] ?? [];
+
+  const specialFlags = [];
+  if (selected.flags?.splash) specialFlags.push(t("explorer.flagSplash"));
+  if (selected.flags?.antiInfantryMelee)
+    specialFlags.push(t("explorer.flagCleave"));
+  if (selected.flags?.brace) specialFlags.push(t("explorer.flagBrace"));
+  if (selected.flags?.hpPercentDamage) {
+    specialFlags.push(
+      t("explorer.flagHpPct", {
+        pct: Math.round(selected.flags.hpPercentDamage * 100),
+      }),
+    );
+  }
+  if ((stats.resistance?.ranged ?? 0) > 0) {
+    specialFlags.push(t("explorer.flagRes", { pct: stats.resistance.ranged }));
+  }
 
   return (
     <div className="explorer-page">
@@ -204,6 +279,27 @@ export default function UnitExplorer({
           </label>
           <div className="filter-row">
             <label>
+              <span className="sr-only">{t("picker.expansion")}</span>
+              <select
+                name="explorer-expansion"
+                value={expansion}
+                onChange={(event) => {
+                  const next = event.target.value;
+                  setExpansion(next);
+                  if (next !== "all" && civ !== "all") {
+                    const set = expansionCivCodes.get(next);
+                    if (set && !set.has(civ)) setCiv("all");
+                  }
+                }}
+              >
+                {EXPANSION_ORDER.map((id) => (
+                  <option key={id} value={id}>
+                    {expansionLabel(id)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
               <span className="sr-only">{t("picker.civ")}</span>
               <select
                 name="explorer-civilization"
@@ -211,11 +307,15 @@ export default function UnitExplorer({
                 onChange={(event) => setCiv(event.target.value)}
               >
                 <option value="all">{t("picker.allCivs")}</option>
-                {civilizations.map((civilization) => (
-                  <option key={civilization.code} value={civilization.code}>
-                    {civName(civilization.code)}
-                  </option>
-                ))}
+                {civilizations
+                  .filter(
+                    (c) => expansion === "all" || c.expansion === expansion,
+                  )
+                  .map((civilization) => (
+                    <option key={civilization.code} value={civilization.code}>
+                      {civName(civilization.code)}
+                    </option>
+                  ))}
               </select>
             </label>
             <label>
@@ -240,9 +340,23 @@ export default function UnitExplorer({
                 onChange={(event) => setAge(event.target.value)}
               >
                 <option value="all">{t("explorer.allAges")}</option>
-                {[1, 2, 3, 4].map((value) => (
+                {AGES.map((value) => (
                   <option value={value} key={value}>
                     {ageLabel(value)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span className="sr-only">{t("explorer.sortBy")}</span>
+              <select
+                name="explorer-sort"
+                value={sortBy}
+                onChange={(event) => setSortBy(event.target.value)}
+              >
+                {SORT_KEYS.map((key) => (
+                  <option key={key} value={key}>
+                    {t(`explorer.sort${key[0].toUpperCase()}${key.slice(1)}`)}
                   </option>
                 ))}
               </select>
@@ -260,6 +374,45 @@ export default function UnitExplorer({
             </button>
           </div>
         </div>
+
+        {activeCivObj ? (
+          <section
+            className="civ-briefing"
+            aria-label={t("explorer.civBriefing")}
+          >
+            <div className="civ-briefing__head">
+              <div>
+                <span>{expansionLabel(activeCivObj.expansion)}</span>
+                <strong>{civName(activeCivObj.code)}</strong>
+                <small>
+                  {lang === "de"
+                    ? activeCivObj.classesDe || activeCivObj.classes
+                    : activeCivObj.classes}
+                </small>
+              </div>
+              <button
+                type="button"
+                className={
+                  uniqueOnly ? "toggle-button is-active" : "toggle-button"
+                }
+                aria-pressed={uniqueOnly}
+                onClick={() => setUniqueOnly((value) => !value)}
+              >
+                {t("explorer.civUniqueCount", { n: activeCivUniqueCount })}
+              </button>
+            </div>
+            {(lang === "de" ? activeCivObj.bonusesDe : activeCivObj.bonuses)
+              ?.length ? (
+              <ul>
+                {(lang === "de" ? activeCivObj.bonusesDe : activeCivObj.bonuses)
+                  .slice(0, 3)
+                  .map((bonus, i) => (
+                    <li key={i}>{bonus}</li>
+                  ))}
+              </ul>
+            ) : null}
+          </section>
+        ) : null}
 
         <div className="unit-table">
           <div className="unit-table__head">
@@ -316,6 +469,13 @@ export default function UnitExplorer({
             <h2>{unitName(selected)}</h2>
             <strong>{roleLabel(selected)}</strong>
             <p>{shortDescription(selected)}</p>
+            {specialFlags.length ? (
+              <div className="dossier-flags">
+                {specialFlags.map((flag) => (
+                  <span key={flag}>{flag}</span>
+                ))}
+              </div>
+            ) : null}
             <div className="dossier-age">
               <span>{t("explorer.valuesFor")}</span>
               <div
@@ -323,7 +483,7 @@ export default function UnitExplorer({
                 role="group"
                 aria-label={t("lab.age")}
               >
-                {[1, 2, 3, 4].map((value) => {
+                {AGES.map((value) => {
                   const available = availableAges.includes(value);
                   return (
                     <button
@@ -354,19 +514,18 @@ export default function UnitExplorer({
               <Stat
                 icon={Swords}
                 label={t("stat.attack")}
-                value={mainWeapon?.damage || "–"}
+                value={
+                  mainWeapon
+                    ? mainWeapon.burstCount > 1
+                      ? `${mainWeapon.burstCount}×${mainWeapon.damage}`
+                      : mainWeapon.damage
+                    : "–"
+                }
               />
               <Stat
                 icon={Zap}
                 label={t("explorer.dps")}
-                value={
-                  mainWeapon
-                    ? fmt(
-                        mainWeapon.damage / Math.max(0.5, mainWeapon.speed),
-                        1,
-                      )
-                    : "–"
-                }
+                value={mainWeapon ? fmt(mainDps, 1) : "–"}
               />
               <Stat
                 icon={Shield}
@@ -410,6 +569,22 @@ export default function UnitExplorer({
           </div>
         </div>
 
+        {unitTraits.length ? (
+          <div className="dossier-traits">
+            <span>{t("explorer.traitsTitle")}</span>
+            <ul>
+              {unitTraits.map((line, i) => {
+                const isPos = line.startsWith("+");
+                return (
+                  <li key={i} className={isPos ? "is-pos" : "is-neg"}>
+                    {line}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ) : null}
+
         <div className="dossier-tabs" role="tablist">
           {
             /** @type {[string, string, import("lucide-react").LucideIcon][]} */ ([
@@ -420,6 +595,8 @@ export default function UnitExplorer({
               <button
                 type="button"
                 role="tab"
+                id={`dossier-tab-${id}`}
+                aria-controls={`dossier-panel-${id}`}
                 aria-selected={tab === id}
                 className={tab === id ? "is-active" : ""}
                 key={id}
@@ -432,7 +609,12 @@ export default function UnitExplorer({
         </div>
 
         {tab === "matchups" ? (
-          <div className="dossier-matchups">
+          <div
+            className="dossier-matchups"
+            role="tabpanel"
+            id="dossier-panel-matchups"
+            aria-labelledby="dossier-tab-matchups"
+          >
             <div className="dossier-matchups__section">
               <header>
                 <span>{t("explorer.strongAgainst")}</span>
@@ -465,97 +647,168 @@ export default function UnitExplorer({
         ) : null}
 
         {tab === "stats" ? (
-          <div className="stats-sheet">
-            <div>
-              <span>{t("explorer.baseStats")}</span>
-              <dl>
-                <dt>{t("explorer.hp")}</dt>
-                <dd>{stats.hp || "–"}</dd>
-                <dt>{t("explorer.meleeArmor")}</dt>
-                <dd>{stats.armor.melee}</dd>
-                <dt>{t("explorer.rangedArmor")}</dt>
-                <dd>{stats.armor.ranged}</dd>
-                <dt>{t("explorer.movement")}</dt>
-                <dd>
-                  {stats.movement ? fmt(stats.movement, 3) : "–"}{" "}
-                  {t("explorer.tilesPerSec")}
-                </dd>
-                <dt>{t("explorer.population")}</dt>
-                <dd>{stats.costs.popcap || "–"}</dd>
-              </dl>
-            </div>
-            <div>
-              <span>{t("explorer.weapons")}</span>
-              {stats.weapons.length ? (
-                stats.weapons.map((weapon) => (
-                  <dl key={`${weapon.name}-${weapon.type}-${weapon.damage}`}>
-                    <dt className="weapon-name">
-                      {weapon.name}
-                      {weapon.burst ? (
-                        <small>{t("explorer.burstWeapon")}</small>
-                      ) : weapon.type === "siege" ? (
-                        <small>{t("explorer.siegeDamage")}</small>
+          <div
+            role="tabpanel"
+            id="dossier-panel-stats"
+            aria-labelledby="dossier-tab-stats"
+          >
+            <div className="stats-sheet">
+              <div>
+                <span>{t("explorer.baseStats")}</span>
+                <dl>
+                  <dt>{t("explorer.hp")}</dt>
+                  <dd>{stats.hp || "–"}</dd>
+                  <dt>{t("explorer.meleeArmor")}</dt>
+                  <dd>{stats.armor.melee}</dd>
+                  <dt>{t("explorer.rangedArmor")}</dt>
+                  <dd>{stats.armor.ranged}</dd>
+                  {(stats.resistance?.ranged ?? 0) > 0 ? (
+                    <>
+                      <dt>{t("explorer.rangedRes")}</dt>
+                      <dd>{stats.resistance.ranged} %</dd>
+                    </>
+                  ) : null}
+                  <dt>{t("explorer.movement")}</dt>
+                  <dd>
+                    {stats.movement ? fmt(stats.movement, 3) : "–"}{" "}
+                    {t("explorer.tilesPerSec")}
+                  </dd>
+                  <dt>{t("explorer.population")}</dt>
+                  <dd>{stats.costs.popcap || "–"}</dd>
+                </dl>
+              </div>
+              <div>
+                <span>{t("explorer.weapons")}</span>
+                {stats.weapons.length ? (
+                  stats.weapons.map((weapon) => (
+                    <dl key={`${weapon.name}-${weapon.type}-${weapon.damage}`}>
+                      <dt className="weapon-name">
+                        {weapon.name}
+                        {weapon.burst ? (
+                          <small>{t("explorer.burstWeapon")}</small>
+                        ) : weapon.type === "siege" ? (
+                          <small>{t("explorer.siegeDamage")}</small>
+                        ) : null}
+                      </dt>
+                      <dd>
+                        {weapon.burstCount > 1
+                          ? t("explorer.damageBurst", {
+                              d: weapon.damage,
+                              count: weapon.burstCount,
+                            })
+                          : t("explorer.damage", { d: weapon.damage })}
+                      </dd>
+                      <dt>{t("explorer.attackSpeed")}</dt>
+                      <dd>{fmt(weapon.speed, 2)} s</dd>
+                      {!weapon.burst ? (
+                        <>
+                          <dt>{t("explorer.dps")}</dt>
+                          <dd>{fmt(weaponBaseDps(weapon, selected), 2)}</dd>
+                        </>
                       ) : null}
-                    </dt>
-                    <dd>{t("explorer.damage", { d: weapon.damage })}</dd>
-                    <dt>{t("explorer.attackSpeed")}</dt>
-                    <dd>{fmt(weapon.speed, 2)} s</dd>
-                    {!weapon.burst ? (
-                      <>
-                        <dt>{t("explorer.dps")}</dt>
-                        <dd>
-                          {fmt(weapon.damage / Math.max(0.5, weapon.speed), 2)}
-                        </dd>
-                      </>
-                    ) : null}
-                    <dt>{t("explorer.range")}</dt>
-                    <dd>{fmt(weapon.range, 1)}</dd>
-                    <dt>{t("explorer.bonusGroups")}</dt>
-                    <dd className="bonus-list">
-                      {weapon.modifiers.length
-                        ? weapon.modifiers.map((modifier, index) => (
-                            <span key={index}>
-                              {t("explorer.bonusVs", {
-                                value: modifier.value,
-                                target: modifier.groups
-                                  .map((group) => bonusGroupLabel(group, lang))
-                                  .join(" / "),
-                              })}
-                            </span>
-                          ))
-                        : t("explorer.none")}
-                    </dd>
-                  </dl>
-                ))
-              ) : (
-                <p>{t("explorer.noWeapon")}</p>
-              )}
+                      <dt>{t("explorer.range")}</dt>
+                      <dd>{fmt(weapon.range, 1)}</dd>
+                      <dt>{t("explorer.bonusGroups")}</dt>
+                      <dd className="bonus-list">
+                        {weapon.modifiers.length
+                          ? weapon.modifiers.map((modifier, index) => (
+                              <span key={index}>
+                                {t("explorer.bonusVs", {
+                                  value: modifier.value,
+                                  target: modifier.groups
+                                    .map((group) =>
+                                      bonusGroupLabel(group, lang),
+                                    )
+                                    .join(" / "),
+                                })}
+                              </span>
+                            ))
+                          : t("explorer.none")}
+                      </dd>
+                    </dl>
+                  ))
+                ) : (
+                  <p>{t("explorer.noWeapon")}</p>
+                )}
+              </div>
+              <div>
+                <span>{t("lab.resources")}</span>
+                <dl>
+                  {Object.entries(stats.costs)
+                    .filter(
+                      ([key, value]) =>
+                        value && !["total", "popcap", "time"].includes(key),
+                    )
+                    .map(([key, value]) => (
+                      <span key={key}>
+                        <dt>{t(`res.${key}`)}</dt>
+                        <dd>{value}</dd>
+                      </span>
+                    ))}
+                  <dt>{t("explorer.totalValue")}</dt>
+                  <dd>{stats.costs.total || t("lab.special")}</dd>
+                  <dt>{t("explorer.productionTime")}</dt>
+                  <dd>{stats.costs.time || "–"} s</dd>
+                </dl>
+              </div>
             </div>
-            <div>
-              <span>{t("lab.resources")}</span>
-              <dl>
-                {Object.entries(stats.costs)
-                  .filter(
-                    ([key, value]) =>
-                      value && !["total", "popcap", "time"].includes(key),
-                  )
-                  .map(([key, value]) => (
-                    <span key={key}>
-                      <dt>{t(`res.${key}`)}</dt>
-                      <dd>{value}</dd>
-                    </span>
-                  ))}
-                <dt>{t("explorer.totalValue")}</dt>
-                <dd>{stats.costs.total || t("lab.special")}</dd>
-                <dt>{t("explorer.productionTime")}</dt>
-                <dd>{stats.costs.time || "–"} s</dd>
-              </dl>
-            </div>
+
+            {availableAges.length > 1 ? (
+              <div className="age-progression">
+                <span>{t("explorer.ageScaling")}</span>
+                <table className="age-progression__table">
+                  <thead>
+                    <tr>
+                      <th scope="col">{t("explorer.ageCol")}</th>
+                      <th scope="col">{t("stat.life")}</th>
+                      <th scope="col">{t("stat.attack")}</th>
+                      <th scope="col">{t("explorer.dps")}</th>
+                      <th scope="col">{t("stat.armor")}</th>
+                      <th scope="col">{t("stat.cost")}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {availableAges.map((a) => {
+                      const v = selected.ages[a];
+                      const w = primaryWeapon(v, selected);
+                      return (
+                        <tr
+                          key={a}
+                          className={stats.age === a ? "is-current" : ""}
+                        >
+                          <th scope="row">{romanAge(a)}</th>
+                          <td>{v.hp || "–"}</td>
+                          <td>
+                            {w
+                              ? w.burstCount > 1
+                                ? `${w.burstCount}×${w.damage}`
+                                : w.damage
+                              : "–"}
+                          </td>
+                          <td>
+                            {w ? fmt(weaponBaseDps(w, selected), 1) : "–"}
+                          </td>
+                          <td>
+                            {v.armor.melee}/{v.armor.ranged}
+                          </td>
+                          <td>{v.costs.total || "–"}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
           </div>
         ) : null}
 
         {tab === "usage" ? (
-          <div className="usage-sheet">
+          <div
+            className="usage-sheet"
+            role="tabpanel"
+            id="dossier-panel-usage"
+            aria-labelledby="dossier-tab-usage"
+          >
             <article>
               <span>01</span>
               <div>

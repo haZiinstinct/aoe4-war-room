@@ -6,7 +6,10 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const workDir = path.join(root, "work", "aoe4world-data");
 const sourcePath = path.join(workDir, "units", "all-unified.json");
+const buildingPath = path.join(workDir, "buildings", "all-unified.json");
 const civPath = path.join(workDir, "civilizations", "civs-index.json");
+const civDir = path.join(workDir, "civilizations");
+const deLocalePath = path.join(workDir, "locales", "de.json");
 const outputPath = path.join(root, "src", "data", "units.generated.js");
 
 if (!fs.existsSync(sourcePath)) {
@@ -17,6 +20,12 @@ if (!fs.existsSync(sourcePath)) {
 
 const source = JSON.parse(fs.readFileSync(sourcePath, "utf8"));
 const civSource = JSON.parse(fs.readFileSync(civPath, "utf8"));
+const buildingSource = fs.existsSync(buildingPath)
+  ? JSON.parse(fs.readFileSync(buildingPath, "utf8"))
+  : { data: [] };
+const deLocale = fs.existsSync(deLocalePath)
+  ? JSON.parse(fs.readFileSync(deLocalePath, "utf8"))
+  : { units: {}, civilizations: {} };
 
 // --- Schema-Validierung: früh und laut scheitern statt still Müll erzeugen. ---
 if (!source || !Array.isArray(source.data)) {
@@ -42,6 +51,19 @@ if (
   );
 }
 
+// Mindest-Zeitalter je Produktionsgebäude (um Landmark-/Spezialeinheiten zu
+// korrigieren, die Upstream versehentlich mit age=1 markiert, z. B. Skåne
+// Crossbowmen aus der Zeitalter-III-Burg Rikets Nyckel).
+const buildingMinAge = new Map();
+for (const bld of buildingSource.data ?? []) {
+  if (bld?.id && Number.isFinite(Number(bld.minAge))) {
+    buildingMinAge.set(bld.id, Number(bld.minAge));
+  }
+}
+// Feldbau-Belagerung (Infanterie kann Rammen/Belagerungstürme vor der
+// Belagerungswerkstatt bauen) darf ihr niedriges Zeitalter behalten.
+const FIELD_BUILT_IDS = new Set(["battering-ram", "siege-tower"]);
+
 // Klassen-Tokens, die wir taktisch auswerten. Zusätzlich behalten wir unten
 // automatisch jedes Token, das irgendeine Bonusschaden-Gruppe referenziert —
 // sonst greift z. B. „+10 gegen Späher“ nie, weil „scout“ weggefiltert wäre.
@@ -65,6 +87,7 @@ const baseClassTokens = new Set([
   "khan",
   "knight",
   "leader",
+  "light_gunpowder",
   "light_melee_infantry",
   "manatarms",
   "massive",
@@ -113,11 +136,13 @@ const CIV_PREFERENCE = [
   "sen",
   "od",
   "jin",
+  "vik",
+  "sco",
 ];
 
 // --- Daten-getriebene Kampf-Flags -----------------------------------------
-// Flächenschaden (Belagerung u. Ä.) — Teilstring-Match deckt Varianten wie
-// "counterweight-mangonel" mit ab.
+// Flächenschaden / Durchschlag (Belagerung, Explosivschiffe, Grenadiere,
+// Durchschlag-Bolzen u. Ä.) — Teilstring-Match deckt Varianten mit ab.
 const SPLASH_TOKENS = [
   "mangonel",
   "manjaniq",
@@ -128,47 +153,107 @@ const SPLASH_TOKENS = [
   "ozutsu",
   "cheirosiphon",
   "eruptor",
+  "grenadier",
+  "springald",
+  "bed-crossbow",
+  "ballista-elephant",
+  "demolition-ship",
+  "explosive-dhow",
+  "explosive-junk",
 ];
-// Nahkampf-Spezialisten mit Cleave/Anti-Infanterie-Profil.
-const ANTI_INFANTRY_MELEE_TOKENS = ["landsknecht", "varangian", "zhanma"];
-// Zusammengesetzte Formations-Einheiten (keine echten Trainings-Einheiten).
-const FORMATION_IDS = new Set([
-  "earls-retinue",
-  "garrison-command",
-  "gunpowder-contingent",
-  "wynguard-army",
-  "wynguard-footmen",
-  "wynguard-raiders",
-  "wynguard-rangers",
-]);
+// Flächen-Streuungswaffen: mehrere Projektile verteilen sich auf eine Fläche
+// statt jedes Projektil 100 % auf dasselbe Einzelziel zu konzentrieren.
+const SCATTER_TOKENS = [
+  "mangonel",
+  "manjaniq",
+  "nest-of-bees",
+  "ribauldequin",
+  "cheirosiphon",
+  "dromon",
+];
+const KAMIKAZE_TOKENS = ["demolition-ship", "explosive-dhow", "explosive-junk"];
+// Nahkampf-Spezialisten mit Cleave/Anti-Infanterie-Profil (inkl. Gallowglass
+// Claymore & Iron Pagoda aus den neueren Erweiterungen).
+const ANTI_INFANTRY_MELEE_TOKENS = [
+  "landsknecht",
+  "varangian",
+  "zhanma",
+  "gallowglass",
+  "iron-pagoda",
+];
+// Zusammengesetzte Formations-Einheiten (falls Upstream jemals wieder welche
+// als military markiert).
+const FORMATION_IDS = new Set([]);
 
 const SPLASH_PATTERN = new RegExp(SPLASH_TOKENS.join("|"));
+const SCATTER_PATTERN = new RegExp(SCATTER_TOKENS.join("|"));
+const KAMIKAZE_PATTERN = new RegExp(KAMIKAZE_TOKENS.join("|"));
 const ANTI_INFANTRY_PATTERN = new RegExp(ANTI_INFANTRY_MELEE_TOKENS.join("|"));
 
-function computeFlags(id) {
+function hasBraceWeapon(variations) {
+  return variations.some((v) =>
+    (v.weapons ?? []).some(
+      (w) =>
+        /spearwall|brace/i.test(w.name ?? "") ||
+        /spearwall|brace/i.test(w.attribName ?? ""),
+    ),
+  );
+}
+
+function extractHpPercentDamage(description) {
+  const match = String(description ?? "").match(
+    /\+(\d+(?:\.\d+)?)%\s+of\s+enemy\s+max\s+health/i,
+  );
+  return match ? Number(match[1]) / 100 : 0;
+}
+
+function computeFlags(id, classes, variations, description) {
+  const hpPercentDamage = extractHpPercentDamage(description);
   return {
     splash: SPLASH_PATTERN.test(id),
+    scatter: SCATTER_PATTERN.test(id),
+    kamikaze: KAMIKAZE_PATTERN.test(id),
     antiInfantryMelee: ANTI_INFANTRY_PATTERN.test(id),
+    brace:
+      classes.has("spearman") || id === "bondi" || hasBraceWeapon(variations),
+    hpPercentDamage,
     formation: FORMATION_IDS.has(id),
   };
 }
 
 // --- Waffen-Klassifikation --------------------------------------------------
 // Upstream listet je Einheit alle Waffen inkl. Tech-Upgrades (improved,
-// incendiary …), Platzhalter (dummy) und Stellungs-Fähigkeiten (Spearwall).
+// incendiary, Ulfberht, Rhomphaia, Mounted Guns …), Platzhalter (dummy),
+// Jagdwaffen (nur gegen Wild) und Stellungs-Fähigkeiten (Spearwall).
 // Für das Grundmodell zählen nur Basiswaffen; Upgrades bildet der Regler
-// „Mein Upgrade“ ab. Sturmangriffe (Lanze/Charge, Abklingzeit < 0,6 s) sind
-// Burst-Treffer beim Kontakt, keine Dauer-DPS.
+// „Mein Upgrade“ ab.
 const DROP_WEAPON_PATTERN =
-  /improved|upgrade|incendiary|adjustable|dummy|spearwall|debuff/i;
+  /improved|upgrade|incendiary|adjustable|dummy|spearwall|debuff|hunt_ranged|brace/i;
+// Sekundäre Tech-Upgrade-Waffen: werden nur entfernt, wenn die Variante
+// zusätzlich eine reguläre Basiswaffe besitzt (schützt z. B. Kanabo-Samurai).
+const TECH_UPGRADE_WEAPON_PATTERN =
+  /ulfberht|rhomphaia|odachi|broadsword|halberd|2handaxe|2handmace|1handmace|mounted_gun|snaeris|throwing_spear_ai_vik|naval_nets|tower_crossbow|lochaber|axe_rus|poisoned|greek_fire|flaming_byz|chain_cannon|bill_\d_base_lan|spearman_\d_jin/i;
 const BURST_SPEED = 0.6;
 
-function isBurst(weapon) {
-  return (
-    /charge/i.test(weapon.attribName ?? "") ||
-    /^(charge|spear charge)$/i.test(weapon.name ?? "") ||
-    Number(weapon.speed ?? 1) < BURST_SPEED
-  );
+function isPeriodicThrowAbility(weapon) {
+  // Periodische Wurfwaffen von Nahkämpfern (Donso-Speerwurf, Earl's Guard
+  // Dolch, Naginata-Samurai-Bogen, Riddari-Wurfaxt) haben im Spiel lange
+  // Abklingzeiten und zählen als Eröffnungstreffer, nicht als Dauer-DPS.
+  if (weapon.type === "ranged" && Number(weapon.range?.min ?? 0) >= 2) {
+    return true;
+  }
+  if (/weapon_riddari_/i.test(weapon.attribName ?? "")) return true;
+  return false;
+}
+
+function isBurst(weapon, totalUsable) {
+  if (/charge/i.test(weapon.attribName ?? "")) return true;
+  if (/^(charge|spear charge)$/i.test(weapon.name ?? "")) return true;
+  if (isPeriodicThrowAbility(weapon)) return true;
+  // Einzelschuss-Waffen mit < 0,6 s (z. B. Sprengschiff-Detonation) bleiben
+  // Hauptwaffe, wenn die Einheit keine andere Kampfwaffe hat.
+  if (Number(weapon.speed ?? 1) < BURST_SPEED && totalUsable > 1) return true;
+  return false;
 }
 
 function usableWeapon(weapon) {
@@ -182,14 +267,27 @@ function usableWeapon(weapon) {
   return true;
 }
 
-function compactWeapon(weapon) {
-  return {
+function filterBaseWeapons(weapons) {
+  const usable = (weapons ?? []).filter(usableWeapon);
+  const nonTech = usable.filter(
+    (weapon) => !TECH_UPGRADE_WEAPON_PATTERN.test(weapon.attribName ?? ""),
+  );
+  return nonTech.length > 0 ? nonTech : usable;
+}
+
+function compactWeapon(weapon, totalUsable) {
+  const rawBurstCount = Number(weapon.burst?.count ?? 1);
+  const burstCount =
+    Number.isFinite(rawBurstCount) && rawBurstCount > 1.05
+      ? Math.max(2, Math.round(rawBurstCount))
+      : 1;
+  const entry = {
     name: weapon.name,
     type: weapon.type,
     damage: Number(weapon.damage ?? 0),
     speed: Number(weapon.speed ?? 1),
     range: Number(weapon.range?.max ?? 0),
-    burst: isBurst(weapon),
+    burst: isBurst(weapon, totalUsable),
     modifiers: (weapon.modifiers ?? [])
       .filter((modifier) => modifier.effect === "change" && modifier.value)
       .map((modifier) => ({
@@ -198,20 +296,23 @@ function compactWeapon(weapon) {
         groups: modifier.target?.class ?? [],
       })),
   };
+  if (burstCount > 1) entry.burstCount = burstCount;
+  return entry;
 }
 
 function compactWeapons(weapons) {
+  const baseWeapons = filterBaseWeapons(weapons);
   const seen = new Set();
   const result = [];
-  for (const raw of weapons ?? []) {
-    if (!usableWeapon(raw)) continue;
-    const weapon = compactWeapon(raw);
+  for (const raw of baseWeapons) {
+    const weapon = compactWeapon(raw, baseWeapons.length);
     const key = [
       weapon.type,
       weapon.damage,
       weapon.speed,
       weapon.range,
       weapon.burst,
+      weapon.burstCount ?? 1,
       JSON.stringify(weapon.modifiers),
     ].join("|");
     if (seen.has(key)) continue;
@@ -248,7 +349,19 @@ function civRank(variation) {
 }
 
 function hasCombatWeapon(variation) {
-  return (variation.weapons ?? []).some(usableWeapon);
+  return filterBaseWeapons(variation.weapons).length > 0;
+}
+
+function effectiveVariationAge(unitId, variation) {
+  const rawAge = Number(variation.age);
+  if (!Number.isFinite(rawAge)) return null;
+  if (FIELD_BUILT_IDS.has(unitId)) return rawAge;
+  const prodAges = (variation.producedBy ?? [])
+    .map((id) => buildingMinAge.get(id))
+    .filter((age) => Number.isFinite(age));
+  if (!prodAges.length) return rawAge;
+  const minProdAge = Math.min(...prodAges);
+  return Math.max(rawAge, minProdAge);
 }
 
 function buildAgeVariant(variations) {
@@ -271,6 +384,18 @@ function buildAgeVariant(variations) {
       ranged: Number(armor.ranged ?? 0),
     };
   };
+  const resistanceOf = (variation) => {
+    const res = Object.fromEntries(
+      (variation.resistance ?? []).map((entry) => [
+        entry.type,
+        Number(entry.value ?? 0),
+      ]),
+    );
+    return {
+      melee: Number(res.melee ?? 0),
+      ranged: Number(res.ranged ?? 0),
+    };
+  };
   const costsOf = (variation) => {
     const costs = variation.costs ?? {};
     return {
@@ -279,18 +404,24 @@ function buildAgeVariant(variations) {
       gold: Number(costs.gold ?? 0),
       stone: Number(costs.stone ?? 0),
       oliveoil: Number(costs.oliveoil ?? 0),
+      silver: Number(costs.silver ?? 0),
       total: Number(costs.total ?? 0),
       popcap: Number(costs.popcap ?? 0),
       time: Number(costs.time ?? 0),
     };
   };
-  return {
+  const resistance = mode(variations.map(resistanceOf));
+  const variant = {
     hp: mode(variations.map((v) => Number(v.hitpoints ?? 0))),
     armor: mode(variations.map(armorOf)),
     movement: mode(variations.map((v) => Number(v.movement?.speed ?? 0))),
     costs: mode(variations.map(costsOf)),
     weapons: compactWeapons(primary.weapons),
   };
+  if (resistance && (resistance.melee > 0 || resistance.ranged > 0)) {
+    variant.resistance = resistance;
+  }
+  return variant;
 }
 
 function classify(unit, classes, hasWeapon) {
@@ -299,7 +430,7 @@ function classify(unit, classes, hasWeapon) {
   if (
     classes.has("monk") ||
     classes.has("religious") ||
-    /bannerman|dervish|healer-elephant|imam|mehter|monk|prelate|scholar|shaman|shinto-priest/.test(
+    /bannerman|dervish|healer-elephant|imam|kirkman|mehter|monk|prelate|scholar|shaman|shinto-priest|volur/.test(
       unit.id,
     ) ||
     (!hasWeapon && !classes.has("hero"))
@@ -310,6 +441,34 @@ function classify(unit, classes, hasWeapon) {
   if (classes.has("ranged")) return "fernkampf";
   if (classes.has("infantry")) return "infanterie";
   return "sonstige";
+}
+
+// Extrahiert die kompakten +/- Stichpunkte aus der Spielbeschreibung (DE/EN)
+// ohne Söldner-Kauf-Boilerplate.
+function extractTraits(description) {
+  if (!description || typeof description !== "string") return [];
+  const mainBlock = description.split(/\n\s*\n/)[0] ?? description;
+  const lines = mainBlock
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => /^[+-]\s+\S/.test(line))
+    .slice(0, 4);
+  return lines;
+}
+
+function cleanCivOverviewList(items) {
+  const result = [];
+  for (const raw of items ?? []) {
+    for (const part of String(raw).split("\n")) {
+      const cleaned = part
+        .replace(/^[-•*]\s*/, "")
+        .replace(/##/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (cleaned.length >= 12) result.push(cleaned);
+    }
+  }
+  return result.slice(0, 4);
 }
 
 // Tokens, die Bonusschaden-Gruppen referenzieren (einzeln und als Verbund).
@@ -334,8 +493,10 @@ const droppedTokenCounts = new Map();
 const units = source.data
   .filter((unit) => unit.classes?.includes("military"))
   .map((unit) => {
-    const variations = (unit.variations ?? []).filter((variation) =>
-      Number.isFinite(Number(variation.age)),
+    const variations = (unit.variations ?? []).filter(
+      (variation) =>
+        Number.isFinite(Number(variation.age)) &&
+        Number(variation.hitpoints) > 0,
     );
     const rawClasses = new Set(unit.classes ?? []);
     for (const variation of variations) {
@@ -352,7 +513,8 @@ const units = source.data
 
     const byAge = new Map();
     for (const variation of variations) {
-      const age = Number(variation.age);
+      const age = effectiveVariationAge(unit.id, variation);
+      if (age === null) continue;
       if (!byAge.has(age)) byAge.set(age, []);
       byAge.get(age).push(variation);
     }
@@ -377,6 +539,7 @@ const units = source.data
         gold: 0,
         stone: 0,
         oliveoil: 0,
+        silver: 0,
         total: 0,
         popcap: 0,
         time: 0,
@@ -387,37 +550,62 @@ const units = source.data
       (variant) => variant.weapons.length > 0,
     );
     const primaryVariation = variations[0] ?? {};
+    const enDesc = unit.description ?? primaryVariation.description ?? "";
+    const deEntry = deLocale.units?.[unit.id];
+    const deDesc = deEntry?.description ?? "";
+    const traitsEn = extractTraits(enDesc);
+    const traitsDe = extractTraits(deDesc);
 
     return {
       id: unit.id,
       name: unit.name,
       unique: Boolean(unit.unique),
       civs: unit.civs ?? [],
-      minAge: Number(unit.minAge ?? baseAge),
+      minAge: ageKeys[0] ?? Number(unit.minAge ?? baseAge),
       icon: unit.icon,
-      description: unit.description ?? primaryVariation.description ?? "",
+      description: enDesc,
+      traits: {
+        en: traitsEn,
+        de: traitsDe.length ? traitsDe : traitsEn,
+      },
       displayClasses:
         unit.displayClasses ?? primaryVariation.displayClasses ?? [],
       classes,
       category: classify(unit, rawClasses, hasWeapon),
       hp: base.hp,
       armor: base.armor,
+      ...(base.resistance ? { resistance: base.resistance } : {}),
       movement: base.movement,
       costs: base.costs,
       weapons: base.weapons,
       ages,
-      flags: computeFlags(unit.id),
+      flags: computeFlags(unit.id, rawClasses, variations, enDesc),
     };
   })
   .sort((a, b) => a.name.localeCompare(b.name));
 
-const civs = Object.values(civSource).map((civ) => ({
-  code: civ.abbr,
-  id: civ.id,
-  name: civ.name,
-  slug: civ.slug,
-  expansion: civ.expansion?.[0] ?? "base",
-}));
+const civs = Object.values(civSource)
+  .map((civ) => {
+    const civFile = path.join(civDir, `${civ.slug}.json`);
+    const civFull = fs.existsSync(civFile)
+      ? JSON.parse(fs.readFileSync(civFile, "utf8"))
+      : {};
+    const deCiv = deLocale.civilizations?.[civ.slug] ?? {};
+    const enBonuses = cleanCivOverviewList(civFull.overview?.[0]?.list);
+    const deBonuses = cleanCivOverviewList(deCiv.overview?.[0]?.list);
+    return {
+      code: civ.abbr,
+      id: civ.id,
+      name: civ.name,
+      slug: civ.slug,
+      expansion: civ.expansion?.[0] ?? "base",
+      classes: civFull.classes ?? "",
+      classesDe: deCiv.classes ?? civFull.classes ?? "",
+      bonuses: enBonuses,
+      bonusesDe: deBonuses.length ? deBonuses : enBonuses,
+    };
+  })
+  .sort((a, b) => a.name.localeCompare(b.name));
 
 // --- Drift-Warnungen: gelistete IDs, die Upstream nicht (mehr) kennt. -------
 const upstreamIds = source.data.map((unit) => unit.id).filter(Boolean);
@@ -433,6 +621,7 @@ function warnMissingTokens(label, tokens) {
   }
 }
 warnMissingTokens("Splash-Liste", SPLASH_TOKENS);
+warnMissingTokens("Scatter-Liste", SCATTER_TOKENS);
 warnMissingTokens("Anti-Infanterie-Nahkampf-Liste", ANTI_INFANTRY_MELEE_TOKENS);
 const missingFormations = [...FORMATION_IDS].filter(
   (id) => !upstreamIds.includes(id),
@@ -490,6 +679,7 @@ if (notableDropped.length) {
 // --- Stabile Herkunft statt Build-Datum: verhindert Diff-Rauschen. ----------
 let dataCommit = "unbekannt";
 let dataDate = "";
+let dataPatch = "";
 try {
   dataCommit = execFileSync(
     "git",
@@ -499,6 +689,13 @@ try {
   dataDate = execFileSync("git", ["-C", workDir, "log", "-1", "--format=%cs"], {
     encoding: "utf8",
   }).trim();
+  const recentLog = execFileSync(
+    "git",
+    ["-C", workDir, "log", "-n", "15", "--format=%s"],
+    { encoding: "utf8" },
+  );
+  const patchMatch = recentLog.match(/patch\s+(\d+\.\d+\.\d+)/i);
+  if (patchMatch) dataPatch = patchMatch[1];
 } catch {
   // Kein Git-Checkout (z. B. entpacktes Archiv) — Herkunft bleibt "unbekannt".
 }
@@ -506,7 +703,8 @@ try {
 const header = `// Auto-generated from aoe4world/data @ ${dataCommit}. Do not edit by hand.\n`;
 const file =
   `${header}export const dataCommit = ${JSON.stringify(dataCommit)};\n` +
-  `export const dataDate = ${JSON.stringify(dataDate)};\n\n` +
+  `export const dataDate = ${JSON.stringify(dataDate)};\n` +
+  `export const dataPatch = ${JSON.stringify(dataPatch)};\n\n` +
   `export const units = ${JSON.stringify(units, null, 1)};\n\n` +
   `export const civilizations = ${JSON.stringify(civs, null, 1)};\n`;
 
@@ -517,5 +715,5 @@ const ageVariants = units.reduce(
   0,
 );
 console.log(
-  `Generated ${units.length} units (${ageVariants} age variants) and ${civs.length} civilizations from aoe4world/data @ ${dataCommit}${dataDate ? ` (${dataDate})` : ""}.`,
+  `Generated ${units.length} units (${ageVariants} age variants) and ${civs.length} civilizations from aoe4world/data @ ${dataCommit}${dataPatch ? ` (Patch ${dataPatch})` : ""}${dataDate ? ` (${dataDate})` : ""}.`,
 );

@@ -3,13 +3,17 @@
 //   docs/apple-touch-icon.png 180×180  – Homescreen-Icon iOS/iPadOS
 // Beide werden zusätzlich in den Docroot hochgeladen (absolute Crawler-URLs).
 // Aufruf: node scripts/make-og.mjs
-import { mkdir } from "node:fs/promises";
+import { copyFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { civilizations, units } from "../src/data/units.generated.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = resolve(root, "docs");
+const deployDir = resolve(root, "deploy");
+const fmt = new Intl.NumberFormat("en-US");
+const subtitle = `${fmt.format(units.length)} units · ${fmt.format(units.length * units.length)} matchups · ${civilizations.length} civilizations · DE / EN`;
 
 // Gemeinsame Farb-/Verlaufsdefinitionen (an docs/banner.svg angelehnt).
 const defs = `
@@ -43,7 +47,7 @@ const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" wi
   <text x="600" y="430" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="128" font-weight="700" letter-spacing="8" fill="#f0e7d6">WAR ROOM</text>
   <text x="600" y="478" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="26" font-weight="600" letter-spacing="8" fill="#c89d4f">AGE OF EMPIRES IV · INTERACTIVE COUNTER LAB</text>
   <rect x="300" y="508" width="600" height="2" fill="url(#rule)" />
-  <text x="600" y="556" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="1" fill="#a49d90">205 units · 42,025 matchups · 23 civilizations · DE / EN</text>
+  <text x="600" y="556" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="1" fill="#a49d90">${subtitle}</text>
 </svg>`;
 
 const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
@@ -55,11 +59,13 @@ const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" w
 </svg>`;
 
 await mkdir(outDir, { recursive: true });
+await mkdir(deployDir, { recursive: true });
 
 async function render(svg, file) {
   const out = resolve(outDir, file);
   await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(out);
-  console.log(`geschrieben: docs/${file}`);
+  await copyFile(out, resolve(deployDir, file));
+  console.log(`geschrieben: docs/${file} + deploy/${file}`);
 }
 
 await render(ogSvg, "og-image.png");

@@ -7,7 +7,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { dataCommit, dataDate } from "../data/units.generated.js";
+import { dataCommit, dataDate, dataPatch } from "../data/units.generated.js";
 import { useI18n } from "../i18n/LanguageProvider.jsx";
 
 // Der Statistik-Hinweis erscheint nur, wenn der Build die Statistik auch
@@ -191,6 +191,7 @@ export default function MethodologyDrawer({
 
           <p className="methodology-stamp">
             {t("meth.dataStamp", { commit: dataCommit })}
+            {dataPatch ? ` · ${t("meth.dataPatch", { patch: dataPatch })}` : ""}
             {dataDate ? ` · ${t("meth.dataDate", { date: dataDate })}` : ""}
           </p>
           <small>{t("meth.disclaimer")}</small>

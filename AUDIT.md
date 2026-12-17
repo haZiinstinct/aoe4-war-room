@@ -1,177 +1,159 @@
-# WAR ROOM — Full-Stack-Audit v2.0.0
+# WAR ROOM — Full-Stack-Audit v3.0.0
 
-Stand: 12. Oktober 2026
+Stand: 17. Dezember 2026
 
 ## Ergebnis
 
-Die Anwendung ist als statische Einzeldatei releasefähig. Der Produktions-Build
-enthält Oberfläche, eingebettete Webfonts, Daten und Counter-Logik in
-`outputs/index.html`; es bestehen keine lokalen JavaScript-, CSS- oder
-Bildabhängigkeiten und ohne Build-Variable auch kein externes Script.
+Die Anwendung ist als statische Einzeldatei releasefähig und auf den aktuellen
+DLC- und Patch-Stand (**Patch 17.1.12388 · _Raiders of the North_**) gebracht.
+Der Produktions-Build bündelt Oberfläche, eingebettete Webfonts, Daten,
+Civ-Briefings, 2v2-Kompositions-Engine und Counter-Logik in
+`outputs/index.html` (1.050 KB, ~367 KB gzip); es bestehen keine lokalen
+JavaScript-, CSS- oder Bildabhängigkeiten und ohne Build-Variable auch kein
+externes Script.
 
-Der Audit hat drei Klassen von Befunden ergeben und alle behoben:
+Der Full-Stack-Audit v3 hat fünf Klassen von Befunden aufgedeckt und vollständig
+behoben:
 
-1. **Datenbasis**: Der Generator nahm je Einheit nur die erste
-   aoe4world-Variante. Da Upstream je Zivilisation _und Zeitalter_ eigene
-   Varianten führt, wurden z. B. Feudal-Bogenschützen (70 LP, 5 Schaden) gegen
-   Castle-Men-at-Arms (155 LP, 4/4 Rüstung) gerechnet. Jetzt tragen alle 205
-   Einheiten ihre 355 Zeitalter-Varianten; das Lab rechnet im gewählten
-   Zeitalter.
-2. **Modell**: Belagerungsschaden wurde durch Fernkampfrüstung gemindert
-   (im Spiel ignoriert er Rüstung); Sturmangriffe (Lanze 0,525 s, Charge
-   0,5 s) zählten als Dauer-DPS und verzerrten Feuerlanzen/Elefanten um
-   Faktor 2–3; Upgrade- und Platzhalter-Waffen (`improved`, `incendiary`,
-   `dummy`, Spearwall) galten als Basiswaffen; Rammböcke bekämpften
-   Infanterie; die Bonusgruppen gegen Späher, Armbrustschützen und
-   Bogenschiffe trafen nie, weil die Klassen-Tokens weggefiltert waren;
-   57 % aller vergleichbaren Paarungen landeten bei „Klarer Counter“.
-3. **Oberfläche**: Der Methodik-Dialog war auf Mobilgeräten unerreichbar
-   (Button ausgeblendet, FAB nie sichtbar), Mikrotypografie bis 7 px wurde
-   durch zwei nachträgliche Override-Pässe korrigiert, der Lernfortschritt
-   versprach „+25 Lernpunkte“ ohne Umsetzung.
+1. **DLC- & Datenbasis-Audit**:
+   - Upgrade von Patch 16.1.9737 (23 Civs, 205 Einheiten) auf **Patch 17.1.12388**
+     (**25 Zivilisationen** inkl. **Wikinger** & **Schotten**, **212 Einheiten**,
+     **379 Zeitalter-Varianten**, **44.944** gerichtete Paarungen).
+   - **Tech-Upgrade-Waffen-Leaks entfernt**: `Ulfberht Sword` (Hirdman),
+     `Snaerisspjot` & `Nets` (Drakkar), `Mounted Guns` (War Cog / Attack Ship in
+     Zeitalter II!), `Rhomphaia` (Riddari), `Odachi` (Samurai), `Lochaber Axe`,
+     `Basket-hilted Broadsword`, `Hunting Bow` (Hippodrome Scout) wurden zuvor als
+     Basiswaffen gewertet.
+   - **Periodische Wurfwaffen bereinigt**: `Donso`-Javelin (15 s Cooldown),
+     `Earl’s Guard`-Dolch (20 s Cooldown), `Naginata Samurai Levy`-Yumi und
+     `Riddari`-Wurfaxt wurden als Dauer-DPS gerechnet (wodurch z. B. `Earl’s
+Guard` als #3-Fernkampf-Counter gegen Men-at-Arms erschien und `Donso` fast
+     gegen Bogenschützen gewann). Sie zählen jetzt korrekt als einmaliger
+     Eröffnungstreffer (`burst: true`).
+   - **Kaputte Upstream-Varianten & Zeitalter korrigiert**: Dummy-Variante mit
+     0 LP bei `Earl’s Guard` entfernt (`minAge` korrekt III statt I);
+     Landmark-Einheiten mit fehlerhaftem `age = 1` (`Skåne-Armbrustschützen` aus
+     der Zeitalter-III-Burg _Rikets Nyckel_) automatisch gegen die
+     Gebäude-Zeitalter aus `buildings/all-unified.json` abgeglichen; `Silber`-
+     Kosten (Makedonische Dynastie) ergänzt.
 
-## Geprüfter Umfang
+2. **Kritische Modell-Lücken behoben (Modell v3)**:
+   - **Mehrfachsalven (`burstCount`) fehlten komplett**: `Zhuge Nu` (3×),
+     `Akinji` (2×), `Galeere`/`Langschiff` (5×), `Karacke`/`Kriegsschiff` (3×),
+     `Mangonel` (3×), `Bienennest` (7×), `Ribauldequin` (12×) wurden mit nur
+     einem Projektil gerechnet — `Zhuge Nu` verlor gegen Speerträger (0,75 : 1),
+     `Mangonel` und `Bienennest` verloren gegen Bogenschützen (0,46 : 1 bzw.
+     0,20 : 1). Jetzt wird jedes Projektil einzeln gegen Rüstung gerechnet.
+   - **Season-9+-Belagerungs-Fernkampfresistenz fehlte komplett**: 25
+     Belagerungseinheiten besitzen 35 %–95 % Fernkampfresistenz
+     (`variation.resistance`). Nach Übernahme kontern Mangonels, Bienennester und
+     Ribauldequins Fernkämpfer/Infanterie sauber, während Nahkampf und
+     Belagerungsschaden die Resistenz umgehen.
+   - **Echte Schmiede-Upgrades, Brace, HP-%-Schaden & Sprengschiffe**:
+     Schmiede-Vorsprung (−2 bis +2) wirkt direkt als +1 Angriff und +1/+1 Rüstung
+     (streng antisymmetrisch); Speerträger, Pikeniere, Bondi und Gallowglass
+     fangen Kavallerie-Sturmangriffe ab (`brace`); Kanabo-Samurai rechnen +6 %
+     Gegner-Max-LP ein; Sprengschiffe (`kamikaze`) schließen das Marine-Dreieck
+     (`Galeere > Sprengschiff > Hulk > Galeere`).
 
-- 205 militärische Einträge aus 23 Zivilisationen, 355 Zeitalter-Varianten
-- 42.025 gerichtete Einheit-gegen-Einheit-Paarungen, je Zeitalter II–IV
-- getrennte Land- und Marinevergleiche
-- Ressourcen- und 1:1-Vergleich
-- Zeitalter, Upgrades, Gelände und Micro als veränderbare Kampfvariablen
-- Einheitenlexikon, Filter, Dossiers, Counter-Lab mit Vorteilsskala und
-  Rechnung, Drills mit Tastatursteuerung, Fight IQ mit gespeicherten Regeln
+3. **Sicherheit (`npm audit`)**:
+   - **4 Schwachstellen (2 Critical: Vite RCE & cross-spawn Command Injection; 1
+     High: zod; 1 Moderate: semver)** per Update auf gepatchte Versionen behoben
+     → **`0 vulnerabilities`**.
 
-## Modell v2 – Durchrechnung
+4. **React-Performance, State & A11y**:
+   - `UnitAvatar`: Fehlerzustand-Bug behoben (`failedSrc === unit.icon` statt
+     sticky boolean), sodass Bilder nach einem Einheitenwechsel sauber neu laden.
+   - `App.jsx`: `CounterLab` wird beim Wechsel aus Explorer/Drills nicht mehr
+     per `key` neu gemountet (Kampfvariablen bleiben erhalten); `answerCiv` wird
+     gegen echte Civ-Codes validiert; teilbare URL-Hash-Parameter (`#lab?…`)
+     ergänzt.
+   - `matchup.js`: `WeakMap`-Cache für Klassen-Sets spart tausende Allokationen;
+     toter Code in `matchupReasons` entfernt; `profileCache` schließt
+     Upgrade-Stufen ein.
+   - `UnitExplorer`: vollständiges WAI-ARIA-Tabpanel-Muster (`role="tabpanel"`,
+     `aria-controls`, `aria-labelledby`).
+   - `FightIQ`: Regel #5 auf das aktuelle Season-9+-Belagerungsmeta korrigiert.
 
-Kampfkraft je Seite = √(Schaden/s × LP) × Einheiten × Taktikfaktoren
-(Lanchester-Quadratgesetz in Wurzelform). Alle Konstanten stehen benannt in
-`src/lib/matchup.config.js`.
+5. **Mobile-Overflow-Befund im Live-Browser gefunden & behoben**:
+   - Der erste Chromium-Test bei `390 × 844` fand einen horizontalen Overflow
+     auf `#units` (668 px statt 390 px), weil native `<select>`-Elemente in
+     `.filter-row` eine vererbte `min-width: 155px`-Regel hatten. Auf ein
+     2-Spalten-`minmax(0, 1fr)`-Grid mit `min-width: 0` und `width: 100%`
+     umgestellt und im erneuten Browser-Audit mit **0 px Overflow** verifiziert.
 
-| Baustein                 | Umsetzung                                                                              |
-| ------------------------ | -------------------------------------------------------------------------------------- |
-| Schaden je Treffer       | Grundschaden + Klassenbonus − zutreffende Rüstung (melee/ranged); siege: keine Rüstung |
-| DPS                      | beste Dauerwaffe ÷ Angriffszeit; Burst-Waffen ausgeschlossen                           |
-| Einheiten                | Budget ÷ Kosten (Ressourcen) oder 1                                                    |
-| Eröffnung                | Reichweitenvorsprung ÷ Gegner-Tempo × DPS × Micro-Faktor + 0,6 × Sturmangriff          |
-| Klassenbonus (Fokus)     | 1 + min(0,75; 0,7 × Bonus ÷ Grundschaden)                                              |
-| Gelände / Micro / Kiting | multiplikative Faktoren 0,86 … 1,18                                                    |
-| Fläche                   | Mangonel & Co. ×2,1, Cleave-Nahkampf ×1,45 (nur Ressourcenvergleich)                   |
-| Upgrade                  | 1 + 0,08 je Stufe Vorsprung                                                            |
-| Verdikt                  | log₂(Ratio): ±0,3 leichter Vorteil, ±0,78 klarer Counter, dazwischen Skill-Matchup     |
+## Modell v3 – Kalibrierung
 
-Kalibrierung gegen die Spiel-Lehre (Ressourcenvergleich, Zeitalter IV):
+| Paarung (Ressourcen, Standard) | Zeitalter | Kampfkraft | Verdikt          |
+| ------------------------------ | --------- | ---------- | ---------------- |
+| Speerträger → Reiter           | IV        | 3,5 : 1    | Klarer Counter   |
+| Speerträger → Ritter           | IV        | 3,3 : 1    | Klarer Counter   |
+| Reiter → Bogenschütze          | IV        | 4,5 : 1    | Klarer Counter   |
+| Bogenschütze → Speerträger     | IV        | 2,4 : 1    | Klarer Counter   |
+| Zhuge Nu → Speerträger         | II        | 1,5 : 1    | Leichter Vorteil |
+| Man-at-Arms → Zhuge Nu         | III       | 2,0 : 1    | Klarer Counter   |
+| Mangonel → Bogenschütze        | III       | 2,0 : 1    | Klarer Counter   |
+| Bienennest → Bogenschütze      | III       | 1,3 : 1    | Leichter Vorteil |
+| Ribauldequin → Man-at-Arms     | IV        | 1,7 : 1    | Leichter Vorteil |
+| Reiter → Mangonel              | III       | 19 : 1     | Klarer Counter   |
+| Feldschlange → Mangonel        | IV        | 1,9 : 1    | Klarer Counter   |
+| Springald → Man-at-Arms        | III       | 1,5 : 1    | Leichter Vorteil |
+| Bogenschütze → Donso           | II        | 2,4 : 1    | Klarer Counter   |
+| Kanabo Samurai → Kriegselefant | III       | 2,3 : 1    | Klarer Counter   |
+| Galeere → Sprengschiff         | II        | 4,5 : 1    | Klarer Counter   |
+| Sprengschiff → Hulk            | II        | 8,7 : 1    | Klarer Counter   |
+| Hulk → Galeere                 | II        | 2,0 : 1    | Klarer Counter   |
+| Bondi → Reiter _(Vikings)_     | II        | 3,1 : 1    | Klarer Counter   |
+| Pikenier → Ritter _(Scots)_    | III       | 2,9 : 1    | Klarer Counter   |
+| Armbrustschütze → Gallowglass  | III       | 1,5 : 1    | Leichter Vorteil |
+| Skåne-Armbrust → Gallowglass   | III       | 1,6 : 1    | Leichter Vorteil |
+| Grenzräuber → Ber. Bogensch.   | IV        | 1,9 : 1    | Klarer Counter   |
 
-| Paarung                    | Kampfkraft | Verdikt          |
-| -------------------------- | ---------- | ---------------- |
-| Speerträger → Reiter       | 3,5 : 1    | Klarer Counter   |
-| Speerträger → Ritter       | 3,3 : 1    | Klarer Counter   |
-| Reiter → Bogenschütze      | 4,5 : 1    | Klarer Counter   |
-| Reiter → Armbrustschütze   | 4,3 : 1    | Klarer Counter   |
-| Bogenschütze → Speerträger | 2,4 : 1    | Klarer Counter   |
-| Armbrustschütze → MAA      | 1,3 : 1    | Leichter Vorteil |
-| Armbrustschütze → Ritter   | 1,4 : 1    | Leichter Vorteil |
-| Springald → Mangonel       | 3,5 : 1    | Klarer Counter   |
-| Kamelreiter → Ritter       | 2,3 : 1    | Klarer Counter   |
-| Ritter ↔ Man-at-Arms       | 1,0 : 1    | Skill-Matchup    |
-| Bogenschütze ↔ Armbrust    | 1,3 : 1    | Leichter Vorteil |
-| Mangonel → Ritter          | 1 : 14     | Harter Nachteil  |
-
-Verteilung über alle 32.208 vergleichbaren Land/Land- bzw. See/See-Paarungen
-(Standardeinstellungen): 33 % klarer Counter, 9,5 % leichter Vorteil, 14 %
-Skill-Matchup, 9,5 % leichter Nachteil, 33 % harter Nachteil – symmetrisch
-(edge(a,b) = −edge(b,a) ist durch Tests abgesichert).
-
-Bewusst sichtbar gemacht: Im Imperialzeitalter senkt die 6er-Fernkampfrüstung
-der Men-at-Arms den Armbrust-Vorteil auf „leichter Vorteil“ – das Modell
-zeigt die Rechnung dazu.
+Symmetrische Verteilung über alle 34.118 vergleichbaren Land/Land- bzw.
+See/See-Paarungen: 30,2 % klarer Counter, 11,2 % leichter Vorteil, 17,3 %
+Skill-Matchup, 11,2 % leichter Nachteil, 30,2 % harter Nachteil.
+Antisymmetrie (`edge(a,b) = −edge(b,a)` für Einzel-Matchups inkl. Upgrades und
+für 2v2-Kompositionen) ist durch Tests abgesichert.
 
 ## Automatisierte Prüfungen
 
-`npm run audit` führt fünf Stufen aus (identisch zur GitHub-Actions-CI, dort
-zusätzlich Prettier-Check und Frische-Check des Artefakts):
+`npm run audit` + Prettier-Check + `npm audit`:
 
-1. ESLint (React/Hooks, keine ungenutzten Symbole, strikte Gleichheit)
-2. JSDoc-Typprüfung (`tsc --checkJs`, ohne Emit)
-3. Vitest-Suite, 55 Tests: Kern-Counter in allen Zeitaltern,
-   Antisymmetrie, Zeitalter-Varianten, Belagerung ohne Rüstung, Sturmangriff,
-   Anlaufzeit, Micro, Gelände, Splash, Upgrades, Ressourcen-Masse,
-   Verdikt-Schwellen, Civ-/Zeitalter-Filter, Helden-Ausschluss,
-   Datensatz-Integrität (Varianten, Waffen, Rammböcke), i18n-Parität,
-   persistierter State
-4. optimierter Vite-8-Produktions-Build
-5. Standalone-Prüfung auf lokale Abhängigkeiten
-
-Ergebnis: alle Prüfungen bestanden. Build-Größe: rund 922 KB (davon
-~500 KB eingebettete Fonts), rund 339 KB gzip.
-
-`npm audit`: 0 Laufzeit-Schwachstellen. Drei High-Meldungen betreffen
-`braces` (transitiv über `vite-plugin-singlefile` → `micromatch`), ein reines
-Build-Werkzeug ohne Anteil am ausgelieferten Artefakt; die von npm angebotene
-„Fix“-Variante wäre ein Downgrade des Plugins auf 0.9 und wurde verworfen.
+1. `npm audit`: **0 Schwachstellen**
+2. `prettier --check .`: alle Dateien konform
+3. `eslint .`: 0 Fehler, 0 Warnungen
+4. `tsc -p jsconfig.json --noEmit`: 0 Typfehler
+5. `vitest run`: **79 Tests bestanden** (4 Test-Dateien: Matchup v3 & 2v2 Comp,
+   Datensatz-Integrität Patch 17.1, i18n-Parität DE/EN, persistierter State)
+6. `vite build` (Vite 8.4) → `outputs/index.html` (1.050 KB, ~367 KB gzip)
+7. `check:standalone`: bestanden, keine lokalen Abhängigkeiten
 
 ## Browser- und Interaktionsaudit
 
-Geprüft wurde die gebaute Datei aus `outputs`, nicht nur der
-Entwicklungsserver, in Chromium (Playwright):
+Geprüft wurde die gebaute Einzeldatei `outputs/index.html` über einen lokalen
+HTTP-Server (`http://127.0.0.1:4199`, `Cache-Control: no-store`) in Chromium:
 
-- Desktop 1440 × 900, Laptop 1280 × 800, Tablet 1024 × 768, Mobile 390 × 844:
-  kein horizontaler Seiten-Overflow in allen vier Ansichten
-- keine Seitenfehler, keine Konsolenfehler außer blockierten Bildladungen in
-  der Sandbox (data.aoe4world.com ist dort nicht erreichbar)
-- Direktlinks `#lab`, `#units`, `#drills` und `#iq` funktionieren
-- Rechnungs-Panel, Methodik-Dialog, Stats-Tab mit Zeitalter-Umschalter und
-  Drill-Tastatursteuerung interaktiv geprüft
-- Methodik-Dialog ist auf Mobil über die Topbar erreichbar; das Mobil-Menü
-  zeigt den Lernfortschritt mit Formel
-
-Ohne erreichbare Einheitenbilder zeigt die Oberfläche einen Kategorie-Glyph
-plus Initialen auf der Platte – dieser Zustand ist bewusst gestaltet.
-
-## Visuelles und typografisches Audit
-
-Stylesheet v2 ersetzt drei gestapelte Pässe durch ein Token-System
-(Flächen, Linien, Tinte, Marke, Typo-Rollen, Abstände, Bewegung):
-
-- Mindestschriftgröße 11 px, Fließtext 12–14 px, Überschriften in Cormorant
-  Garamond, Navigation/Tabellen in Barlow Condensed, Bedienflächen in Inter
-- Hero-Platten 200 × 232 px mit geätztem Innenrahmen; das 96-px-Rasterbild
-  bleibt in nativer Größe (128 px Platte)
-- Vorteilsskala: log₂-Spur mit Skill-Band, Verdopplungs-Ticks und Marker;
-  Farbcode Grün/Gold/Rot identisch zu Verdikt, Legende und Countern
-- Rechnungstabelle mit tabellarischen Ziffern, Faktoren als Chips
-- Hover-, Fokus-, Auswahl- und aktive Zustände nutzen dieselbe
-  1-px-Kanten-, Inset- und Lichtlogik; `aria-pressed` auf allen
-  Umschaltern
-
-Fokusmarkierungen, Touch-Ziele ≥ 44 px, reduzierte Animationen und
-Safe-Area-Abstände wurden beibehalten.
+- **Desktop 1440 × 900**: `#lab` (1v1 + Gallowglass-Preset + „Die Rechnung“ +
+  `Armee-Mix 2v2`), `#units` (Erweiterung _Raiders of the North_ + Schotten
+  Civ-Briefing + Gallowglass Traits/Flags + Werte/Zeitalter-Verlaufstabelle),
+  `#drills` (Toolbar, Zen-Modus, Lösung + „Im Lab prüfen“), Methodik-Dialog
+  (212 / 25 / 44.944 / Patch 17.1.12388, Escape-Schließen), DE ↔ EN-Umschalter:
+  **0 Konsolenfehler, 0 fehlgeschlagene Bildanfragen, 0 px horizontaler Overflow**.
+- **Mobile 390 × 844**: `#lab`, `#units` (nach CSS-Fix) und `#drills` mit
+  **0 px horizontalem Overflow** (`375 px <= 390 px`, Horizontal-Wheel-Test
+  `0 -> 0`), Methodik-Dialog in der Topbar erreichbar, einheitliche 38-px-Filter.
 
 Screenshots:
 
 - `outputs/audit-desktop.png`
 - `outputs/audit-mobile.png`
 
-## Zugänglichkeit und Robustheit
+## Datenstand & Grenzen
 
-- Skip-Link zum Hauptinhalt, semantische Links für Navigation, Buttons für
-  Aktionen, `aria-pressed`/`aria-expanded`/`aria-controls` an Umschaltern
-- eindeutige Hauptüberschrift je Ansicht, Vorteilsskala mit `role="img"` und
-  Textalternative
-- Live-Regionen für Ergebniszahl, Fortschritt und Drill-Feedback
-- Fokusfalle, Escape-Schließen und Fokus-Rückgabe im Dialog
-- explizite Bildabmessungen gegen Layout-Sprünge
-- abgesicherte Local-Storage-Zugriffe mit Schema-Validierung
-- funktionierende Systemschrift-Fallbacks, falls eingebettete Fonts nicht
-  greifen
-
-## Bewusste Grenzen
-
-- Das Counter-Ergebnis ist ein erklärbares Lernmodell, kein frame-genauer
-  Kampfsimulator.
-- Zivilisationsboni, aktive Fähigkeiten, Landmark-Effekte, Formationen,
-  Patch-Sonderfälle, Fokusfeuer und tatsächliche Wegfindung können enge
-  Matchups drehen.
-- Einheitengrafiken werden online von aoe4world geladen; ohne Netz bleibt
-  die App voll bedienbar (Fonts sind eingebettet).
-- Datenstand: aoe4world/data @ b2cd382 (Patch vom 4. Mai 2026, Season 13).
-  Bei Balance-Patches `npm run generate:data` ausführen und den Audit
-  wiederholen.
+- Datenstand: `aoe4world/data @ 4152ba7` (**Patch 17.1.12388**, Stand 2026-12-07,
+  inkl. _Raiders of the North_ mit Wikingern & Schotten).
+- Bei künftigen Balance-Patches `npm run generate:data`, `node scripts/make-og.mjs`
+  und `npm run audit` ausführen.
+- Bewusste Grenze: Lernmodell (kein frame-genauer Simulator); aktive
+  Fähigkeiten, Landmark-Effekte, Zivilisations-Ökonomie und Pfadfindung bleiben
+  außerhalb der Grundformel.

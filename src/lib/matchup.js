@@ -17,6 +17,7 @@ import {
 /** @typedef {import("../types.js").CounterCandidate} CounterCandidate */
 /** @typedef {import("../types.js").SideStrength} SideStrength */
 /** @typedef {import("../types.js").WeaponProfile} WeaponProfile */
+/** @typedef {import("../types.js").CompResult} CompResult */
 
 export const DEFAULT_SETTINGS = {
   mode: "resources",
@@ -56,29 +57,56 @@ export function statsAt(unit, age = DEFAULT_SETTINGS.age) {
       age: unit.minAge,
       hp: unit.hp,
       armor: unit.armor,
+      resistance: unit.resistance,
       movement: unit.movement,
       costs: unit.costs,
       weapons: unit.weapons,
     };
   }
   const variant = ages[chosen];
-  // Waffenlose Varianten (z. B. Held in Zeitalter I) fallen auf die Basis zurück.
+  // Waffenlose Varianten (z. B. Held in frühem Zeitalter) fallen auf die Basis zurück.
   const weapons = variant.weapons?.length ? variant.weapons : unit.weapons;
   return { age: chosen, ...variant, weapons };
 }
 
 /**
+ * Effektive Schüsse je Salve (bei normalen Mehrfachsalven exakt burstCount,
+ * bei Flächen-Streuung wie Mangonel/Bienennest/Ribauldequin √burstCount gegen
+ * ein Einzelziel; gegen Gruppen greift zusätzlich der Splash-Faktor).
+ * @param {Weapon} weapon
+ * @param {Unit} [unit]
+ */
+export function effectiveShots(weapon, unit) {
+  const count = Number(weapon.burstCount ?? 1);
+  if (count <= 1) return 1;
+  return unit?.flags?.scatter ? Math.pow(count, TUNING.scatterExponent) : count;
+}
+
+/**
+ * Grund-DPS einer Waffe ohne Rüstung/Bonus (für Dossier-Anzeige und Sortierung).
+ * @param {Weapon} weapon
+ * @param {Unit} [unit]
+ */
+export function weaponBaseDps(weapon, unit) {
+  if (weapon.burst) return 0;
+  const shots = effectiveShots(weapon, unit);
+  const cycle = unit?.flags?.kamikaze
+    ? TUNING.kamikazeCycle
+    : Math.max(TUNING.speedFloor, weapon.speed);
+  return (weapon.damage * shots) / cycle;
+}
+
+/**
  * Beste Dauerwaffe (höchste Grund-DPS) einer Einheit — für Anzeigen.
  * @param {UnitStats | Unit} stats
+ * @param {Unit} [unit]
  * @returns {Weapon | undefined}
  */
-export function primaryWeapon(stats) {
+export function primaryWeapon(stats, unit) {
   const sustained = stats.weapons.filter((weapon) => !weapon.burst);
   const pool = sustained.length ? sustained : stats.weapons;
   return [...pool].sort(
-    (a, b) =>
-      b.damage / Math.max(TUNING.speedFloor, b.speed) -
-      a.damage / Math.max(TUNING.speedFloor, a.speed),
+    (a, b) => weaponBaseDps(b, unit) - weaponBaseDps(a, unit),
   )[0];
 }
 
@@ -86,8 +114,15 @@ export function primaryWeapon(stats) {
 // Waffenprofil
 // ---------------------------------------------------------------------------
 
+// WeakMap-Cache für Klassen-Sets (spart tausende Set-Allokationen pro Render).
+const classSetCache = new WeakMap();
 function classSet(unit) {
-  return new Set(unit.classes);
+  let cached = classSetCache.get(unit);
+  if (!cached) {
+    cached = new Set(unit.classes);
+    classSetCache.set(unit, cached);
+  }
+  return cached;
 }
 
 export function matchesTargetGroup(unit, group) {
@@ -114,14 +149,34 @@ export function weaponBonus(weapon, defender) {
 
 /**
  * Rüstung, die gegen diesen Waffentyp zählt. Belagerungsschaden (siege)
- * ignoriert in Age of Empires IV beide Rüstungswerte.
+ * ignoriert in Age of Empires IV Rüstung und Schmiede-Rüstungsupgrades.
+ * @param {UnitStats} defenderStats
+ * @param {Weapon} weapon
+ * @param {number} [defenderUpgradeArmor]
+ */
+export function effectiveArmor(
+  defenderStats,
+  weapon,
+  defenderUpgradeArmor = 0,
+) {
+  if (weapon.type === "siege") return 0;
+  const base =
+    weapon.type === "melee"
+      ? (defenderStats.armor.melee ?? 0)
+      : (defenderStats.armor.ranged ?? 0);
+  return Math.max(0, base + defenderUpgradeArmor);
+}
+
+/**
+ * Prozentuale Schadensresistenz (z. B. 85 % Fernkampfresistenz bei Belagerung
+ * seit Season 9). Belagerungsschaden ignoriert Resistenz.
  * @param {UnitStats} defenderStats
  * @param {Weapon} weapon
  */
-export function effectiveArmor(defenderStats, weapon) {
+export function effectiveResistance(defenderStats, weapon) {
   if (weapon.type === "siege") return 0;
-  if (weapon.type === "melee") return defenderStats.armor.melee ?? 0;
-  return defenderStats.armor.ranged ?? 0;
+  if (weapon.type === "melee") return defenderStats.resistance?.melee ?? 0;
+  return defenderStats.resistance?.ranged ?? 0;
 }
 
 /**
@@ -129,6 +184,8 @@ export function effectiveArmor(defenderStats, weapon) {
  * @param {UnitStats} attackerStats
  * @param {Unit} defender
  * @param {UnitStats} defenderStats
+ * @param {number} attackerUpgradeAttack
+ * @param {number} defenderUpgradeArmor
  * @returns {WeaponProfile}
  */
 function computeWeaponProfile(
@@ -136,17 +193,46 @@ function computeWeaponProfile(
   attackerStats,
   defender,
   defenderStats,
+  attackerUpgradeAttack = 0,
+  defenderUpgradeArmor = 0,
 ) {
+  const defenderHp = Math.max(
+    TUNING.hpFloor,
+    defenderStats.hp || TUNING.fallbackHp,
+  );
+  const hpPct = attacker.flags?.hpPercentDamage ?? 0;
+
   const profiles = attackerStats.weapons.map((weapon) => {
     const bonus = weaponBonus(weapon, defender);
-    const armor = effectiveArmor(defenderStats, weapon);
-    const hit = Math.max(1, weapon.damage + bonus - armor);
+    const upgradeAttack =
+      weapon.type === "siege" ? 0 : Math.max(0, attackerUpgradeAttack);
+    const hpPercentBonus = !weapon.burst && hpPct > 0 ? defenderHp * hpPct : 0;
+    const armor = effectiveArmor(defenderStats, weapon, defenderUpgradeArmor);
+    const resistance = effectiveResistance(defenderStats, weapon);
+    const afterArmor = Math.max(
+      1,
+      weapon.damage + upgradeAttack + bonus + hpPercentBonus - armor,
+    );
+    const hitPerShot =
+      resistance > 0
+        ? Math.max(1, afterArmor * (1 - resistance / 100))
+        : afterArmor;
+    const shots = weapon.burst ? 1 : effectiveShots(weapon, attacker);
+    const hit = hitPerShot * shots;
+    const cycle = attacker.flags?.kamikaze
+      ? TUNING.kamikazeCycle
+      : Math.max(TUNING.speedFloor, weapon.speed);
     return {
       ...weapon,
       bonus,
       armor,
+      resistance,
+      upgradeAttack,
+      hpPercentBonus,
+      hitPerShot,
+      shots,
       hit,
-      dps: weapon.burst ? 0 : hit / Math.max(TUNING.speedFloor, weapon.speed),
+      dps: weapon.burst ? 0 : hit / cycle,
     };
   });
 
@@ -162,6 +248,11 @@ function computeWeaponProfile(
     damage: 0,
     bonus: 0,
     armor: 0,
+    resistance: 0,
+    upgradeAttack: 0,
+    hpPercentBonus: 0,
+    hitPerShot: 0,
+    shots: 1,
     hit: 0,
     dps: TUNING.emptyWeaponDps,
     range: 0,
@@ -173,16 +264,22 @@ function computeWeaponProfile(
   return { ...main, burstHit: bursts[0]?.hit ?? 0 };
 }
 
-// Profil-Cache je (Angreifer, Verteidiger, Zeitalter): Kandidatenlisten
-// berechnen dieselben Paare sehr oft.
+// Profil-Cache je (Angreifer, Verteidiger, Zeitalter, Schmiede-Stufen).
 const profileCache = new WeakMap();
-function weaponProfile(attacker, attackerStats, defender, defenderStats) {
+function weaponProfile(
+  attacker,
+  attackerStats,
+  defender,
+  defenderStats,
+  attackerUpgradeAttack = 0,
+  defenderUpgradeArmor = 0,
+) {
   let byKey = profileCache.get(attacker);
   if (!byKey) {
     byKey = new Map();
     profileCache.set(attacker, byKey);
   }
-  const key = `${defender.id}@${attackerStats.age}/${defenderStats.age}`;
+  const key = `${defender.id}@${attackerStats.age}/${defenderStats.age}/${attackerUpgradeAttack}/${defenderUpgradeArmor}`;
   const cached = byKey.get(key);
   if (cached) return cached;
   const profile = computeWeaponProfile(
@@ -190,6 +287,8 @@ function weaponProfile(attacker, attackerStats, defender, defenderStats) {
     attackerStats,
     defender,
     defenderStats,
+    attackerUpgradeAttack,
+    defenderUpgradeArmor,
   );
   byKey.set(key, profile);
   return profile;
@@ -246,8 +345,12 @@ function microMultiplier(unit, unitStats, opponent, opponentStats, micro) {
 function splashMultiplier(attacker, defender, mode) {
   if (mode !== "resources") return 1;
   const defenderClasses = classSet(defender);
+  if (attacker.flags?.kamikaze && defender.category === "marine") {
+    return SPLASH.kamikazeVsShip;
+  }
   if (
     attacker.flags?.splash &&
+    !attacker.flags?.kamikaze &&
     (defenderClasses.has("infantry") || defenderClasses.has("ranged"))
   ) {
     return SPLASH.siegeVsSoft;
@@ -261,9 +364,17 @@ function splashMultiplier(attacker, defender, mode) {
 /**
  * Freier Schaden vor dem ersten Gegenschlag: Reichweitenvorsprung geteilt
  * durch die Laufgeschwindigkeit des Gegners ergibt die Anlaufzeit, in der nur
- * eine Seite schießt. Dazu kommt ein Sturmangriff beim Kontakt.
+ * eine Seite schießt. Dazu kommt ein Sturmangriff/Wurf beim Kontakt — sofern
+ * der Verteidiger Kavallerie-Sturmangriffe nicht abfängt (Brace).
  */
-function openingDamage(weapon, opponentWeapon, opponentStats, micro) {
+function openingDamage(
+  attacker,
+  defender,
+  weapon,
+  opponentWeapon,
+  opponentStats,
+  micro,
+) {
   const rangeLead = weapon.range - opponentWeapon.range;
   let approachTime = 0;
   let freeDamage = 0;
@@ -274,22 +385,47 @@ function openingDamage(weapon, opponentWeapon, opponentStats, micro) {
       Math.max(TUNING.approachSpeedFloor, opponentStats.movement || 0);
     freeDamage = weapon.dps * approachTime * microScale;
   }
-  const burst = weapon.burstHit * TUNING.burstWeight;
-  return { rangeLead, approachTime, freeDamage, burst };
+  const attackerIsCav = classSet(attacker).has("cavalry");
+  const braced = Boolean(
+    weapon.burstHit > 0 && attackerIsCav && defender.flags?.brace,
+  );
+  const burst = braced ? 0 : weapon.burstHit * TUNING.burstWeight;
+  return { rangeLead, approachTime, freeDamage, burst, braced };
 }
 
 /**
  * @param {Unit} unit
  * @param {Unit} opponent
  * @param {MatchupSettings} settings
- * @param {number} upgradeDelta
+ * @param {number} myUpgradeLead     Eigener Upgrade-Vorsprung (≥ 0)
+ * @param {number} enemyUpgradeLead  Gegnerischer Upgrade-Vorsprung (≥ 0)
  * @returns {SideStrength}
  */
-function sideStrength(unit, opponent, settings, upgradeDelta = 0) {
+function sideStrength(
+  unit,
+  opponent,
+  settings,
+  myUpgradeLead = 0,
+  enemyUpgradeLead = 0,
+) {
   const stats = statsAt(unit, settings.age);
   const opponentStats = statsAt(opponent, settings.age);
-  const weapon = weaponProfile(unit, stats, opponent, opponentStats);
-  const opponentWeapon = weaponProfile(opponent, opponentStats, unit, stats);
+  const weapon = weaponProfile(
+    unit,
+    stats,
+    opponent,
+    opponentStats,
+    myUpgradeLead,
+    enemyUpgradeLead,
+  );
+  const opponentWeapon = weaponProfile(
+    opponent,
+    opponentStats,
+    unit,
+    stats,
+    enemyUpgradeLead,
+    myUpgradeLead,
+  );
 
   const cost = unitCost(stats);
   const count =
@@ -304,6 +440,8 @@ function sideStrength(unit, opponent, settings, upgradeDelta = 0) {
   const individual = Math.sqrt(Math.max(TUNING.dpsFloor, weapon.dps) * hp);
 
   const opening = openingDamage(
+    unit,
+    opponent,
     weapon,
     opponentWeapon,
     opponentStats,
@@ -321,6 +459,7 @@ function sideStrength(unit, opponent, settings, upgradeDelta = 0) {
     settings.micro,
   );
 
+  const upgradeDelta = myUpgradeLead - enemyUpgradeLead;
   const factors = {
     focus:
       weapon.bonus > 0
@@ -435,11 +574,12 @@ function matchupReasons(attacker, defender, a, b, ratio, settings, lang) {
 
   if (a.weapon.bonus > 0) {
     const bonus = Math.round(a.weapon.bonus);
+    const plainHit = Math.max(1, a.weapon.damage - a.weapon.armor);
     reasons.push({
       title: L(`+${bonus} Bonusschaden`, `+${bonus} bonus damage`),
       text: L(
-        `${nA} trifft gezielt eine Klasse von ${nD}: ${a.weapon.hit} statt ${Math.max(1, a.weapon.damage - a.weapon.armor)} Schaden je Treffer.`,
-        `${nA} hits a class ${nD} belongs to: ${a.weapon.hit} instead of ${Math.max(1, a.weapon.damage - a.weapon.armor)} damage per hit.`,
+        `${nA} trifft gezielt eine Klasse von ${nD}: ${Math.round(a.weapon.hitPerShot)} statt ${plainHit} Schaden je Projektil.`,
+        `${nA} hits a class ${nD} belongs to: ${Math.round(a.weapon.hitPerShot)} instead of ${plainHit} damage per hit.`,
       ),
       good: true,
     });
@@ -456,6 +596,31 @@ function matchupReasons(attacker, defender, a, b, ratio, settings, lang) {
       good: false,
     });
   }
+  if (b.weapon.resistance >= 30) {
+    reasons.push({
+      title: L(
+        `${b.weapon.resistance} % Fernkampf-Resistenz`,
+        `${b.weapon.resistance}% ranged resistance`,
+      ),
+      text: L(
+        `${nA} schluckt ${b.weapon.resistance} % des Fernkampfschadens von ${nD}.`,
+        `${nA} absorbs ${b.weapon.resistance}% of ${nD}'s ranged damage.`,
+      ),
+      good: true,
+    });
+  } else if (a.weapon.resistance >= 30) {
+    reasons.push({
+      title: L(
+        `Gegner: ${a.weapon.resistance} % Resistenz`,
+        `Enemy: ${a.weapon.resistance}% resistance`,
+      ),
+      text: L(
+        `${nD} reduziert den Fernkampfschaden von ${nA} um ${a.weapon.resistance} % — Nahkampf oder Belagerungsschaden umgehen sie.`,
+        `${nD} cuts ${nA}'s ranged damage by ${a.weapon.resistance}% — melee or siege damage bypasses it.`,
+      ),
+      good: false,
+    });
+  }
   if (
     a.weapon.type === "siege" &&
     b.stats.armor.ranged + b.stats.armor.melee >= 4
@@ -467,6 +632,25 @@ function matchupReasons(attacker, defender, a, b, ratio, settings, lang) {
         `Siege damage bypasses ${nD}'s ${b.stats.armor.ranged}/${b.stats.armor.melee} armour entirely.`,
       ),
       good: true,
+    });
+  }
+  if (b.opening.braced) {
+    reasons.push({
+      title: L("Sturmangriff abgefangen", "Charge braced"),
+      text: L(
+        `${nA} stemmt sich gegen den Anritt von ${nD} und neutralisiert den Eröffnungsschaden.`,
+        `${nA} braces against ${nD}'s cavalry charge and cancels the opening hit.`,
+      ),
+      good: true,
+    });
+  } else if (a.opening.braced) {
+    reasons.push({
+      title: L("Anritt wird geblockt", "Charge gets braced"),
+      text: L(
+        `${nD} fängt den Sturmangriff von ${nA} ab — frontal hineinreiten kostet den Eröffnungsvorteil.`,
+        `${nD} braces ${nA}'s charge — charging head-on loses the opening burst.`,
+      ),
+      good: false,
     });
   }
   if (a.opening.freeDamage > 0 && a.opening.share >= 0.12) {
@@ -519,26 +703,26 @@ function matchupReasons(attacker, defender, a, b, ratio, settings, lang) {
     });
   }
   if (
-    a.weapon.armor >= 4 &&
-    a.weapon.armor / Math.max(1, a.weapon.damage) >= 0.3
+    a.weapon.armor >= 3 &&
+    a.weapon.armor / Math.max(1, a.weapon.damage + a.weapon.bonus) >= 0.3
   ) {
     reasons.push({
       title: L("Rüstung frisst Schaden", "Armour eats damage"),
       text: L(
-        `${b.weapon.armor >= a.weapon.armor ? "" : ""}${nD} blockt ${a.weapon.armor} von ${a.weapon.damage + a.weapon.bonus} Schaden je Treffer – es bleiben nur ${a.weapon.hit}.`,
-        `${nD} blocks ${a.weapon.armor} of ${a.weapon.damage + a.weapon.bonus} damage per hit – only ${a.weapon.hit} gets through.`,
+        `${nD} blockt ${a.weapon.armor} von ${a.weapon.damage + a.weapon.upgradeAttack + a.weapon.bonus} Schaden je Projektil – es bleiben nur ${Math.round(a.weapon.hitPerShot)}${a.weapon.shots > 1 ? ` (× ${Number(a.weapon.shots.toFixed(1))})` : ""}.`,
+        `${nD} blocks ${a.weapon.armor} of ${a.weapon.damage + a.weapon.upgradeAttack + a.weapon.bonus} damage per hit – only ${Math.round(a.weapon.hitPerShot)} gets through${a.weapon.shots > 1 ? ` (× ${Number(a.weapon.shots.toFixed(1))})` : ""}.`,
       ),
       good: false,
     });
   } else if (
-    b.weapon.armor >= 4 &&
-    b.weapon.armor / Math.max(1, b.weapon.damage) >= 0.3
+    b.weapon.armor >= 3 &&
+    b.weapon.armor / Math.max(1, b.weapon.damage + b.weapon.bonus) >= 0.3
   ) {
     reasons.push({
       title: L("Rüstungsvorteil", "Armour advantage"),
       text: L(
-        `${nA} blockt ${b.weapon.armor} von ${b.weapon.damage + b.weapon.bonus} gegnerischen Schadenspunkten je Treffer.`,
-        `${nA} blocks ${b.weapon.armor} of ${b.weapon.damage + b.weapon.bonus} enemy damage per hit.`,
+        `${nA} blockt ${b.weapon.armor} von ${b.weapon.damage + b.weapon.upgradeAttack + b.weapon.bonus} gegnerischen Schadenspunkten je Projektil.`,
+        `${nA} blocks ${b.weapon.armor} of ${b.weapon.damage + b.weapon.upgradeAttack + b.weapon.bonus} enemy damage per hit.`,
       ),
       good: true,
     });
@@ -547,8 +731,8 @@ function matchupReasons(attacker, defender, a, b, ratio, settings, lang) {
     reasons.push({
       title: L("Flächenschaden", "Area damage"),
       text: L(
-        `Gegen gruppierte Einheiten trifft jeder Schuss von ${nA} mehrere Ziele.`,
-        `Against grouped units every shot from ${nA} hits several targets.`,
+        `Gegen gruppierte Einheiten trifft jeder Angriff von ${nA} mehrere Ziele.`,
+        `Against grouped units every attack from ${nA} hits several targets.`,
       ),
       good: true,
     });
@@ -611,7 +795,7 @@ function matchupReasons(attacker, defender, a, b, ratio, settings, lang) {
 // ---------------------------------------------------------------------------
 
 /**
- * Bewertet Angreifer gegen Verteidiger im erklärbaren Lernmodell.
+ * Bewertet Angreifer gegen Verteidiger im erklärbaren Lernmodell (v3).
  * @param {Unit} attacker
  * @param {Unit} defender
  * @param {Partial<MatchupSettings>} [settings]
@@ -650,18 +834,21 @@ export function calculateMatchup(
     };
   }
 
-  const a = sideStrength(
-    attacker,
-    defender,
-    merged,
-    Number(merged.upgrades ?? 0),
-  );
-  const b = sideStrength(defender, attacker, merged, 0);
+  const rawUp = Number(merged.upgrades ?? 0);
+  const myUp = Math.max(0, rawUp);
+  const enemyUp = Math.max(0, -rawUp);
+
+  const a = sideStrength(attacker, defender, merged, myUp, enemyUp);
+  const b = sideStrength(defender, attacker, merged, enemyUp, myUp);
   const ratio = a.value / Math.max(TUNING.ratioFloor, b.value);
   const edge = Math.log2(ratio);
   return {
     comparable: true,
-    verdict: verdictForEdge(edge, attacker.id === defender.id, lang),
+    verdict: verdictForEdge(
+      edge,
+      attacker.id === defender.id && rawUp === 0,
+      lang,
+    ),
     ratio,
     edge,
     edgeClamped: Math.max(
@@ -677,6 +864,145 @@ export function calculateMatchup(
     attacker: a,
     defender: b,
     reasons: matchupReasons(attacker, defender, a, b, ratio, merged, lang),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 2v2 Armee-Kompositions-Modell
+// ---------------------------------------------------------------------------
+
+/**
+ * Bewertet eine 2-Einheiten-Komposition gegen eine gegnerische 2-Einheiten-
+ * Komposition (antisymmetrisch bei gleichen Upgrades). Berechnet die 2×2-
+ * Kreuzmatrix, Fokusfeuer-Zuordnung und die größte Schwachstelle.
+ * @param {[Unit, Unit]} myUnits
+ * @param {[Unit, Unit]} enemyUnits
+ * @param {number} mySplit        Budget-Anteil für myUnits[0] (0.2 … 0.8)
+ * @param {number} enemySplit     Budget-Anteil für enemyUnits[0] (0.2 … 0.8)
+ * @param {Partial<MatchupSettings>} [settings]
+ * @param {"de"|"en"} [lang]
+ * @returns {CompResult}
+ */
+export function calculateCompMatchup(
+  myUnits,
+  enemyUnits,
+  mySplit = 0.5,
+  enemySplit = 0.5,
+  settings = DEFAULT_SETTINGS,
+  lang = "de",
+) {
+  const merged = { ...DEFAULT_SETTINGS, ...settings };
+  const wA = [mySplit, 1 - mySplit];
+  const wB = [enemySplit, 1 - enemySplit];
+
+  const matrix = myUnits.map((mine) =>
+    enemyUnits.map((enemy) => ({
+      mine,
+      enemy,
+      result: calculateMatchup(mine, enemy, merged, lang),
+    })),
+  );
+
+  const comparable = matrix.every((row) =>
+    row.every((cell) => cell.result?.comparable),
+  );
+  if (!comparable) {
+    return {
+      comparable: false,
+      verdict: makeVerdict("invalid", "neutral", lang),
+      ratio: 1,
+      edge: 0,
+      edgeClamped: 0,
+      confidence: 0,
+      matrix,
+      focusPlan: [],
+      weakLink: null,
+    };
+  }
+
+  // 1. Budget-gewichteter Durchschnitt aller 4 Kreuz-Paarungen (A-Move-Basis).
+  let avgEdge = 0;
+  for (let i = 0; i < 2; i += 1) {
+    for (let j = 0; j < 2; j += 1) {
+      avgEdge += wA[i] * wB[j] * matrix[i][j].result.edge;
+    }
+  }
+
+  // 2. Zielzuordnung (Fokusfeuer): jede Seite schickt ihren besten Counter
+  //    auf jede gegnerische Bedrohung — streng antisymmetrisch.
+  const myCoverage = wB.reduce(
+    (sum, weightB, j) =>
+      sum +
+      weightB *
+        Math.max(
+          matrix[0][j].result.edge * (0.65 + 0.35 * wA[0]),
+          matrix[1][j].result.edge * (0.65 + 0.35 * wA[1]),
+        ),
+    0,
+  );
+  const enemyCoverage = wA.reduce(
+    (sum, weightA, i) =>
+      sum +
+      weightA *
+        Math.max(
+          -matrix[i][0].result.edge * (0.65 + 0.35 * wB[0]),
+          -matrix[i][1].result.edge * (0.65 + 0.35 * wB[1]),
+        ),
+    0,
+  );
+  const netFocus = (myCoverage - enemyCoverage) / 2;
+
+  const focusWeight =
+    merged.micro === "stark" ? 0.45 : merged.micro === "solide" ? 0.35 : 0.15;
+  const edge = avgEdge * (1 - focusWeight) + netFocus * focusWeight;
+  const ratio = Math.pow(2, edge);
+  const sameComp =
+    ((myUnits[0].id === enemyUnits[0].id &&
+      myUnits[1].id === enemyUnits[1].id &&
+      Math.abs(mySplit - enemySplit) < 0.01) ||
+      (myUnits[0].id === enemyUnits[1].id &&
+        myUnits[1].id === enemyUnits[0].id &&
+        Math.abs(mySplit - (1 - enemySplit)) < 0.01)) &&
+    Number(merged.upgrades ?? 0) === 0;
+
+  // Fokus-Plan: welche meiner Einheiten sollte welches gegnerische Ziel fokussieren?
+  const focusPlan = myUnits.map((mine, i) => {
+    const c0 = matrix[i][0];
+    const c1 = matrix[i][1];
+    const best = c0.result.edge >= c1.result.edge ? c0 : c1;
+    return { mine, enemy: best.enemy, ratio: best.result.ratio };
+  });
+
+  // Schwachstelle: die für mich ungünstigste Kreuz-Paarung.
+  const allCells = matrix.flat();
+  const worst = [...allCells].sort((a, b) => a.result.edge - b.result.edge)[0];
+  const weakLink =
+    worst && worst.result.edge < -EDGE_THRESHOLDS.soft
+      ? {
+          mine: worst.mine,
+          enemy: worst.enemy,
+          ratio: worst.result.ratio,
+        }
+      : null;
+
+  return {
+    comparable: true,
+    verdict: verdictForEdge(edge, sameComp, lang),
+    ratio,
+    edge,
+    edgeClamped: Math.max(
+      -EDGE_DISPLAY_LIMIT,
+      Math.min(EDGE_DISPLAY_LIMIT, edge),
+    ),
+    confidence: Math.min(
+      TUNING.confidenceCap,
+      Math.round(
+        TUNING.confidenceBase + Math.abs(edge) * TUNING.confidenceScale,
+      ),
+    ),
+    matrix,
+    focusPlan,
+    weakLink,
   };
 }
 
@@ -697,6 +1023,56 @@ function isTrainable(unit, settings) {
 
 function matchesCiv(unit, civ) {
   return !civ || civ === "all" || unit.civs.includes(civ);
+}
+
+/**
+ * Beste Partner-Einheit für eine bestehende Haupteinheit gegen eine 2er-Gegner-
+ * Komposition (filtert nach Civ & Zeitalter).
+ * @param {Unit[]} allUnits
+ * @param {Unit} anchor
+ * @param {[Unit, Unit]} enemyUnits
+ * @param {number} [mySplit]
+ * @param {number} [enemySplit]
+ * @param {Partial<MatchupSettings>} [settings]
+ * @param {number} [limit]
+ * @param {"de"|"en"} [lang]
+ */
+export function getBestCompPartners(
+  allUnits,
+  anchor,
+  enemyUnits,
+  mySplit = 0.5,
+  enemySplit = 0.5,
+  settings = DEFAULT_SETTINGS,
+  limit = 5,
+  lang = "de",
+) {
+  const merged = { ...DEFAULT_SETTINGS, ...settings };
+  const targetDomain = domain(enemyUnits[0]);
+  if (domain(anchor) !== targetDomain || domain(enemyUnits[1]) !== targetDomain)
+    return [];
+  return allUnits
+    .filter(
+      (unit) =>
+        unit.id !== anchor.id &&
+        domain(unit) === targetDomain &&
+        isTrainable(unit, merged) &&
+        matchesCiv(unit, merged.civ),
+    )
+    .map((unit) => ({
+      unit,
+      result: calculateCompMatchup(
+        [anchor, unit],
+        enemyUnits,
+        mySplit,
+        enemySplit,
+        merged,
+        lang,
+      ),
+    }))
+    .filter((entry) => entry.result.comparable)
+    .sort((a, b) => b.result.ratio - a.result.ratio)
+    .slice(0, limit);
 }
 
 /**

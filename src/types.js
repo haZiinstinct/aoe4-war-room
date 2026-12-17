@@ -16,8 +16,10 @@
  * @property {number} damage
  * @property {number} speed          Sekunden je Angriff.
  * @property {number} range          Maximale Reichweite in Feldern.
- * @property {boolean} [burst]       Sturmangriff/Charge: einmaliger Treffer
- *                                   beim Kontakt, keine Dauer-DPS.
+ * @property {boolean} [burst]       Sturmangriff/Charge oder periodischer Wurf:
+ *                                   einmaliger Treffer, keine Dauer-DPS.
+ * @property {number} [burstCount]   Projektile je Salve (z. B. Zhuge Nu 3×,
+ *                                   Galeere 5×, Mangonel 3×).
  * @property {Modifier[]} modifiers
  */
 
@@ -27,6 +29,7 @@
  * @property {number} [age]
  * @property {number} hp
  * @property {Armor} armor
+ * @property {Armor} [resistance]   Prozentuale Schadensreduktion (z. B. 85 % Fernkampf-Resistenz bei Belagerung).
  * @property {number} movement
  * @property {Costs} costs
  * @property {Weapon[]} weapons
@@ -45,6 +48,7 @@
  * @property {number} gold
  * @property {number} stone
  * @property {number} oliveoil
+ * @property {number} [silver]
  * @property {number} total
  * @property {number} popcap
  * @property {number} time
@@ -56,8 +60,18 @@
  * ID-Regexe mehr braucht.
  * @typedef {Object} UnitFlags
  * @property {boolean} splash            Flächenschaden (Belagerung u. Ä.).
+ * @property {boolean} [scatter]         Streuende Flächensalve (Mangonel, Bienennest …).
+ * @property {boolean} [kamikaze]        Einmal-Explosion (Sprengschiff).
  * @property {boolean} antiInfantryMelee Nahkampf-Spezialist gegen Infanterie.
+ * @property {boolean} [brace]           Kann Kavallerie-Sturmangriffe abfangen.
+ * @property {number} [hpPercentDamage]  Anteil gegnerischer Max-LP als Zusatzschaden.
  * @property {boolean} formation         Zusammengesetzte Formations-Einheit.
+ */
+
+/**
+ * @typedef {Object} UnitTraits
+ * @property {string[]} de
+ * @property {string[]} en
  */
 
 /**
@@ -73,11 +87,13 @@
  * @property {number} minAge
  * @property {string} [icon]
  * @property {string} description
+ * @property {UnitTraits} [traits]
  * @property {string[]} displayClasses
  * @property {string[]} classes
  * @property {string} category  Siehe {@link UnitCategory} für erlaubte Werte.
  * @property {number} hp
  * @property {Armor} armor
+ * @property {Armor} [resistance]
  * @property {number} movement
  * @property {Costs} costs
  * @property {Weapon[]} weapons
@@ -92,6 +108,10 @@
  * @property {string} name
  * @property {string} slug
  * @property {string} expansion
+ * @property {string} [classes]
+ * @property {string} [classesDe]
+ * @property {string[]} [bonuses]
+ * @property {string[]} [bonusesDe]
  */
 
 /**
@@ -122,7 +142,7 @@
  */
 
 /**
- * @typedef {Weapon & {bonus:number, armor:number, hit:number, dps:number, burstHit:number}} WeaponProfile
+ * @typedef {Weapon & {bonus:number, armor:number, resistance:number, hitPerShot:number, shots:number, hit:number, dps:number, burstHit:number, upgradeAttack:number, hpPercentBonus:number}} WeaponProfile
  */
 
 /**
@@ -132,6 +152,7 @@
  * @property {number} freeDamage
  * @property {number} burst
  * @property {number} share
+ * @property {boolean} [braced]
  */
 
 /**
@@ -183,6 +204,26 @@
  * @typedef {Object} CounterCandidate
  * @property {Unit} unit
  * @property {MatchupResult} result
+ */
+
+/**
+ * @typedef {Object} CompCell
+ * @property {Unit} mine
+ * @property {Unit} enemy
+ * @property {MatchupResult} result
+ */
+
+/**
+ * @typedef {Object} CompResult
+ * @property {boolean} comparable
+ * @property {Verdict} verdict
+ * @property {number} ratio
+ * @property {number} edge
+ * @property {number} edgeClamped
+ * @property {number} confidence
+ * @property {CompCell[][]} matrix
+ * @property {{ mine: Unit, enemy: Unit, ratio: number }[]} focusPlan
+ * @property {{ mine: Unit, enemy: Unit, ratio: number } | null} weakLink
  */
 
 export {};

@@ -3,6 +3,7 @@ import {
   Check,
   Clock3,
   Flame,
+  Infinity as InfinityIcon,
   Keyboard,
   Play,
   RotateCcw,
@@ -14,27 +15,39 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { romanAge } from "../data/localization";
 import { useI18n } from "../i18n/LanguageProvider.jsx";
 import {
   calculateMatchup,
   DEFAULT_SETTINGS,
   formatRatio,
+  getCounterCandidates,
 } from "../lib/matchup";
 import UnitAvatar from "./UnitAvatar";
 
+// Erweiterter Ziel-Pool inklusive Raiders of the North (Vikings & Scots) und
+// aktueller Meta-Bedrohungen.
 const TARGET_POOL = [
-  "horseman",
-  "lancer",
-  "man-at-arms",
-  "archer",
-  "crossbowman",
-  "handcannoneer",
-  "mangonel",
-  "spearman",
-  "war-elephant",
-  "landsknecht",
-  "longbowman",
-  "janissary",
+  { id: "horseman", minAge: 2 },
+  { id: "lancer", minAge: 3 },
+  { id: "man-at-arms", minAge: 2 },
+  { id: "archer", minAge: 2 },
+  { id: "crossbowman", minAge: 3 },
+  { id: "handcannoneer", minAge: 4 },
+  { id: "mangonel", minAge: 3 },
+  { id: "spearman", minAge: 2 },
+  { id: "war-elephant", minAge: 3 },
+  { id: "gallowglass", minAge: 3 },
+  { id: "hirdman", minAge: 2 },
+  { id: "berserker", minAge: 2 },
+  { id: "jylland-knight", minAge: 3 },
+  { id: "zhuge-nu", minAge: 2 },
+  { id: "border-reiver", minAge: 4 },
+  { id: "landsknecht", minAge: 3 },
+  { id: "longbowman", minAge: 2 },
+  { id: "cataphract", minAge: 3 },
+  { id: "shield-maiden", minAge: 2 },
+  { id: "janissary", minAge: 3 },
 ];
 
 const ANSWER_POOL = [
@@ -50,6 +63,12 @@ const ANSWER_POOL = [
   "javelin-thrower",
   "culverin",
   "ghulam",
+  "gallowglass",
+  "pikeman",
+  "bondi",
+  "highland-archer",
+  "sk-ne-crossbowmen",
+  "zhuge-nu",
 ];
 
 // Aus welchen Rang-Perzentilen die Falschantworten gezogen werden: ein guter,
@@ -58,23 +77,61 @@ const DISTRACTOR_PERCENTILES = [0.35, 0.65];
 const MAX_CHOICES = 4;
 // Bedenkzeit je Situation. Läuft der Countdown ab, wird automatisch aufgelöst.
 const DRILL_SECONDS = 12;
+/** @type {("mix"|number)[]} */
+const DRILL_AGES = ["mix", 2, 3, 4];
 
-function createQuestion(units, index, lang) {
-  const targetId = TARGET_POOL[index % TARGET_POOL.length];
-  const target = units.find((unit) => unit.id === targetId) ?? units[0];
-  const pool = ANSWER_POOL.map((id) =>
-    units.find((unit) => unit.id === id),
-  ).filter(Boolean);
-  const ranked = pool
-    .filter((unit) => unit.id !== target.id)
-    .map((unit) => ({
-      unit,
-      result: calculateMatchup(unit, target, DEFAULT_SETTINGS, lang),
-    }))
-    .sort((a, b) => b.result.ratio - a.result.ratio);
+function createQuestion(units, index, lang, drillAge, drillCiv) {
+  const agePool =
+    drillAge === "mix"
+      ? TARGET_POOL
+      : TARGET_POOL.filter((entry) => entry.minAge <= drillAge);
+  const chosenPool = agePool.length ? agePool : TARGET_POOL;
+  const targetMeta = chosenPool[index % chosenPool.length];
+  const target = units.find((unit) => unit.id === targetMeta.id) ?? units[0];
+  const effectiveAge =
+    drillAge === "mix"
+      ? Math.max(targetMeta.minAge, [2, 3, 4][index % 3])
+      : Number(drillAge);
+  const settings = { ...DEFAULT_SETTINGS, age: effectiveAge, civ: drillCiv };
+
+  let ranked;
+  if (drillCiv && drillCiv !== "all") {
+    ranked = getCounterCandidates(units, target, settings, 24, lang);
+  } else {
+    const pool = ANSWER_POOL.map((id) =>
+      units.find((unit) => unit.id === id),
+    ).filter((unit) => unit && unit.minAge <= effectiveAge);
+    ranked = pool
+      .filter((unit) => unit.id !== target.id)
+      .map((unit) => ({
+        unit,
+        result: calculateMatchup(unit, target, settings, lang),
+      }))
+      .filter((entry) => entry.result?.comparable)
+      .sort((a, b) => b.result.ratio - a.result.ratio);
+  }
+
+  if (ranked.length < 2) {
+    ranked = getCounterCandidates(
+      units,
+      target,
+      { ...settings, civ: "all" },
+      12,
+      lang,
+    );
+  }
+
   const best = ranked[0];
   const distractors = [
-    ...DISTRACTOR_PERCENTILES.map((p) => ranked[Math.floor(ranked.length * p)]),
+    ...DISTRACTOR_PERCENTILES.map(
+      (p) =>
+        ranked[
+          Math.min(
+            ranked.length - 1,
+            Math.max(1, Math.floor(ranked.length * p)),
+          )
+        ],
+    ),
     ranked[ranked.length - 1],
   ].filter(Boolean);
   const choices = [best, ...distractors]
@@ -89,14 +146,24 @@ function createQuestion(units, index, lang) {
         ((a.unit.id.charCodeAt(0) + index) % 7) -
         ((b.unit.id.charCodeAt(0) + index) % 7),
     );
-  return { target, choices, best };
+  return { target, choices, best, age: effectiveAge };
 }
 
-export default function DrillMode({ units, stats, onAnswered }) {
-  const { t, lang, unitName, roleLabel } = useI18n();
+export default function DrillMode({
+  units,
+  civilizations,
+  stats,
+  answerCiv,
+  onAnswerCivChange,
+  onAnswered,
+  onInspectInLab,
+}) {
+  const { t, lang, unitName, roleLabel, civName, ageLabel } = useI18n();
   const [questionIndex, setQuestionIndex] = useState(
     stats.answered % TARGET_POOL.length,
   );
+  const [drillAge, setDrillAge] = useState(/** @type {"mix"|number} */ ("mix"));
+  const [zenMode, setZenMode] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
   const [answered, setAnswered] = useState(false);
   const [running, setRunning] = useState(false);
@@ -104,13 +171,13 @@ export default function DrillMode({ units, stats, onAnswered }) {
   const [timedOut, setTimedOut] = useState(false);
 
   const question = useMemo(
-    () => createQuestion(units, questionIndex, lang),
-    [questionIndex, units, lang],
+    () => createQuestion(units, questionIndex, lang, drillAge, answerCiv),
+    [questionIndex, units, lang, drillAge, answerCiv],
   );
   const selected = question.choices.find(
     (entry) => entry.unit.id === selectedId,
   );
-  const correct = selectedId === question.best.unit.id;
+  const correct = selectedId === question.best?.unit.id;
 
   // Immer den aktuellen Stand für die Timer-/Tastatur-Callbacks bereithalten,
   // ohne die Listener bei jeder Auswahl neu abonnieren zu müssen.
@@ -119,10 +186,10 @@ export default function DrillMode({ units, stats, onAnswered }) {
     latest.current = { secondsLeft, correct, onAnswered };
   });
 
-  // Countdown: einmal beim Start abonniert, tickt zuverlässig 1×/Sekunde. Auf
-  // der letzten Sekunde löst er automatisch auf (die aktuelle Auswahl zählt).
+  // Countdown: einmal beim Start abonniert, tickt zuverlässig 1×/Sekunde. Im
+  // Zen-Modus kein Zeitdruck.
   useEffect(() => {
-    if (!running || answered) return undefined;
+    if (!running || answered || zenMode) return undefined;
     const id = setInterval(() => {
       const { secondsLeft: s, correct: c, onAnswered: cb } = latest.current;
       if (s <= 1) {
@@ -136,7 +203,7 @@ export default function DrillMode({ units, stats, onAnswered }) {
       }
     }, 1000);
     return () => clearInterval(id);
-  }, [running, answered]);
+  }, [running, answered, zenMode]);
 
   function reset() {
     setSelectedId(null);
@@ -153,7 +220,8 @@ export default function DrillMode({ units, stats, onAnswered }) {
   }
 
   function choose(entry) {
-    if (!running || answered) return;
+    if ((!running && !zenMode) || answered) return;
+    if (zenMode && !running) setRunning(true);
     setSelectedId(entry.unit.id);
   }
 
@@ -174,9 +242,9 @@ export default function DrillMode({ units, stats, onAnswered }) {
   }
 
   // Tastatur: 1–4 / A–D wählen, Enter startet, bestätigt oder geht weiter.
-  const keyState = useRef({ running, answered, selected, question });
+  const keyState = useRef({ running, answered, selected, question, zenMode });
   useEffect(() => {
-    keyState.current = { running, answered, selected, question };
+    keyState.current = { running, answered, selected, question, zenMode };
   });
   useEffect(() => {
     function onKey(event) {
@@ -194,10 +262,11 @@ export default function DrillMode({ units, stats, onAnswered }) {
       const key = event.key.toLowerCase();
       const index =
         "1234".indexOf(key) >= 0 ? "1234".indexOf(key) : "abcd".indexOf(key);
-      if (index >= 0 && state.running && !state.answered) {
+      if (index >= 0 && (state.running || state.zenMode) && !state.answered) {
         const entry = state.question.choices[index];
         if (entry) {
           event.preventDefault();
+          if (state.zenMode && !state.running) setRunning(true);
           setSelectedId(entry.unit.id);
         }
         return;
@@ -205,19 +274,22 @@ export default function DrillMode({ units, stats, onAnswered }) {
       if (key === "enter") {
         event.preventDefault();
         if (state.answered) next();
-        else if (state.running) submit();
+        else if (state.running || (state.zenMode && state.selected)) submit();
         else start();
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-    // Handler lesen den aktuellen Stand aus keyState; die Funktionen selbst
-    // sind stabil genug (setState-Aufrufe).
+    // Handler lesen den aktuellen Stand aus keyState.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const timeLow = running && secondsLeft <= 3;
+  const timeLow = !zenMode && running && secondsLeft <= 3;
   const clock = `0:${String(Math.max(0, secondsLeft)).padStart(2, "0")}`;
+  const bestStreak = Math.max(stats.bestStreak ?? 0, stats.streak);
+  const accuracy =
+    stats.answered > 0 ? Math.round((stats.correct / stats.answered) * 100) : 0;
+  const canPick = running || zenMode;
 
   return (
     <div className="drill-page">
@@ -233,8 +305,12 @@ export default function DrillMode({ units, stats, onAnswered }) {
             <strong>{stats.streak}</strong>
           </span>
           <span>
-            <Trophy aria-hidden="true" /> {t("drill.correct")}{" "}
-            <strong>{stats.correct}</strong>
+            <Trophy aria-hidden="true" /> {t("drill.bestStreak")}{" "}
+            <strong>{bestStreak}</strong>
+          </span>
+          <span>
+            <Check aria-hidden="true" /> {t("drill.accuracy")}{" "}
+            <strong>{accuracy}%</strong>
           </span>
           <span>
             <Swords aria-hidden="true" /> {t("drill.played")}{" "}
@@ -242,6 +318,74 @@ export default function DrillMode({ units, stats, onAnswered }) {
           </span>
         </div>
       </header>
+
+      <div className="drill-toolbar">
+        <div className="drill-toolbar__group">
+          <span>{t("lab.age")}</span>
+          <div className="segmented" role="group" aria-label={t("lab.age")}>
+            {DRILL_AGES.map((a) => (
+              <button
+                type="button"
+                key={String(a)}
+                className={drillAge === a ? "is-active" : ""}
+                aria-pressed={drillAge === a}
+                onClick={() => {
+                  setDrillAge(a);
+                  reset();
+                }}
+              >
+                {a === "mix" ? t("drill.ageMix") : romanAge(Number(a))}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <label className="drill-toolbar__civ">
+          <span>{t("drill.civRoster")}</span>
+          <select
+            name="drill-civilization"
+            value={answerCiv}
+            onChange={(event) => {
+              onAnswerCivChange(event.target.value);
+              reset();
+            }}
+          >
+            <option value="all">{t("picker.allCivs")}</option>
+            {civilizations.map((c) => (
+              <option key={c.code} value={c.code}>
+                {civName(c.code)}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <div className="drill-toolbar__group">
+          <div className="segmented">
+            <button
+              type="button"
+              className={!zenMode ? "is-active" : ""}
+              aria-pressed={!zenMode}
+              onClick={() => {
+                setZenMode(false);
+                reset();
+              }}
+            >
+              <Timer size={13} aria-hidden="true" /> {t("drill.modeTimed")}
+            </button>
+            <button
+              type="button"
+              className={zenMode ? "is-active" : ""}
+              aria-pressed={zenMode}
+              onClick={() => {
+                setZenMode(true);
+                reset();
+              }}
+            >
+              <InfinityIcon size={13} aria-hidden="true" /> {t("drill.modeZen")}
+            </button>
+          </div>
+        </div>
+      </div>
 
       <section className="drill-board">
         <div className="drill-board__scenario">
@@ -256,32 +400,44 @@ export default function DrillMode({ units, stats, onAnswered }) {
               role="timer"
               aria-live={timeLow ? "assertive" : "off"}
             >
-              {running ? (
-                <Timer size={14} aria-hidden="true" />
+              {zenMode ? (
+                <>
+                  <InfinityIcon size={14} aria-hidden="true" />{" "}
+                  {t("drill.zenLabel")}
+                </>
               ) : (
-                <Clock3 size={14} aria-hidden="true" />
-              )}{" "}
-              {running || answered ? clock : t("drill.targetTime")}
+                <>
+                  {running ? (
+                    <Timer size={14} aria-hidden="true" />
+                  ) : (
+                    <Clock3 size={14} aria-hidden="true" />
+                  )}{" "}
+                  {running || answered ? clock : t("drill.targetTime")}
+                </>
+              )}
             </span>
           </div>
-          <div
-            className={`drill-timer ${timeLow ? "is-low" : ""}`}
-            aria-hidden="true"
-          >
-            <i
-              style={{
-                width: `${(Math.max(0, secondsLeft) / DRILL_SECONDS) * 100}%`,
-              }}
-            />
-          </div>
+          {!zenMode ? (
+            <div
+              className={`drill-timer ${timeLow ? "is-low" : ""}`}
+              aria-hidden="true"
+            >
+              <i
+                style={{
+                  width: `${(Math.max(0, secondsLeft) / DRILL_SECONDS) * 100}%`,
+                }}
+              />
+            </div>
+          ) : null}
           <UnitAvatar unit={question.target} size="drill" decorative />
           <span className="scenario-kicker">{t("drill.enemyMassing")}</span>
           <h2>{unitName(question.target)}</h2>
           <p>{roleLabel(question.target)}</p>
           <div className="scenario-conditions">
+            <span>{ageLabel(question.age)}</span>
             <span>{t("drill.condResources")}</span>
             <span>{t("drill.condOpen")}</span>
-            <span>{t("drill.condUpgrades")}</span>
+            {answerCiv !== "all" ? <span>{civName(answerCiv)}</span> : null}
           </div>
           <div className="scenario-question">
             <ShieldQuestion aria-hidden="true" />
@@ -306,7 +462,7 @@ export default function DrillMode({ units, stats, onAnswered }) {
                   showWrong ? "is-wrong" : "",
                 ].join(" ")}
                 aria-pressed={isSelected}
-                disabled={!running && !answered}
+                disabled={!canPick && !answered}
                 onClick={() => choose(entry)}
               >
                 <span className="answer-option__key">
@@ -331,7 +487,7 @@ export default function DrillMode({ units, stats, onAnswered }) {
             );
           })}
 
-          {!running && !answered ? (
+          {!canPick && !answered ? (
             <div className="drill-actions">
               <span className="drill-keyhint">
                 <Keyboard size={14} aria-hidden="true" /> {t("drill.keyHint")}
@@ -404,10 +560,25 @@ export default function DrillMode({ units, stats, onAnswered }) {
                   </span>
                 </p>
               </div>
-              <button type="button" onClick={next}>
-                {t("drill.nextSituation")}{" "}
-                <ArrowRight size={15} aria-hidden="true" />
-              </button>
+              <div className="drill-feedback__actions">
+                <button
+                  type="button"
+                  className="text-button"
+                  onClick={() =>
+                    onInspectInLab(
+                      question.best.unit,
+                      question.target,
+                      question.age,
+                    )
+                  }
+                >
+                  <Swords size={14} aria-hidden="true" /> {t("drill.openInLab")}
+                </button>
+                <button type="button" onClick={next}>
+                  {t("drill.nextSituation")}{" "}
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
+              </div>
             </div>
           )}
         </div>

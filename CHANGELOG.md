@@ -4,6 +4,76 @@ Alle nennenswerten Änderungen an WAR ROOM. Format angelehnt an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/); Versionierung nach
 [SemVer](https://semver.org/lang/de/).
 
+## [3.0.0] – 2026-12-17
+
+Großes **Raiders of the North**-Update (Patch 17.1.12388), Matchup-Modell v3,
+**2v2 Armee-Mix** und vollständiger Full-Stack-Audit.
+
+### Hinzugefügt
+
+- **DLC _Raiders of the North_ & Patch 17.1.12388**: **Wikinger** (`vik`) und
+  **Schotten** (`sco`) mit allen neuen Einheiten (Gallowglass, Pikenier,
+  Highland-Bogenschütze, Cateran, Grenzräuber, Tacksman, Kirkman, Berserker,
+  Bondi, Hirdman, Jütischer Ritter, Schildmaid, Skåne-Armbrustschützen,
+  Langschiff, Drakkar) sowie `Elite Demilancer` (Haus Lancaster) — jetzt **212
+  Einheiten**, **379 Zeitalter-Varianten** und **25 Zivilisationen** (**44.944**
+  gerichtete Paarungen).
+- **2v2 Armee-Mix im Counter-Lab**: 2-gegen-2-Kompositionen mit wählbarem
+  Budget-Split (`70/30 · 50/50 · 30/70`), klickbarer 2×2-Kreuz-Matchup-Matrix,
+  Fokusfeuer-Plan, Schwachstellen-Warnung und Civ-gefiltertem **Partner-Finder**.
+- **Schnellstart-Presets**, **Budget-Auswahl** (`480 / 720 / 1440 / 2400`) und
+  **teilbare Matchup-URLs** (`Link kopieren`) im Counter-Lab.
+- **Explorer-Upgrades**: Erweiterungs-Filter (inkl. _Raiders of the North_),
+  Sortierung (Name, Kosten, LP, DPS, Tempo, Zeitalter), **Zivilisations-Briefing**
+  (Spielstil-Tags & Kernboni), offizielle zweisprachige Einheiten-Stärken/
+  Schwächen (`traits`), Kampf-Flags-Badges und **Zeitalter-Verlaufstabelle**
+  (`I–IV`) im Werte-Tab.
+- **Drill-Upgrades**: Zeitalter-Filter (`Mix II–IV / II / III / IV`),
+  **Civ-Roster-Training** (Antworten aus deiner Zivilisation), **Zen-Modus**
+  ohne Timer, Bestserie & Trefferquote, erweitertes DLC-Zielset und Direktbutton
+  „Im Lab prüfen“.
+- `Silber`-Ressourcenkosten (Makedonische Dynastie) und dynamischer Patch-Stand
+  (`Patch 17.1.12388`) im Methodik-Dialog sowie dynamische Kennzahlen in
+  `scripts/make-og.mjs`.
+
+### Geändert
+
+- **Modell v3 (`src/lib/matchup.js`)**:
+  - **Mehrfachsalven (`burstCount`)**: Jedes Projektil wird einzeln gegen Rüstung
+    gerechnet (`Zhuge Nu 3×`, `Akinji 2×`, `Galeere/Langschiff 5×`, `Mangonel
+3×`, `Bienennest 7×`, `Ribauldequin 12×`).
+  - **Season-9+-Belagerungs-Fernkampfresistenz**: 35 %–95 % Fernkampfresistenz
+    aus `aoe4world/data` übernommen (Nahkampf und Belagerungsschaden umgehen sie).
+  - **Echte Schmiede-Upgrades**: Regler (−2 bis +2) addiert echte +1 Angriff und
+    +1/+1 Rüstung je Stufe (streng antisymmetrisch).
+  - **Kavallerie-Brace** (`Speerträger`, `Pikeniere`, `Bondi`, `Gallowglass`
+    neutralisieren Kavallerie-Sturmangriffe), **HP-%-Schaden** (`Kanabo Samurai`
+    +6 % Gegner-Max-LP) und realistische **Sprengschiff**-Kalibrierung
+    (komplettes Marine-Dreieck).
+- **Fight IQ**: Regel #5 auf das aktuelle Season-9+-Belagerungsmeta aktualisiert
+  (Springalds gegen Nahkampf-Infanterie, Kavallerie/Kanonen gegen Belagerung).
+- **Performance & A11y**: `WeakMap`-Klassen-Cache im Matchup-Modell,
+  WAI-ARIA-Tabpanels im Explorer, plattformabhängige Kurzbefehl-Anzeige (`Ctrl K`
+  / `⌘ K`), kein `CounterLab`-Remount mehr beim Öffnen aus Explorer/Drills.
+
+### Behoben
+
+- **Tech-Upgrade-Waffen-Leaks** entfernt (`Ulfberht Sword`, `Snaerisspjot`,
+  `Mounted Guns` auf Zeitalter-II-Schiffen, `Rhomphaia`, `Odachi`, `Lochaber
+Axe`, `Basket-hilted Broadsword`, Jagdbogen).
+- **Periodische Wurfwaffen** (`Donso`-Javelin, `Earl’s Guard`-Dolch,
+  `Naginata Samurai Levy`-Yumi, `Riddari`-Wurfaxt) zählen als Burst statt als
+  Dauer-DPS.
+- Fehlerhafte `age = 1`-Landmark-/Dummy-Varianten (`Skåne-Armbrustschützen`,
+  `Earl’s Guard`) korrigiert.
+- `UnitAvatar`: Bild-Fehlerzustand wird beim Einheitenwechsel sauber zurückgesetzt.
+- Mobiler horizontaler Overflow in `.filter-row` auf `#units` (`390 × 844`) behoben.
+
+### Sicherheit
+
+- Alle 4 npm-Schwachstellen (Vite RCE, cross-spawn Command Injection, zod,
+  semver) behoben — `npm audit`: **0 Schwachstellen**.
+
 ## [2.0.0] – 2026-10-12
 
 Vollständiger Full-Stack-Audit mit neu durchgerechnetem Modell, Zeitalter-

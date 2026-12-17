@@ -1,11 +1,13 @@
 import { civilizations } from "./units.generated.js";
 
-// Deutsche Namen für generische Einheitentypen. Zivilisations-eigene Einheiten
-// (Eigennamen wie „Ghulam", „Landsknecht") behalten bewusst ihren Originalnamen.
+// Deutsche Namen für generische Einheitentypen und neue Erweiterungs-Einheiten
+// mit etablierter deutscher Bezeichnung. Eigennamen (z. B. „Ghulam“,
+// „Landsknecht“, „Hirdman“, „Gallowglass“, „Berserker“) behalten ihren Namen.
 export const UNIT_NAMES_DE = {
   archer: "Bogenschütze",
   "battering-ram": "Rammbock",
   bombard: "Bombarde",
+  "border-reiver": "Grenzräuber",
   "camel-archer": "Kamelbogenschütze",
   "camel-rider": "Kamelreiter",
   cannon: "Kanone",
@@ -17,17 +19,24 @@ export const UNIT_NAMES_DE = {
   "fishing-boat": "Fischerboot",
   galley: "Galeere",
   handcannoneer: "Handkanonier",
+  "highland-archer": "Highland-Bogenschütze",
   horseman: "Reiter",
+  "jylland-knight": "Jütischer Ritter",
   knight: "Ritter",
   lancer: "Lanzenreiter",
+  longship: "Langschiff",
   "man-at-arms": "Man-at-Arms",
   monk: "Mönch",
+  pikeman: "Pikenier",
   scout: "Späher",
+  "shield-maiden": "Schildmaid",
   "siege-tower": "Belagerungsturm",
+  "sk-ne-crossbowmen": "Skåne-Armbrustschützen",
   spearman: "Speerträger",
   "trade-ship": "Handelsschiff",
   "transport-ship": "Transportschiff",
   "war-elephant": "Kriegselefant",
+  warship: "Kriegsschiff",
 };
 
 // Englische Zivilisationsnamen direkt aus den echten Quelldaten (keine
@@ -57,10 +66,53 @@ const CIV_NAMES_DE = {
   od: "Orden des Drachen",
   ot: "Osmanen",
   ru: "Rus",
+  sco: "Schotten",
   sen: "Sengoku Daimyo",
   tug: "Tughlaq-Dynastie",
+  vik: "Wikinger",
   zx: "Zhu Xis Vermächtnis",
 };
+
+// Reihenfolge und Bezeichnungen der Age-of-Empires-IV-Erweiterungen.
+export const EXPANSION_ORDER = [
+  "all",
+  "raiders-of-the-north",
+  "yue-feis-legacy",
+  "dynasties-of-the-east",
+  "knights-of-cross-and-rose",
+  "sultans-ascend",
+  "base",
+];
+
+export const EXPANSION_LABELS = {
+  de: {
+    all: "Alle Erweiterungen",
+    "raiders-of-the-north": "Raiders of the North (NEU)",
+    "yue-feis-legacy": "Yue Fei’s Legacy",
+    "dynasties-of-the-east": "Dynasties of the East",
+    "knights-of-cross-and-rose": "Knights of Cross & Rose",
+    "sultans-ascend": "The Sultans Ascend",
+    base: "Basisspiel",
+  },
+  en: {
+    all: "All expansions",
+    "raiders-of-the-north": "Raiders of the North (NEW)",
+    "yue-feis-legacy": "Yue Fei’s Legacy",
+    "dynasties-of-the-east": "Dynasties of the East",
+    "knights-of-cross-and-rose": "Knights of Cross & Rose",
+    "sultans-ascend": "The Sultans Ascend",
+    base: "Base game",
+  },
+};
+
+/**
+ * @param {string} expansion
+ * @param {"de"|"en"} [lang]
+ * @returns {string}
+ */
+export function expansionLabel(expansion, lang = "de") {
+  return EXPANSION_LABELS[lang]?.[expansion] ?? expansion;
+}
 
 // Römische Zeitalter-Ziffern (sprachneutral) – an einem Ort statt mehrfach inline.
 const ROMAN_NUMERALS = ["I", "II", "III", "IV"];
@@ -114,8 +166,16 @@ const ROLE_LABELS = {
   siege: { de: "Belagerung", en: "Siege" },
   support: { de: "Unterstützung", en: "Support" },
   heavyCav: { de: "Schwere Kavallerie", en: "Heavy cavalry" },
+  mountedGunpowder: {
+    de: "Berittene Schießpulverkavallerie",
+    en: "Gunpowder cavalry",
+  },
   mountedRanged: { de: "Berittene Fernkampfeinheit", en: "Mounted ranged" },
   lightCav: { de: "Leichte Kavallerie", en: "Light cavalry" },
+  heavyRanged: {
+    de: "Schwere Fernkampfinfanterie",
+    en: "Heavy ranged infantry",
+  },
   heavyInf: { de: "Schwere Infanterie", en: "Heavy infantry" },
   gunpowder: { de: "Schießpulver-Fernkampf", en: "Gunpowder ranged" },
   rangedInf: { de: "Fernkampfinfanterie", en: "Ranged infantry" },
@@ -130,14 +190,21 @@ const ROLE_LABELS = {
 // abdeckt. Im Englisch-Modus wird die Original-displayClass direkt genutzt.
 const ROLE_FALLBACKS_DE = {
   "Heavy Melee Infantry": "Schwere Nahkampfinfanterie",
+  "Heavy Ranged Infantry": "Schwere Fernkampfinfanterie",
   "Heavy Infantry": "Schwere Infanterie",
   "Light Melee Infantry": "Leichte Nahkampfinfanterie",
   "Light Infantry": "Leichte Infanterie",
   "Melee Infantry": "Nahkampfinfanterie",
   "Ranged Infantry": "Fernkampfinfanterie",
+  "Medium Gunpowder Infantry": "Mittlere Schießpulverinfanterie",
+  "Light Gunpowder Cavalry": "Leichte Schießpulverkavallerie",
   "Heavy Cavalry": "Schwere Kavallerie",
   "Light Cavalry": "Leichte Kavallerie",
   "Ranged Cavalry": "Berittene Fernkampfeinheit",
+  "Highland Warrior": "Highland-Krieger",
+  "Dragon Ship": "Drachenschiff",
+  "Archer Ship": "Bogenschiff",
+  Religious: "Religiöse Einheit",
   "Mixed Force Army": "Gemischte Armee",
   Worker: "Arbeiter",
   "Battle Monk": "Kampfmönch",
@@ -327,8 +394,16 @@ function roleKey(unit) {
   if (unit.category === "belagerung") return "siege";
   if (unit.category === "support") return "support";
   if (classes.has("heavy") && classes.has("cavalry")) return "heavyCav";
-  if (classes.has("cavalry_archer")) return "mountedRanged";
+  if (classes.has("cavalry") && classes.has("gunpowder"))
+    return "mountedGunpowder";
+  if (
+    classes.has("cavalry_archer") ||
+    (classes.has("cavalry") && classes.has("ranged"))
+  )
+    return "mountedRanged";
   if (classes.has("cavalry")) return "lightCav";
+  if (classes.has("heavy") && classes.has("ranged") && classes.has("infantry"))
+    return "heavyRanged";
   if (classes.has("heavy") && classes.has("infantry")) return "heavyInf";
   if (classes.has("gunpowder") && classes.has("ranged")) return "gunpowder";
   if (classes.has("ranged")) return "rangedInf";
