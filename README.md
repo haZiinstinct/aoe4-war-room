@@ -158,4 +158,4 @@ artwork and fonts load from their original sources and are not redistributed her
 The project's own source code is released under the [MIT License](LICENSE). The
 disclaimer above covers third-party names, marks and data.
 
-<div align="center"><sub>Built by <a href="https://hazii.org">haZii</a> · <code>// webdesign: haZii.org</code></sub></div>
+<div align="center"><sub>Built by <a href="https://hazii.de">haZii</a> · <code>// webdesign: haZii.de</code></sub></div>

@@ -48,7 +48,7 @@ kein Google-Fonts-Request, DSGVO-konform. Extern laden nur:
 Ohne Netz bleibt die App voll bedienbar (Fonts sind eingebettet, nur die
 Einheitenbilder fehlen dann).
 
-> Hinweis: Diese CSP ist **nicht** die strikte Hash-CSP der hazii.org-Hauptseite –
+> Hinweis: Diese CSP ist **nicht** die strikte Hash-CSP der hazii.de-Hauptseite –
 > für diese eigenständige Subdomain ist die obige Policy passend und sicher.
 
 ## Updates
