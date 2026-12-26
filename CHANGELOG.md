@@ -4,6 +4,12 @@ Alle nennenswerten Änderungen an WAR ROOM. Format angelehnt an
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/); Versionierung nach
 [SemVer](https://semver.org/lang/de/).
 
+## [3.1.1] – 2026-12-26
+
+### Geändert
+
+- Verweise auf die neue Adresse **hazii.de** in Oberfläche und Standalone-Datei.
+
 ## [3.1.0] – 2026-12-17
 
 Kompletter Design-, Layout- und UX-Relaunch (**Obsidian × Forged Brass**) für
